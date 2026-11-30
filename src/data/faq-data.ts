@@ -286,6 +286,18 @@ export const workingCapitalFAQs: FAQ[] = [
 
 export const solutionSpecificFAQs: FAQ[] = [
   {
+    id: "working-capital-loan-requirements",
+    q: "What are the requirements for a working capital loan or revenue-based financing?",
+    a: "Lenders look at twelve months of bank statements, weighted to the last three, and want deposits consistent enough to carry a fixed monthly payment comfortably. The strongest options start around $2MM in annual revenue. Owner credit matters more here than in asset-based lending, and a clean 680+ score widens the options. What usually disqualifies a file: revenue trending down over the last two quarters, or already carrying two or more merchant cash advances.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "alternative-to-merchant-cash-advance",
+    q: "What is a good alternative to a merchant cash advance?",
+    a: "For most healthy businesses, a revenue-based term loan: it funds on similar paperwork in 2-10 business days, but it is a loan with a fixed monthly payment at 1.25%-4% per month instead of daily pulls that commonly annualize at 50%-200%+. If you have $1MM+ of receivables from business customers, invoice financing or an asset-based line at Prime plus 1%-5% is cheaper still. If you are already carrying two or more advances, the alternative is a consolidation that pays them off and closes them, not another loan on top.",
+    relatedSolutions: ["working-capital-loans", "debt-refinance"]
+  },
+  {
     id: "is-revenue-based-financing-a-loan",
     q: "Is revenue-based financing a loan or an advance?",
     a: "In the structure Serve places, it is a loan: a stated rate, a fixed monthly payment, and a known term of 6-48 months. A merchant cash advance is different. It is a purchase of future receivables, repaid by daily or weekly pulls from your deposits until a fixed factor amount is collected. Both fund in days on similar paperwork, but only the loan gives you a predictable payment and, on the better products, a discount for paying early.",
