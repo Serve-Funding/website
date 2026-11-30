@@ -285,67 +285,66 @@ export const workingCapitalFAQs: FAQ[] = [
 // ============================================================================
 
 export const solutionSpecificFAQs: FAQ[] = [
-  // revenue-based-financing
   {
     id: "is-revenue-based-financing-a-loan",
     q: "Is revenue-based financing a loan or an advance?",
     a: "In the structure Serve places, it is a loan: a stated rate, a fixed monthly payment, and a known term of 6-48 months. A merchant cash advance is different. It is a purchase of future receivables, repaid by daily or weekly pulls from your deposits until a fixed factor amount is collected. Both fund in days on similar paperwork, but only the loan gives you a predictable payment and, on the better products, a discount for paying early.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "revenue-based-financing-collateral",
     q: "Do I need collateral for revenue-based financing?",
     a: "No hard collateral is pledged, and there is no appraisal, field exam, or borrowing base. The loan is sized to your revenue, roughly 10%-15% of annual sales, based on twelve months of bank deposits. Most lenders do file a general lien and ask for an owner guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "revenue-based-financing-saas-recurring-revenue",
     q: "Can SaaS and subscription businesses get revenue-based financing?",
     a: "Yes, and recurring revenue helps. Lenders underwrite SaaS, subscription, and managed-service companies on the same deposit history as anyone else, and steady monthly contract revenue reads well. The fit is a company that can carry a fixed monthly payment from its existing revenue. If the business is burning cash and is valued on an ARR multiple, venture debt is usually the closer product.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "revenue-based-financing-vs-venture-debt",
     q: "Revenue-based financing vs venture debt: which fits my company?",
     a: "Venture debt is underwritten on your investors: it generally needs a venture-backed company and often comes with warrants. Revenue-based financing is underwritten on your deposits and needs no investor, no warrants, and no board seat. For a profitable or near-profitable company doing $2MM-$50MM, revenue-based financing is usually the simpler, non-dilutive choice. For a cash-burning company between funding rounds, venture debt fits better.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "revenue-based-financing-revenue-requirement",
     q: "How much revenue do I need to qualify for revenue-based financing?",
-    a: "The strongest options start around $2MM in annual revenue, and the product is built for companies doing $2MM-$50MM. Loans run $250K to $10MM+. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
-    relatedSolutions: ["revenue-based-financing"]
+    a: "The strongest options start around $2MM in annual revenue. Loans run $100K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "revenue-based-line-of-credit",
     q: "Is there a revenue-based line of credit, or only term loans?",
     a: "Both exist. A revenue-based term loan funds a lump sum and repays monthly over 6-48 months. A revenue-based line of credit, offered by select lenders, is sized the same way but lets you draw, repay, and draw again, which suits recurring needs like inventory buys or a hiring ramp. Which one fits depends on whether the need is a one-time project or an ongoing cycle.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   // working-capital-loans — folded in from the /funding consolidation
   {
     id: "what-is-the-difference-between-revenue-based",
     q: "What is the difference between revenue-based financing and a merchant cash advance?",
     a: "The repayment mechanic, and it drives everything else. An MCA buys a share of future receivables and collects 10%-20% of revenue by daily or weekly ACH until a fixed factor amount is paid, commonly annualizing at 50%-200%+. Revenue-based financing is a loan with a fixed monthly payment over a known term at 1.25%-4% per month. Both fund in days on similar underwriting. One takes cash on days your customers have not paid you; the other does not.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "how-much-revenue-based-financing-can-i",
     q: "How much revenue-based financing can I get?",
     a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run $250K to $10MM+. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "what-does-revenue-based-financing-cost-in",
     q: "What does revenue-based financing cost in 2026?",
-    a: "1.25%-4% per month, which is 15%-48% a year in simple interest before any fees, depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
-    relatedSolutions: ["revenue-based-financing"]
+    a: "1.25%-4% per month, which is roughly 18%-48% effective APR depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "is-this-the-kind-of-rbf-where",
     q: "Is this the kind of RBF where my payment goes up in a good month?",
     a: "Not the structure we place. Two different products carry the name. One takes a percentage of revenue, so the payment rises when sales rise and the schedule moves under you, which is genuinely difficult in a seasonal business. Serve places the fixed-payment version: a known monthly amount over a known term. If a lender quotes you a percentage of revenue, that is a different product and worth evaluating differently.",
-    relatedSolutions: ["revenue-based-financing"]
+    relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "should-i-use-this-if-i-have",

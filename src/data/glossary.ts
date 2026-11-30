@@ -245,7 +245,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     example:
       'A company doing $5MM in annual revenue can typically qualify for $500K to $750K in revenue-based financing, the standard 10% to 15% of trailing revenue.',
     relatedTerms: ['merchant-cash-advance-mca', 'working-capital', 'cost-of-capital'],
-    relatedSolutions: ['revenue-based-financing', 'working-capital-loans'],
+    relatedSolutions: ['working-capital-loans'],
   },
   {
     term: 'SBA Loan (7a / 504 / Express)',

@@ -10,13 +10,13 @@ import type { FundingSolution } from '@/types/solutions'
 export const fundingSolutions: FundingSolution[] = [
   {
     id: "working-capital-loans",
-    title: "Working Capital Loans & Lines of Credit",
-    seoTitle: "Fast Working Capital Loans Approved in 3-10 Days",
+    title: "Revenue-Based Financing & Working Capital Loans",
+    seoTitle: "Revenue-Based Financing & Working Capital Loans",
     image: "/solutions/Working Capital Loans.webp",
     category: "Quick Operations Funding",
-    whatIs: "A working capital loan is short-term, revenue-based financing of $100K to $10M+ that funds in 2 to 10 business days, priced at 1.25%–4% per month. As of 2026, it's the fastest way to cover payroll, inventory, or growth-driven cash gaps when a bank can't move quickly enough, and at the same speed as a merchant cash advance it costs roughly half as much because the payment is monthly rather than a daily extraction from sales.",
-    shortDesc: "Working capital loans for growing companies. Fast funding (2–10 business days). Support payroll, inventory, expansion. $100K–$10M+.",
-    fullDesc: "A working capital loan is the fastest way to fund a healthy business when timing, not the underlying numbers, is the problem. Payroll hits Friday, a big invoice gets paid the 15th, and the bank's three-week approval cycle does not bend. This is the tool for that gap.\n\nLenders here look at your revenue and bank deposits over the last twelve months rather than at collateral. If the business is profitable enough to comfortably carry a fixed monthly payment, you qualify. As of 2026, loans typically run around 10–15% of annual revenue and fund in 2–10 business days.\n\nIt is easy to confuse this with a merchant cash advance, or MCA, but the difference matters. MCAs pull repayments daily or weekly straight from your sales, which can choke cash flow and rarely let you save by paying off early. The product we use is paid monthly and rewards early payoff, which cuts the real cost roughly in half.\n\nOften, this loan is a bridge. We close it in days, then spend the next six to eight weeks building a permanent line, usually one secured by your unpaid invoices, that takes over once it is in place.\n\nThe right fit: a healthy business, capital needed in days, no large pool of commercial invoices yet to borrow against. The wrong fit: already juggling multiple MCAs, revenue trending down, or financing an acquisition. We will say so up front rather than waste your time.",
+    whatIs: "Revenue-based financing, often sold as a working capital loan, is a business loan of $100K to $10M+ sized to your revenue instead of your collateral, funded in 2 to 10 business days and priced at 1.25%–4% per month. As of 2026 it is the fastest way to fund payroll, inventory, or growth when a bank cannot move quickly enough, at roughly half the cost of a merchant cash advance because the payment is monthly.",
+    shortDesc: "Revenue-based financing and working capital loans for growing companies: $100K–$10M+ sized to revenue, fixed monthly payments, funded in 2–10 days.",
+    fullDesc: "Revenue-based financing goes by several names: a working capital loan, a revenue-based loan, a revenue-based term loan, a cash-flow loan. All of them describe a loan underwritten on what your business brings in rather than what it owns. It is the fastest way to fund a healthy business when timing, not the underlying numbers, is the problem. Payroll hits Friday, a big invoice gets paid the 15th, and the bank's three-week approval cycle does not bend. This is the tool for that gap, and for growth the bank will not fund fast enough.\n\nLenders here look at your revenue and bank deposits over the last twelve months rather than at collateral. If the business is profitable enough to comfortably carry a fixed monthly payment, you qualify. As of 2026, loans typically run around 10–15% of annual revenue and fund in 2–10 business days. There is no appraisal, no field exam, and no borrowing base to report against.\n\nIt comes in two structures. A revenue-based term loan funds a lump sum and repays on a fixed monthly payment over 6–48 months. A revenue-based line of credit, offered by select lenders, lets you draw, repay, and draw again against a limit sized the same way, which suits recurring needs like inventory buys or a hiring ramp.\n\nIt is also non-dilutive growth capital. Compared with selling equity, you keep the cap table: a loan paid off out of cash flow has a known, finite cost. Compared with venture debt, revenue-based lenders do not need a venture investor behind you or warrants on your stock. That makes it a natural fit for asset-light companies with strong revenue, including SaaS, subscription, and managed-service businesses, which qualify on the same deposit-based underwriting.\n\nIt is easy to confuse this with a merchant cash advance, or MCA, but the difference matters. MCAs pull repayments daily or weekly straight from your sales, which can choke cash flow and rarely let you save by paying off early. The product we use is paid monthly and rewards early payoff, which cuts the real cost roughly in half.\n\nOften, this loan is a bridge. We close it in days, then spend the next six to eight weeks building a permanent line, usually one secured by your unpaid invoices, that takes over once it is in place.\n\nThe right fit: a healthy business, capital needed in days, no large pool of commercial invoices yet to borrow against. The wrong fit: already juggling multiple MCAs, revenue trending down, or financing an acquisition. We will say so up front rather than waste your time.",
     features: [
       "Loan sizes from $100K to $10MM+, sized at roughly 10–15% of annual revenue",
       "Monthly payments, not daily or weekly extractions from sales like an MCA",
@@ -26,6 +26,8 @@ export const fundingSolutions: FundingSolution[] = [
       "Real prepay forgiveness on the better products: pay off early, save the unused interest",
       "Subordinate options that don't require senior lien position (will sit behind an existing factor or ABL)",
       "Underwritten on revenue history and deposit consistency, not on credit score gates or hard assets",
+      "Non-dilutive: no equity, warrants, board seats, or venture investor required",
+      "Recurring-revenue businesses (SaaS, subscription, managed services) qualify on the same deposit-based underwriting",
       "Personal credit matters more here than in asset-based lending. A clean 680+ FICO meaningfully widens options",
       "Used as the \"step one\" bridge while a slower asset-based facility (ABL, factoring, SBA) underwrites in parallel",
       "A consistent 3-month run of healthy deposits is the practical gate. A soft December tells a story lenders don't want to see"
@@ -34,6 +36,8 @@ export const fundingSolutions: FundingSolution[] = [
       "Payroll bridge gaps: Friday payroll, receivable lands the 15th",
       "Seasonal revenue businesses pre-funding the next peak (e-comm pre-Q4, contractors pre-spring)",
       "Fast-growing companies whose sales have outpaced their bank line ceiling",
+      "Funding growth (new hires, a second location, a large new contract) without selling equity",
+      "SaaS, subscription, and managed-service businesses with steady recurring deposits looking for an alternative to venture debt",
       "Businesses declined by a bank on credit-score or DSCR grounds where the underlying revenue is solid",
       "Bridge financing while a permanent ABL or factoring facility underwrites in parallel (the \"one-then-three\" play)",
       "New-customer order financing when you need to staff up or buy materials before the first invoice goes out",
@@ -51,6 +55,10 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     notFor: [
+      {
+        who: "Cash-burning, venture-backed companies valued on ARR multiples",
+        instead: "Revenue-based lenders underwrite deposits and the ability to carry a monthly payment. If the business is burning cash and leaning on its next round, venture debt from a lender that underwrites your investors is the closer fit, and we will say so rather than force a revenue-based loan that does not fit.",
+      },
       {
         who: "Companies with a large book of commercial invoices",
         instead: "If you have $1MM+ of receivables from creditworthy business customers, an asset-based line or invoice financing at Prime plus 1%-5% is a fraction of the cost of revenue-based financing and the facility grows with sales instead of amortizing away. Do not buy RBF because it is faster if the cheaper facility can be in place in three weeks. We will usually structure both: RBF now, the cheap facility underwriting in parallel.",
@@ -73,75 +81,6 @@ export const fundingSolutions: FundingSolution[] = [
       },
     ],
     workedExample: "A specialty food manufacturer doing about $13MM in revenue lands shelf placement with a regional grocery chain. Filling it means roughly $900K of additional raw material and a second production shift, starting in three weeks. The company is profitable, has a $1.5MM bank line that is drawn to $1.3MM, and has never taken outside capital.\n\nThe first offer to arrive is an advance: $1MM in 48 hours at a 1.32 factor rate, so $1.32MM of payback pulled at 12% of daily deposits. On the projected nine-month payback that is an effective cost north of 68%, extracted daily against receivables that pay in 45 days. It would fund the shelf placement and squeeze the cash the shelf placement depends on.\n\nWhat we place instead is $1.4MM of revenue-based financing at 2.1% per month over 30 months, funded in seven business days, with written forgiveness of unearned interest on early payoff. Monthly payment lands near $63K. In parallel, an asset-based facility goes into underwriting against the growing receivable book from the chain, and closes about nine weeks later at Prime plus 3%. The company retires the RBF at month eleven and, because the prepayment terms were real, pays roughly $214K of total interest rather than the roughly $390K the full 30-month schedule implied. Same speed as the advance, and a little over a quarter of the cost.",
-  },
-
-  {
-    id: "revenue-based-financing",
-    title: "Revenue-Based Financing",
-    seoTitle: "Revenue-Based Financing for $2MM–$50MM Companies",
-    image: "/solutions/Working Capital Loans.webp",
-    category: "Growth Capital",
-    whatIs: "Revenue-based financing is a business loan sized to your revenue instead of your collateral: typically 10%–15% of annual sales, from $250K to $10MM+, repaid with a fixed monthly payment over 6–48 months. As of 2026 it prices at 1.25%–4% per month and funds in 2–10 business days, giving established $2MM–$50MM companies non-dilutive growth capital without an appraisal, a field exam, or selling equity.",
-    shortDesc: "Revenue-based loans for established companies: $250K–$10MM+ sized to annual revenue, fixed monthly payments, no equity given up. Funds in 2–10 days.",
-    fullDesc: "Revenue-based financing goes by several names: a revenue-based loan, a revenue-based term loan, a cash-flow loan. All of them describe a loan underwritten on what your business brings in rather than what it owns. Lenders read twelve months of bank deposits, weight the last three most heavily, and size the loan to roughly 10%–15% of annual revenue. There is no appraisal, no field exam, and no borrowing base to report against each month. For a company doing $2MM to $50MM a year, that turns consistent revenue into roughly $250K to $7.5MM of capital in days. Facilities of $10MM+ exist, but they generally need revenue well above $50MM.\n\nThink of it as growth capital, not rescue capital. It fits best when a company is profitable or close to it, growing, and asset-light: professional services firms, software and subscription businesses, managed-service providers, healthcare practices, and distributors whose receivables are already pledged to a bank. These companies have revenue a lender can see but not enough receivables, inventory, or equipment to make an asset-based facility worth the setup.\n\nIt comes in two structures. A revenue-based term loan funds a lump sum and repays on a fixed monthly payment over 6–48 months. A revenue-based line of credit, offered by select lenders, lets you draw, repay, and draw again against a limit sized the same way, which suits recurring needs like inventory buys or a hiring ramp. Serve places the fixed-payment versions of both. Some lenders also use the name RBF for a product where the payment is a percentage of each month's revenue and rises in a good month. That is a different product, and it should be evaluated differently.\n\nCompared with selling equity, the trade is simple: you keep the cap table. A loan paid off out of cash flow has a known, finite cost. A stake sold in a company growing 30% a year keeps getting more expensive. Compared with venture debt, revenue-based lenders do not need a venture investor behind you or warrants on your stock, and they underwrite the cash coming in rather than the next funding round.\n\nCompared with a merchant cash advance, which often shows up first and funds just as fast, the difference is how you pay it back. An MCA pulls a share of daily deposits until a fixed factor amount is repaid, commonly annualizing at 50%–200%+. Revenue-based financing is a loan with a stated rate and a monthly payment. On the better products, paying it off early forgives the unearned interest.",
-    features: [
-      "Loan sizes from $250K to $10MM+, sized at roughly 10–15% of annual revenue",
-      "Built for established companies doing $2MM–$50MM in annual revenue",
-      "Revenue-based term loans over 6–48 months, plus revenue-based lines of credit from select lenders",
-      "Fixed monthly payment: no daily or weekly ACH pulls and no percentage-of-sales sweep",
-      "Non-dilutive: no equity, warrants, board seats, or venture investor required",
-      "Underwritten on 12 months of bank deposits, weighted to the last 3, rather than an appraisal or borrowing base",
-      "No hard collateral pledged. Expect a general lien filing and an owner guarantee on most products, and we will tell you which up front",
-      "Subordinate structures available that sit behind an existing bank line, ABL, or factor",
-      "Pricing 1.25%–4% per month, which is 15%–48% a year in simple interest before any fees, set by deposit consistency, time in business, industry, and owner credit",
-      "Real early-payoff forgiveness on the better products, which can nearly halve the real cost",
-      "Recurring-revenue businesses (SaaS, subscription, managed services) qualify on the same deposit-based underwriting",
-      "Funding in 2–10 business days once twelve months of bank statements are in hand"
-    ],
-    bestFor: [
-      "Funding growth (new hires, a second location, a marketing push, a large new contract) without selling equity",
-      "Asset-light companies in services, software, healthcare, and staffing with strong revenue but little to borrow against",
-      "Companies whose bank line is maxed out while revenue keeps climbing",
-      "Businesses whose last tax return lags current revenue, so a bank's debt-coverage math says no",
-      "SaaS, subscription, and managed-service businesses with steady recurring deposits looking for an alternative to venture debt",
-      "Owners replacing one or two merchant cash advances with a single fixed monthly payment",
-      "Bridging the six to eight weeks while a cheaper asset-based line or SBA loan underwrites in parallel",
-      "Seasonal companies funding inventory or labor ahead of their peak"
-    ],
-    terms: [
-      { label: "Loan size", value: "$250K-$10MM+, roughly 10%-15% of annual revenue. $10MM+ needs revenue well above $50MM" },
-      { label: "Revenue band", value: "Built for $2MM-$50MM in annual revenue. Options thin out below $2MM" },
-      { label: "Pricing (2026)", value: "1.25%-4% per month, which is 15%-48% a year in simple interest before any fees. Compare offers on total dollar cost" },
-      { label: "Structure", value: "Term loan over 6-48 months, or a revolving line of credit from select lenders" },
-      { label: "Payment", value: "Fixed monthly. No daily or weekly ACH, no percentage-of-revenue sweep" },
-      { label: "Speed", value: "2-10 business days from a complete file" },
-      { label: "What underwriting reads", value: "12 months of bank statements, weighted to the last 3. No appraisal, no field exam" },
-      { label: "Equity given up", value: "None. No warrants, board seats, or venture investor required" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
-    ],
-    notFor: [
-      {
-        who: "Cash-burning, venture-backed companies valued on ARR multiples",
-        instead: "Revenue-based lenders underwrite deposits and the ability to carry a monthly payment. If the business is burning cash and leaning on its next round, venture debt from a lender that underwrites your investors is the closer fit, and we will tell you that rather than force a revenue-based loan that does not fit.",
-      },
-      {
-        who: "Companies with a large book of commercial invoices",
-        instead: "With $1MM+ of receivables from creditworthy business customers, an asset-based line or invoice financing at Prime plus 1%-5% costs a fraction of revenue-based financing and grows with sales. When speed matters, we often structure both: revenue-based financing now, with the cheaper facility underwriting in parallel to replace it.",
-      },
-      {
-        who: "Already two or more advances deep",
-        instead: "Adding a term loan on top of a stack of advances is still stacking. What you need is a consolidation that pays those positions off and closes them, which is a different conversation and a different set of lenders.",
-      },
-      {
-        who: "Revenue trending down over the last two quarters",
-        instead: "Revenue-based underwriting reads trailing deposits, so a declining trend prices badly or gets declined. If there is collateral, an asset-based facility looks at what you own instead of the trend.",
-      },
-      {
-        who: "Financing an acquisition or a partner buyout",
-        instead: "A loan sized to 10%-15% of revenue almost never covers a purchase price. Acquisitions usually want an SBA 7(a) loan for the price and a bridge for the timing gap.",
-      },
-    ],
-    workedExample: "A managed IT services company doing about $9MM in revenue, roughly 70% of it recurring monthly contracts, wins a regional healthcare system as a client. Serving it means hiring eight engineers and opening a second office, about $1.1MM of cost before the new contract's revenue fully ramps. The company is profitable, but its $500K bank line is fully drawn and its receivables are already pledged to the bank. An investor has offered $1.5MM for a meaningful minority stake.\n\nWhat we place instead is a $1.2MM revenue-based term loan at 1.9% per month over 36 months, funded in eight business days. It sits behind the bank, so the existing line stays in place, and the lender puts forgiveness of unearned interest on early payoff in writing. The monthly payment is about $46K, which the company's existing recurring revenue covers before the new contract adds anything.\n\nThe new contract ramps by month nine, and the company pays the loan off at month eighteen out of cash flow. Because the prepayment terms were real, total interest comes to about $335K rather than the roughly $468K the full 36-month schedule implied. The owners funded the growth and kept all of the equity they had been asked to sell.",
   },
 
   {

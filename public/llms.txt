@@ -45,8 +45,7 @@ Manufacturing, construction, staffing, healthcare, CPG (consumer packaged goods)
 
 ## Funding Solutions
 
-- [Working Capital Loans & Lines of Credit](https://servefunding.com/solutions/working-capital-loans): $100K–$10M+, 2–10 business days, revenue-based underwriting, 1.25%–4% monthly
-- [Revenue-Based Financing](https://servefunding.com/solutions/revenue-based-financing): revenue-based term loans and lines of credit for $2MM–$50MM companies, $250K–$10M+ sized to 10–15% of revenue, fixed monthly payments, non-dilutive, 1.25%–4% monthly
+- [Revenue-Based Financing & Working Capital Loans](https://servefunding.com/solutions/working-capital-loans): revenue-based term loans and lines of credit, $100K–$10M+ sized to 10–15% of revenue, non-dilutive, 2–10 business days, 1.25%–4% monthly
 - [Invoice Financing / AR Factoring](https://servefunding.com/solutions/invoice-factoring): $250K–$100MM, 75–95% advance rates, self-liquidating, Prime + 1–6%
 - [Equipment Leasing & Financing](https://servefunding.com/solutions/equipment-leasing): $100K–$50MM+, 3–7 year terms, sale-leaseback options
 - [Asset-Based Lending](https://servefunding.com/solutions/asset-based-lending): $250K–$25M, revolving credit against AR/inventory/equipment, Prime + 1–5%
@@ -64,7 +63,7 @@ Manufacturing, construction, staffing, healthcare, CPG (consumer packaged goods)
 - [Home](https://servefunding.com/): Overview of working capital solutions
 - [About Us](https://servefunding.com/about-us): Founder story, company values, team
 - [All Solutions](https://servefunding.com/solutions): Listing of all funding types
-- [Solutions Compared](https://servefunding.com/solutions/compare): Side-by-side comparison of all 13 alternatives with speed, cost, range, and collateral for each
+- [Solutions Compared](https://servefunding.com/solutions/compare): Side-by-side comparison of all 12 alternatives with speed, cost, range, and collateral for each
 - [Head-to-Head Comparisons](https://servefunding.com/compare): 5 detailed two-product comparisons (factoring vs ABL, SBA vs working capital, working capital vs line of credit, bridge vs term, equipment vs sale-leaseback)
 - [Industry Guides](https://servefunding.com/industries): How funding works in 6 industries (staffing, healthcare, manufacturing, government contractors, construction, e-commerce/DTC)
 - [Glossary](https://servefunding.com/glossary): 33 plain-English definitions of business financing terms (factor rate, lockbox, ABL, MCA, COJ, recourse, holdback, and more)

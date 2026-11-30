@@ -227,7 +227,7 @@ function buildLlmsFull(): string {
   return [
     renderCompany(),
     renderSolutions(),
-    `For a side-by-side comparison of all 13 funding solutions, see ${SITE}/solutions/compare`,
+    `For a side-by-side comparison of all 12 funding solutions, see ${SITE}/solutions/compare`,
     '',
     renderComparisons(),
     renderIndustries(),

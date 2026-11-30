@@ -429,7 +429,7 @@ export default function ForBankersPage() {
             <div className="grid md:grid-cols-2 gap-4">
               <Link href="/solutions/compare" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">All 13 funding solutions compared</div>
+                  <div className="font-semibold text-olive-900 mb-1">All 12 funding solutions compared</div>
                   <Text size="sm" className="text-gray-600">For clients who want to see the full menu first.</Text>
                 </Card>
               </Link>
