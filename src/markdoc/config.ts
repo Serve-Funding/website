@@ -3,6 +3,7 @@ import { Config as MarkdocConfig } from '@markdoc/markdoc'
 export const config: MarkdocConfig = {
   tags: {
     callout: {
+      render: 'callout',
       attributes: {
         type: {
           type: String,
