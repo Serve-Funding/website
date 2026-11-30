@@ -327,25 +327,25 @@ export const solutionSpecificFAQs: FAQ[] = [
     id: "what-is-the-difference-between-revenue-based",
     q: "What is the difference between revenue-based financing and a merchant cash advance?",
     a: "The repayment mechanic, and it drives everything else. An MCA buys a share of future receivables and collects 10%-20% of revenue by daily or weekly ACH until a fixed factor amount is paid, commonly annualizing at 50%-200%+. Revenue-based financing is a loan with a fixed monthly payment over a known term at 1.25%-4% per month. Both fund in days on similar underwriting. One takes cash on days your customers have not paid you; the other does not.",
-    relatedSolutions: ["working-capital-loans", "revenue-based-financing"]
+    relatedSolutions: ["revenue-based-financing"]
   },
   {
     id: "how-much-revenue-based-financing-can-i",
     q: "How much revenue-based financing can I get?",
     a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run $250K to $10MM+. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
-    relatedSolutions: ["working-capital-loans", "revenue-based-financing"]
+    relatedSolutions: ["revenue-based-financing"]
   },
   {
     id: "what-does-revenue-based-financing-cost-in",
     q: "What does revenue-based financing cost in 2026?",
-    a: "1.25%-4% per month, which is roughly 18%-48% effective APR depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
-    relatedSolutions: ["working-capital-loans", "revenue-based-financing"]
+    a: "1.25%-4% per month, roughly 18%-48% a year in simple interest before fees, depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
+    relatedSolutions: ["revenue-based-financing"]
   },
   {
     id: "is-this-the-kind-of-rbf-where",
     q: "Is this the kind of RBF where my payment goes up in a good month?",
     a: "Not the structure we place. Two different products carry the name. One takes a percentage of revenue, so the payment rises when sales rise and the schedule moves under you, which is genuinely difficult in a seasonal business. Serve places the fixed-payment version: a known monthly amount over a known term. If a lender quotes you a percentage of revenue, that is a different product and worth evaluating differently.",
-    relatedSolutions: ["working-capital-loans", "revenue-based-financing"]
+    relatedSolutions: ["revenue-based-financing"]
   },
   {
     id: "should-i-use-this-if-i-have",

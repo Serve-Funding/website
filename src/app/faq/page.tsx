@@ -69,7 +69,7 @@ const sections: FAQSection[] = [
   },
   {
     title: 'Funding Solutions in Detail',
-    description: 'Product-specific questions across our 12 funding solutions.',
+    description: 'Product-specific questions across our 13 funding solutions.',
     faqs: dedupe(solutionSpecificFAQs.map(toQA)),
   },
   {
@@ -109,7 +109,7 @@ export default function FAQ() {
             <Text size="sm" className="text-gray-400 mt-3">
               Looking for a side-by-side comparison? See{' '}
               <a href="/solutions/compare" className="text-gold-500 hover:underline">
-                all 12 funding solutions compared
+                all 13 funding solutions compared
               </a>
               .
             </Text>

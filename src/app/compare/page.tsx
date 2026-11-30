@@ -54,7 +54,7 @@ export default function CompareIndexPage() {
               Each comparison walks through the structural difference, when each
               option fits, what it costs, and how Michael Kodinsky thinks about the
               decision after 15+ years arranging both. For a full side-by-side of
-              all 12 funding alternatives, see the{' '}
+              all 13 funding alternatives, see the{' '}
               <Link
                 href="/solutions/compare"
                 className="text-gold-500 hover:underline"

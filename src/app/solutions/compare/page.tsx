@@ -24,14 +24,14 @@ const PAGE_URL = 'https://servefunding.com/solutions/compare'
 export const metadata: Metadata = {
   title: 'Working Capital Alternatives Compared | Serve Funding',
   description:
-    '12 working capital alternatives compared side-by-side: speed, cost, range, collateral, and which to pick over the others. Updated for 2026.',
+    '13 working capital alternatives compared side-by-side: speed, cost, range, collateral, and which to pick over the others. Updated for 2026.',
   keywords:
     'working capital alternatives, business funding compared, invoice factoring vs asset-based lending, MCA vs working capital loan, SBA vs bridge loan, business loan comparison',
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: 'Working Capital Alternatives Compared',
     description:
-      'A side-by-side comparison of 12 funding options for growing businesses, with the trade-offs that actually matter when you have to pick one.',
+      'A side-by-side comparison of 13 funding options for growing businesses, with the trade-offs that actually matter when you have to pick one.',
     url: PAGE_URL,
     siteName: 'Serve Funding',
     type: 'article',
@@ -52,7 +52,7 @@ const itemListSchema = {
   '@type': 'ItemList',
   name: 'Working Capital Alternatives Compared',
   description:
-    '12 business funding solutions compared by speed, cost, range, collateral, and best-fit use case.',
+    '13 business funding solutions compared by speed, cost, range, collateral, and best-fit use case.',
   itemListOrder: 'https://schema.org/ItemListOrderAscending',
   numberOfItems: solutionComparisons.length,
   itemListElement: solutionComparisons.map((s, i) => ({
@@ -104,11 +104,11 @@ export default function SolutionsComparePage() {
               Working Capital Alternatives Compared
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-6">
-              12 funding solutions for growing businesses, side-by-side, with the trade-offs that actually decide which one is right for you.
+              13 funding solutions for growing businesses, side-by-side, with the trade-offs that actually decide which one is right for you.
             </Text>
             <Card className="p-6 bg-white border-l-4 border-l-gold-500">
               <Text className="text-gray-800">
-                <strong>Quick answer:</strong> growing companies that can&apos;t get a bank line have twelve real alternatives. They split along three axes: <strong>speed</strong> (days vs. weeks vs. months), <strong>cost</strong> (Prime + 2% on the cheap end, ~4% per month on the expensive end), and <strong>collateral</strong> (some products want AR, some want inventory, some want nothing). Serve Funding has placed $50MM+ across 100+ clients since 2021 by matching each business to the right combination across our extensive lender network. The right answer is almost never one product. It&apos;s two or three layered together.
+                <strong>Quick answer:</strong> growing companies that can&apos;t get a bank line have thirteen real alternatives. They split along three axes: <strong>speed</strong> (days vs. weeks vs. months), <strong>cost</strong> (Prime + 2% on the cheap end, ~4% per month on the expensive end), and <strong>collateral</strong> (some products want AR, some want inventory, some want nothing). Serve Funding has placed $50MM+ across 100+ clients since 2021 by matching each business to the right combination across our extensive lender network. The right answer is almost never one product. It&apos;s two or three layered together.
               </Text>
             </Card>
             <Text size="sm" className="text-gray-500 mt-3">
@@ -123,7 +123,7 @@ export default function SolutionsComparePage() {
         <Container>
           <div className="max-w-6xl mx-auto">
             <Heading size="h2" className="mb-6 text-olive-900">
-              The 12 alternatives at a glance
+              The 13 alternatives at a glance
             </Heading>
             <Text className="text-gray-700 mb-8 max-w-3xl">
               Every row is a real option. Read the table for the shape, then jump down to the section that fits your situation. Each one explains when to pick it over the others.
@@ -182,7 +182,7 @@ export default function SolutionsComparePage() {
               <strong>3. How long is the need?</strong> A 60-day timing gap before a contract closes is a bridge loan. A permanent shift in your working-capital baseline is an ABL line or an SBA loan. Mismatching the term to the need is how growing businesses end up rolling expensive bridge debt for two years.
             </Text>
             <Text className="text-gray-700">
-              Everything below is the same twelve options described in detail, with the trade-offs spelled out against the other eleven.
+              Everything below is the same thirteen options described in detail, with the trade-offs spelled out against the other twelve.
             </Text>
           </div>
         </Container>

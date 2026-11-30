@@ -45,7 +45,7 @@ export const solutionComparisons: SolutionComparison[] = [
     collateral: 'None, revenue-based',
     alternativeTo: ['debt-refinance', 'bridge-funding', 'asset-based-lending'],
     narrative:
-      'Working capital loans (also called revenue-based financing) underwrite to your bank deposits, not your tax return, which is exactly why they fund in days when a bank would take weeks. The trade-off is cost: at 1.25–4% per month they sit between a bank line and a merchant cash advance, but their fixed monthly payment is structurally safer than the daily-pull MCA structure that destroys cash flow. For most growing companies whose bank just said no, this is the first product we shop, and the one our debt-refinance work usually rolls borrowers into.',
+      'Working capital loans are the short-term, speed-first use of revenue-based underwriting (for larger, longer-term growth capital, see Revenue-Based Financing). They underwrite to your bank deposits, not your tax return, which is exactly why they fund in days when a bank would take weeks. The trade-off is cost: at 1.25–4% per month they sit between a bank line and a merchant cash advance, but their fixed monthly payment is structurally safer than the daily-pull MCA structure that destroys cash flow. For most growing companies whose bank just said no, this is the first product we shop, and the one our debt-refinance work usually rolls borrowers into.',
     pickIf: [
       'You need cash in days, not weeks',
       'Your bank line is maxed but revenue is growing',
@@ -64,9 +64,9 @@ export const solutionComparisons: SolutionComparison[] = [
     name: 'Revenue-Based Financing',
     positioning: 'Non-dilutive growth capital sized to revenue, for established companies with little to borrow against.',
     speed: '2–10 business days',
-    cost: '1.25%–4% per month (18–48% APR equivalent)',
+    cost: '1.25%–4% per month (roughly 18–48% a year in simple interest, before fees)',
     range: '$250K – $10M+',
-    collateral: 'None pledged, revenue-based',
+    collateral: 'No specific assets pledged; a general lien and owner guarantee are typical',
     alternativeTo: ['working-capital-loans', 'unsecured-debt', 'asset-based-lending'],
     narrative:
       'Revenue-based financing sizes a term loan or line of credit to roughly 10–15% of annual revenue and repays it on a fixed monthly payment. For a $2MM–$50MM company that is profitable and growing but asset-light, it is the cleanest way to fund hiring, expansion, or a large new contract without selling equity or waiting on an asset-based facility to underwrite. It costs more than a bank line or ABL, so it earns its place when there is little collateral to lend against, or when speed matters and the cheaper facility can follow behind it.',
