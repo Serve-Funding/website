@@ -312,7 +312,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "revenue-based-financing-revenue-requirement",
     q: "How much revenue do I need to qualify for revenue-based financing?",
-    a: "The strongest options start around $2MM in annual revenue. Facilities run $250K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
+    a: "The strongest options start around $2MM in annual revenue. Loans start around $100K, but the strongest options, and most of what we place, run $250K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
