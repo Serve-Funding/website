@@ -80,19 +80,19 @@ export const headerNavConfig: HeaderNavConfig = {
       basePath: '/solutions',
       items: [
         ...fundingSolutions.map(solution => {
-        // Mark the three featured products (working capital, invoice factoring, equipment)
-        const isFeatured = ['working-capital-loans', 'invoice-factoring', 'equipment-leasing'].includes(solution.id)
+        // Mark the three featured products (revenue-based financing, invoice factoring, equipment)
+        const isFeatured = ['revenue-based-financing', 'invoice-factoring', 'equipment-leasing'].includes(solution.id)
         return {
           name: getTitleAsString(solution.title),
           id: solution.id,
           featured: isFeatured,
           subtitle: isFeatured ? (
-            solution.id === 'working-capital-loans' ? 'RBF, MCA & short-term solutions' :
+            solution.id === 'revenue-based-financing' ? 'Growth capital sized to your revenue' :
             solution.id === 'invoice-factoring' ? 'Unlock cash from unpaid invoices' :
             'Equipment, machinery & vehicles'
           ) : undefined,
           icon: isFeatured ? (
-            solution.id === 'working-capital-loans' ? 'Zap' :
+            solution.id === 'revenue-based-financing' ? 'TrendingUp' :
             solution.id === 'invoice-factoring' ? 'FileText' :
             'Wrench'
           ) : undefined
@@ -106,7 +106,7 @@ export const headerNavConfig: HeaderNavConfig = {
       headerCta: {
         name: 'Which is right for me?',
         href: '/solutions/compare',
-        subtitle: 'Side-by-side comparison of all 12 options',
+        subtitle: 'Side-by-side comparison of all 13 options',
         icon: 'Scale',
       },
     },

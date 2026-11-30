@@ -1,7 +1,7 @@
 'use client'
 
 import Link from "next/link"
-import { Zap, FileText, Wrench, Scale, Building2, BookOpen } from "lucide-react"
+import { Zap, FileText, Wrench, Scale, Building2, BookOpen, TrendingUp } from "lucide-react"
 import { COLORS } from "@/lib/colors"
 import { trackNavClick } from "@/lib/tracking"
 import type { FeaturedDropdownItem, DropdownHeaderCta } from "@/lib/header-nav"
@@ -26,6 +26,7 @@ const regularItemClasses = "block px-4 py-2.5 text-sm font-medium transition-col
 const getIcon = (iconName?: string) => {
   const iconMap: Record<string, React.ReactNode> = {
     Zap: <Zap size={20} className="flex-shrink-0 mt-0.5" />,
+    TrendingUp: <TrendingUp size={20} className="flex-shrink-0 mt-0.5" />,
     FileText: <FileText size={20} className="flex-shrink-0 mt-0.5" />,
     Wrench: <Wrench size={20} className="flex-shrink-0 mt-0.5" />,
     Scale: <Scale size={20} className="flex-shrink-0 mt-0.5" />,

@@ -60,6 +60,30 @@ export const solutionComparisons: SolutionComparison[] = [
       'Borrowers refinancing out of MCA into working capital loans typically cut monthly debt service by 30–50% while preserving the speed that made them choose the MCA in the first place.',
   },
   {
+    id: 'revenue-based-financing',
+    name: 'Revenue-Based Financing',
+    positioning: 'Non-dilutive growth capital sized to revenue, for established companies with little to borrow against.',
+    speed: '2–10 business days',
+    cost: '1.25%–4% per month (18–48% APR equivalent)',
+    range: '$250K – $10M+',
+    collateral: 'None pledged, revenue-based',
+    alternativeTo: ['working-capital-loans', 'unsecured-debt', 'asset-based-lending'],
+    narrative:
+      'Revenue-based financing sizes a term loan or line of credit to roughly 10–15% of annual revenue and repays it on a fixed monthly payment. For a $2MM–$50MM company that is profitable and growing but asset-light, it is the cleanest way to fund hiring, expansion, or a large new contract without selling equity or waiting on an asset-based facility to underwrite. It costs more than a bank line or ABL, so it earns its place when there is little collateral to lend against, or when speed matters and the cheaper facility can follow behind it.',
+    pickIf: [
+      'You want growth capital without giving up equity',
+      'Revenue is strong but receivables, inventory, and equipment are thin or already pledged',
+      'You want a fixed monthly payment over a known term',
+      'You run a recurring-revenue business (SaaS, subscription, managed services) with steady deposits',
+    ],
+    skipIf: [
+      'You have $1MM+ of commercial receivables, where ABL or factoring costs 5–10 points less',
+      'You are burning cash against an ARR multiple, where venture debt fits better',
+    ],
+    proof:
+      'On a $1.2MM loan at 1.9% per month over 36 months, paying it off at month 18 with real early-payoff forgiveness saves about $133K of interest against the full schedule.',
+  },
+  {
     id: 'invoice-factoring',
     name: 'Invoice Factoring (AR Financing)',
     positioning: 'The cheapest fast option when your customers are creditworthy and your tax return isn\'t.',
