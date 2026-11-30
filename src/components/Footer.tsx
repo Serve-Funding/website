@@ -37,7 +37,7 @@ export function Footer() {
               <div>
                 <Heading size="h3" className="text-olive-900 font-bold mb-6">Solutions</Heading>
                 <div className="space-y-3 flex flex-col">
-                  <Link href="/solutions/working-capital-loans" className="text-olive-900 hover:text-gold-500 transition-colors">Working Capital Loans</Link>
+                  <Link href="/solutions/working-capital-loans" className="text-olive-900 hover:text-gold-500 transition-colors">Revenue-Based Financing</Link>
                   <Link href="/solutions/invoice-factoring" className="text-olive-900 hover:text-gold-500 transition-colors">Invoice Factoring</Link>
                   <Link href="/solutions/asset-based-lending" className="text-olive-900 hover:text-gold-500 transition-colors">Asset-Based Lending</Link>
                   <Link href="/solutions/equipment-leasing" className="text-olive-900 hover:text-gold-500 transition-colors">Equipment Leasing</Link>
