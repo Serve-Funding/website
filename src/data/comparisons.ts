@@ -289,7 +289,7 @@ export const comparisons: ComparisonPage[] = [
       {
         feature: 'Underwriting basis',
         productA: 'Two years of financials, tax returns, personal credit, asset review',
-        productB: 'Last 3–6 months of business bank statements, revenue trend',
+        productB: '12 months of business bank statements, weighted to the last 3, revenue trend',
       },
       {
         feature: 'Personal guarantee',
@@ -335,7 +335,7 @@ export const comparisons: ComparisonPage[] = [
         'You need money in days, not weeks',
         'Your bank line is maxed but revenue is trending up',
         'You want a fixed monthly payment, not daily MCA-style extractions',
-        'Your last 3–6 months of bank statements tell a stronger story than your tax return',
+        'Your last 12 months of bank statements tell a stronger story than your tax return',
         'The use of funds has a near-term payback (inventory, payroll, a contract about to close)',
       ],
     },
