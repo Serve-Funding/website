@@ -198,7 +198,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'what-is-working-capital-loan',
     q: 'What is a working capital loan?',
-    a: 'A working capital loan is short-term financing ($100K to $5MM+) that provides cash for payroll, inventory, and expenses, typically approved in 1-3 business days. These loans are based on revenue and growth potential rather than credit scores alone, with terms of 6-24 months. Modern working capital loans are often called merchant cash advances (MCAs) and can be used for inventory, marketing, hiring, or bridging payment term gaps.'
+    a: 'A working capital loan, also called revenue-based financing, is financing of $100K to $10MM+ that provides cash for payroll, inventory, and growth, typically approved in 1-3 business days. It is underwritten on revenue and bank deposits rather than credit scores alone, with a fixed monthly payment over 6-48 months. It is often confused with a merchant cash advance, but an MCA buys future receivables and collects through daily or weekly pulls, while this is a loan with a set monthly payment.'
   },
   {
     id: 'how-much-cost-wc-loan',
