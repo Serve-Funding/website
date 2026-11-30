@@ -203,7 +203,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'how-much-cost-wc-loan',
     q: 'What is the cost of working capital loans?',
-    a: 'Costs typically range from 1.5-4% per month (18-48% annualized) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
+    a: 'Costs typically range from 1.25%-4% per month (roughly 18%-48% effective APR) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
   },
   {
     id: 'can-use-wc-for-growth',
@@ -343,7 +343,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "how-much-revenue-based-financing-can-i",
     q: "How much revenue-based financing can I get?",
-    a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run $250K to $10MM+. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
+    a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run from about $100K to $10MM+, and most of what we place runs $250K and up. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -590,7 +590,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "rbf-approval-funding",
     q: "What is the fastest timeline for RBF?",
-    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days with funding within 1–5 business days of approval.",
+    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days, and funding lands 2–10 business days from a complete file (24–72 hours when payroll is the reason).",
     relatedSolutions: ["working-capital-loans"]
   },
 
@@ -726,7 +726,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'wc-loan-size',
     q: 'How much working capital can I borrow?',
-    a: 'As of 2026, working capital loans typically size at 10–15% of your annual revenue, with a practical range of $100K to $10MM+. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
+    a: 'As of 2026, working capital loans typically size at 10–15% of your annual revenue, with a practical range of $100K to $10MM+, and most of what we place runs $250K and up. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
     relatedSolutions: ['working-capital-loans']
   },
   {
@@ -1173,7 +1173,7 @@ export const solutionComparisonFAQs: FAQ[] = [
   {
     id: 'collateral-required',
     q: 'Do I need collateral to get business funding?',
-    a: 'Not always. Working capital loans and unsecured bridge capital don\'t require traditional collateral. They\'re approved based on revenue and growth trajectory. Invoice factoring uses your unpaid invoices as collateral. Asset-based lending requires hard assets (AR, inventory, equipment). Real estate lending requires property. We match you to the right product based on what you have available.',
+    a: 'Not always. Working capital loans (revenue-based financing) and unsecured bridge capital aren\'t underwritten against specific assets. They\'re approved based on revenue and growth trajectory, though revenue-based lenders usually file a blanket lien and ask for a personal guarantee. Invoice factoring uses your unpaid invoices as collateral. Asset-based lending requires hard assets (AR, inventory, equipment). Real estate lending requires property. We match you to the right product based on what you have available.',
     relatedSolutions: ['working-capital-loans', 'unsecured-debt', 'invoice-factoring', 'asset-based-lending']
   }
 ]
