@@ -294,7 +294,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "revenue-based-financing-collateral",
     q: "Do I need collateral for revenue-based financing?",
-    a: "No hard collateral is pledged, and there is no appraisal, field exam, or borrowing base. The loan is sized to your revenue, roughly 10%-15% of annual sales, based on twelve months of bank deposits. Most lenders do file a general lien and ask for an owner guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
+    a: "No specific hard asset is underwritten, and there is no appraisal, field exam, or borrowing base: the loan is sized to your revenue, roughly 10%-15% of annual sales, based on twelve months of bank deposits. That does not mean your assets stay unencumbered. Most lenders file a blanket lien on business assets and ask for a personal guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -312,7 +312,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "revenue-based-financing-revenue-requirement",
     q: "How much revenue do I need to qualify for revenue-based financing?",
-    a: "The strongest options start around $2MM in annual revenue. Loans run $100K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
+    a: "The strongest options start around $2MM in annual revenue. Facilities run $250K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
     relatedSolutions: ["working-capital-loans"]
   },
   {

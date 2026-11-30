@@ -42,7 +42,7 @@ export const solutionComparisons: SolutionComparison[] = [
     speed: '2–10 business days',
     cost: '1.25%–4% per month (18–48% APR equivalent)',
     range: '$100K – $10M+',
-    collateral: 'None, revenue-based',
+    collateral: 'No specific assets; blanket lien typical',
     alternativeTo: ['debt-refinance', 'bridge-funding', 'asset-based-lending'],
     narrative:
       'Working capital loans (also called revenue-based financing) underwrite to your bank deposits, not your tax return, which is exactly why they fund in days when a bank would take weeks. The trade-off is cost: at 1.25–4% per month they sit between a bank line and a merchant cash advance, but their fixed monthly payment is structurally safer than the daily-pull MCA structure that destroys cash flow. For most growing companies whose bank just said no, this is the first product we shop, and the one our debt-refinance work usually rolls borrowers into.',
