@@ -93,7 +93,7 @@ export const fundingSolutions: FundingSolution[] = [
       "Underwritten on 12 months of bank deposits, weighted to the last 3, rather than an appraisal or borrowing base",
       "No hard collateral pledged. Expect a general lien filing and an owner guarantee on most products, and we will tell you which up front",
       "Subordinate structures available that sit behind an existing bank line, ABL, or factor",
-      "Pricing 1.25%–4% per month all-in, roughly 18%–48% a year in simple interest before fees, set by deposit consistency, time in business, industry, and owner credit",
+      "Pricing 1.25%–4% per month, which is 15%–48% a year in simple interest before any fees, set by deposit consistency, time in business, industry, and owner credit",
       "Real early-payoff forgiveness on the better products, which can nearly halve the real cost",
       "Recurring-revenue businesses (SaaS, subscription, managed services) qualify on the same deposit-based underwriting",
       "Funding in 2–10 business days once twelve months of bank statements are in hand"
@@ -111,7 +111,7 @@ export const fundingSolutions: FundingSolution[] = [
     terms: [
       { label: "Loan size", value: "$250K-$10MM+, roughly 10%-15% of annual revenue. $10MM+ needs revenue well above $50MM" },
       { label: "Revenue band", value: "Built for $2MM-$50MM in annual revenue. Options thin out below $2MM" },
-      { label: "Pricing (2026)", value: "1.25%-4% per month, roughly 18%-48% a year in simple interest before fees. Compare offers on total dollar cost" },
+      { label: "Pricing (2026)", value: "1.25%-4% per month, which is 15%-48% a year in simple interest before any fees. Compare offers on total dollar cost" },
       { label: "Structure", value: "Term loan over 6-48 months, or a revolving line of credit from select lenders" },
       { label: "Payment", value: "Fixed monthly. No daily or weekly ACH, no percentage-of-revenue sweep" },
       { label: "Speed", value: "2-10 business days from a complete file" },

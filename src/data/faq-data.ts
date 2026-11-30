@@ -338,7 +338,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "what-does-revenue-based-financing-cost-in",
     q: "What does revenue-based financing cost in 2026?",
-    a: "1.25%-4% per month, roughly 18%-48% a year in simple interest before fees, depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
+    a: "1.25%-4% per month, which is 15%-48% a year in simple interest before any fees, depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
     relatedSolutions: ["revenue-based-financing"]
   },
   {
