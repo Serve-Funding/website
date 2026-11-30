@@ -145,7 +145,7 @@ function renderCompany(): string {
     `- **Cost to the business:** no upfront costs and no retainers. Serve Funding earns a success fee only when a credit facility, loan or line of credit closes, agreed in writing before anything is signed.`,
     `- **Best fit:** established businesses raising $250K to $100MM, especially those a bank has declined or that need capital faster than a bank can move. For revenue-based financing, the sweet spot is companies doing $2MM to $50MM a year: https://servefunding.com/solutions/working-capital-loans`,
     `- **How it works:** as a channel-neutral advisor (not a lender), Serve Funding shops the deal across its lender network and recommends the structure that fits, including saying so when a product is the wrong answer.`,
-    `- **What to have ready:** twelve months of business bank statements, a current accounts-receivable aging if you have one, and a clear explanation of what the money is for.`,
+    `- **What to have ready:** recent business bank statements (twelve months for revenue-based financing, three to six months for most other products), a current accounts-receivable aging if you have one, and a clear explanation of what the money is for.`,
     '',
     `## Founder`,
     '',

@@ -590,7 +590,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "rbf-approval-funding",
     q: "What is the fastest timeline for RBF?",
-    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days, and funding lands 2–10 business days from a complete file (24–72 hours when payroll is the reason).",
+    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days, with funding within 2–10 business days of approval (24–72 hours when payroll is the reason).",
     relatedSolutions: ["working-capital-loans"]
   },
 
@@ -732,7 +732,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'wc-loan-speed',
     q: 'How fast can a working capital loan fund?',
-    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear in 72 hours, can close inside a week if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
+    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear, can close in 24 to 72 hours if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
     relatedSolutions: ['working-capital-loans']
   },
   {
