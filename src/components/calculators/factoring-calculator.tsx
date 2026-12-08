@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { FACTORING_DEFAULTS, FACTORING_EXAMPLES, type FactoringExample } from '@/lib/calculator-defaults'
+import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import {
   checkFactoring,
   factoringSentence,
@@ -12,16 +13,17 @@ import {
   priceFactoring,
   type FactoringInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, ExampleChips, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, NumberField, Notice, OfferInHand, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'invoice-factoring-cost'
 
-export function FactoringCalculator() {
+export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const touch = useCalculatorUsage(SLUG)
-  const [invoice, setInvoice] = useState(FACTORING_DEFAULTS.invoice)
-  const [advancePct, setAdvancePct] = useState(FACTORING_DEFAULTS.advancePct)
-  const [feePct, setFeePct] = useState(FACTORING_DEFAULTS.feePctPer30)
-  const [daysOpen, setDaysOpen] = useState(FACTORING_DEFAULTS.daysOpen)
+  const v = prefill?.values ?? {}
+  const [invoice, setInvoice] = useState(v.invoice ?? FACTORING_DEFAULTS.invoice)
+  const [advancePct, setAdvancePct] = useState(v.advancePct ?? FACTORING_DEFAULTS.advancePct)
+  const [feePct, setFeePct] = useState(v.feePctPer30 ?? FACTORING_DEFAULTS.feePctPer30)
+  const [daysOpen, setDaysOpen] = useState(v.daysOpen ?? FACTORING_DEFAULTS.daysOpen)
 
   const on = (set: (v: string) => void) => (v: string) => {
     touch()
@@ -68,6 +70,7 @@ export function FactoringCalculator() {
                 <Stat label="Rebate when paid" value={formatMoney(r.rebate)} sub="The reserve, after the fee" />
                 <Stat label="Annualized cost" value={formatApr(r.apr)} sub="Yearly rate on the advance" />
               </dl>
+              <OfferInHand slug={SLUG} />
             </>
           )}
         </div>

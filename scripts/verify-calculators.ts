@@ -24,10 +24,25 @@ import {
   FACTORING_EXAMPLES,
   LOAN_DEFAULTS,
   LOAN_EXAMPLES,
+  PAYOFF_DEFAULTS,
+  PAYOFF_SITUATIONS,
+  PAYOFF_SITUATION_IDS,
 } from '../src/lib/calculator-defaults'
+import { parsePrefill, FUNDING_NOTE } from '../src/lib/calculator-prefill'
+import { readFileSync } from 'node:fs'
 import {
   annuityPayment,
+  applyScenario,
   aprFromPayments,
+  breakEvenMargin,
+  evaluatePayoff,
+  expectedProfit,
+  longLoanTotals,
+  mortgageSentence,
+  netGain,
+  offerBadges,
+  payoffVerdict,
+  REFERENCE_STRUCTURES,
   discoverHref,
   formatApr,
   fundingBucket,
@@ -253,6 +268,192 @@ for (const [i, o] of COMPARE_EXAMPLE.offers.entries()) {
   check(`compare example offer ${i} prices`, r !== null)
   check(`compare example offer ${i} has no note`, rangeNote(o.pricing === 'factor' ? 'factor' : 'loanApr', parseNumber(o.rate)) === null)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Will the money pay for itself?
+// ---------------------------------------------------------------------------------------------
+check('pay tool is first on the hub', calculators[0].id === 'will-the-money-pay-for-itself')
+
+const base = { amount: 100000, termMonths: 6, revenue: 250000, margin: 0.2 }
+check('expected profit is revenue x margin', expectedProfit(250000, 0.2) === 50000)
+check('break-even margin is cost / revenue', breakEvenMargin(25000, 250000) === 0.1)
+check('net gain is profit minus cost', netGain(250000, 0.2, 35000) === 15000)
+check('net gain goes negative when cost beats profit', netGain(100000, 0.15, 25000) === -10000)
+check('break-even and net gain are null for unusable input',
+  breakEvenMargin(10, 0) === null && breakEvenMargin(NaN, 100) === null && breakEvenMargin(-1, 100) === null &&
+  breakEvenMargin(10, Infinity) === null && netGain(NaN, 0.2, 5) === null && netGain(100, 2, 5) === null && expectedProfit(100, -0.1) === null)
+
+// $100,000 over 6 months, $250,000 of revenue at 20%. Bank loan priced by the closed-form annuity here, not the library.
+const monthly = 0.11 / 12
+const bankPmt = (100000 * monthly) / (1 - Math.pow(1 + monthly, -6))
+const bankCost = bankPmt * 6 - 100000
+check('hand figure: bank cost is about $3,232.73', near(bankCost, 3232.73, 0.01), String(bankCost))
+const ref = evaluatePayoff(base)
+check('reference example prices', ref !== null)
+if (ref) {
+  check('ref profit $50,000', ref.profit === 50000)
+  check('ref three structures in order', ref.structures.map(x => x.id).join() === 'bank,revenue,advance')
+  check('ref bank cost matches the annuity', near(ref.structures[0].cost, bankCost, 1e-6) && near(ref.structures[0].cost, 3232.73, 0.01))
+  check('ref revenue-based cost is $25,000 (1.25 x $100,000 less the principal)', near(ref.structures[1].cost, 25000, 1e-6))
+  check('ref cash advance cost is $35,000', near(ref.structures[2].cost, 35000, 1e-6))
+  check('ref net gains', near(ref.structures[0].netGain, 46767.27, 0.01) && near(ref.structures[1].netGain, 25000, 1e-6) && near(ref.structures[2].netGain, 15000, 1e-6))
+  check('ref break-even margins', near(ref.structures[0].breakEvenMargin, 3232.73 / 250000, 1e-6) && near(ref.structures[1].breakEvenMargin, 0.1, 1e-9) && near(ref.structures[2].breakEvenMargin, 0.14, 1e-9))
+  check('ref verdicts room, room, tight', ref.structures.map(x => x.verdict.level).join() === 'room,room,tight', ref.structures.map(x => x.verdict.level).join())
+  check('ref cost range', near(ref.costRange.min, bankCost, 1e-6) && near(ref.costRange.max, 35000, 1e-6))
+  check('ref break-even range', near(ref.breakEvenRange.max, 0.14, 1e-9))
+  check('reference structures are 11% APR, 1.25 and 1.35', REFERENCE_STRUCTURES[0].apr === 0.11 && REFERENCE_STRUCTURES[1].factor === 1.25 && REFERENCE_STRUCTURES[2].factor === 1.35)
+}
+
+// Verdict thresholds sit exactly where the method note says.
+const level = (profit: number, cost: number) => payoffVerdict(profit, cost)?.level ?? null
+check('verdict: 2.0x is room', level(50000, 25000) === 'room')
+check('verdict: just under 2.0x is tight', level(49999, 25000) === 'tight')
+check('verdict: 1.25x is tight', level(31250, 25000) === 'tight')
+check('verdict: just under 1.25x is barely', level(31249, 25000) === 'barely')
+check('verdict: exactly covering is barely', level(25000, 25000) === 'barely')
+check('verdict: just short loses', level(24999, 25000) === 'loses')
+check('verdict: free money with profit is room', level(1000, 0) === 'room')
+check('verdict: negative cost is null', payoffVerdict(1000, -1) === null && payoffVerdict(NaN, 1000) === null)
+check('verdict text for a loss names the shortfall and the alternatives',
+  /costs more than it earns/i.test(payoffVerdict(15000, 25000)?.text ?? '') && /\$10,000/.test(payoffVerdict(15000, 25000)?.text ?? '') && /smaller amount, a cheaper structure, or waiting/.test(payoffVerdict(15000, 25000)?.text ?? ''))
+
+// Scenarios.
+const lower = applyScenario(base, 'lower-revenue')
+check('lower-revenue scenario takes 20% off revenue only', !!lower && near(lower.revenue, 200000, 1e-6) && lower.termMonths === 6 && lower.amount === 100000)
+const late = applyScenario(base, 'late-payment')
+check('late scenario adds a month to the term only', !!late && late.termMonths === 7 && late.revenue === 250000)
+check('late scenario past the term limit is null', applyScenario({ ...base, termMonths: 120 }, 'late-payment') === null)
+check('planned scenario is the input unchanged', JSON.stringify(applyScenario(base, 'planned')) === JSON.stringify(base))
+const refLow = evaluatePayoff(base, 'lower-revenue')
+check('revenue 20% lower: profit $40,000, advance leaves $5,000, break-even 17.5%',
+  !!refLow && near(refLow.profit, 40000, 1e-6) && near(refLow.structures[2].netGain, 5000, 1e-6) && near(refLow.structures[2].breakEvenMargin, 0.175, 1e-9) && refLow.structures[2].verdict.level === 'barely')
+const refLate = evaluatePayoff(base, 'late-payment')
+check('late: bank loan costs more, factor-rate costs do not move',
+  !!refLate && !!ref && refLate.structures[0].cost > ref.structures[0].cost && near(refLate.structures[1].cost, 25000, 1e-6) && near(refLate.structures[2].cost, 35000, 1e-6) && refLate.input.termMonths === 7)
+
+// The offer in hand.
+const offerFactor = evaluatePayoff(base, 'planned', { pricing: 'factor', rate: 1.35 })
+check('offer at 1.35 prices like the cash advance', !!offerFactor?.offer && near(offerFactor.offer.cost, 35000, 1e-6) && offerFactor.offer.id === 'offer')
+const offerApr = evaluatePayoff(base, 'planned', { pricing: 'apr', rate: 0.24, feePct: 0.02 })
+const offerAprDirect = priceOffer({ funding: 100000, apr: 0.24, feePct: 0.02, termMonths: 6, freq: 'monthly' })
+check('offer at 24% APR with a fee prices like priceOffer', !!offerApr?.offer && !!offerAprDirect && near(offerApr.offer.cost, offerAprDirect.cost, 1e-6))
+check('an unusable offer leaves the reference result intact', (() => { const x = evaluatePayoff(base, 'planned', { pricing: 'factor', rate: 9 }); return !!x && x.offer === null && x.structures.length === 3 })())
+
+// Invalid input returns null, never NaN.
+const badPayoff: Array<[string, unknown]> = [
+  ['zero amount', evaluatePayoff({ ...base, amount: 0 })],
+  ['negative amount', evaluatePayoff({ ...base, amount: -5 })],
+  ['zero term', evaluatePayoff({ ...base, termMonths: 0 })],
+  ['term over 120', evaluatePayoff({ ...base, termMonths: 121 })],
+  ['zero revenue', evaluatePayoff({ ...base, revenue: 0 })],
+  ['margin over 100%', evaluatePayoff({ ...base, margin: 1.5 })],
+  ['negative margin', evaluatePayoff({ ...base, margin: -0.1 })],
+  ['NaN margin', evaluatePayoff({ ...base, margin: NaN })],
+  ['Infinity revenue', evaluatePayoff({ ...base, revenue: Infinity })],
+]
+for (const [name, value] of badPayoff) check(`payoff invalid input returns null: ${name}`, value === null)
+
+// Every situation example prices, lands in its bands, and reads honestly.
+const EXPECTED_LEVELS: Record<string, string> = {
+  'big-order': 'room,room,tight',
+  inventory: 'room,room,room',
+  equipment: 'room,room,tight',
+  'slow-payers': 'room,loses,loses',
+  growth: 'room,tight,barely',
+  acquisition: 'room,tight,barely',
+}
+check('six situations with the published ids', PAYOFF_SITUATIONS.map(x => x.id).join() === PAYOFF_SITUATION_IDS.join() && PAYOFF_SITUATIONS.length === 6)
+check('defaults are the big-order example', PAYOFF_DEFAULTS.amount === '100000' && PAYOFF_DEFAULTS.termMonths === '6' && PAYOFF_DEFAULTS.revenue === '250000' && PAYOFF_DEFAULTS.margin === '20')
+let honestCase = false
+for (const sit of PAYOFF_SITUATIONS) {
+  const r = evaluatePayoff({ amount: parseNumber(sit.amount), termMonths: parseNumber(sit.termMonths), revenue: parseNumber(sit.revenue), margin: parseNumber(sit.margin) / 100 })
+  check(`situation prices: ${sit.id}`, r !== null)
+  if (!r) continue
+  check(`situation verdicts: ${sit.id}`, r.structures.map(x => x.verdict.level).join() === EXPECTED_LEVELS[sit.id], r.structures.map(x => x.verdict.level).join())
+  check(`situation has no range note: ${sit.id}`, rangeNote('payoffTerm', parseNumber(sit.termMonths)) === null && rangeNote('payoffMargin', parseNumber(sit.margin)) === null)
+  check(`situation reads as plain English: ${sit.id}`, sit.label.length > 0 && sit.description.endsWith('.') && !/typical|quote/i.test(sit.label + sit.description))
+  check(`situation costs are ordered bank < revenue-based < advance: ${sit.id}`, r.structures[0].cost < r.structures[1].cost && r.structures[1].cost < r.structures[2].cost)
+  if (r.structures[2].verdict.level === 'loses') honestCase = true
+}
+check('at least one example does not pay for itself under the dearest structure', honestCase)
+inBand('payoff default term', 'payoffTerm', PAYOFF_DEFAULTS.termMonths)
+inBand('payoff default margin', 'payoffMargin', PAYOFF_DEFAULTS.margin)
+check('payoff margin note fires for 70% and 1%', rangeNote('payoffMargin', 70) !== null && rangeNote('payoffMargin', 1) !== null)
+check('payoff term note fires for 48 months', rangeNote('payoffTerm', 48) !== null)
+
+// Compare tool: a badge only where the offers genuinely differ.
+const pricedOffer = (o: Parameters<typeof priceOffer>[0]) => priceOffer(o)
+const same = { funding: 100000, factor: 1.3, termMonths: 6, freq: 'daily' as const }
+const identical = offerBadges([pricedOffer(same), pricedOffer(same)])
+check('identical offers earn no badge', identical.every(b => b.length === 0), JSON.stringify(identical))
+check('a single offer earns no badge', offerBadges([pricedOffer(same), null]).every(b => b.length === 0))
+check('no offers earn no badge', offerBadges([null, null]).every(b => b.length === 0))
+const cheaper = offerBadges([pricedOffer(same), pricedOffer({ ...same, factor: 1.2 })])
+check('a cheaper offer is badged on cost and rate, not on cash', cheaper[0].length === 0 && cheaper[1].join() === 'Cheapest per year,Cheapest in total dollars', JSON.stringify(cheaper))
+const moreCash = offerBadges([pricedOffer(same), pricedOffer({ ...same, feePct: 0.05 })])
+check('cash badge goes to the offer with no fee only when cash differs', moreCash[0].includes('Most cash today') && !moreCash[1].includes('Most cash today'), JSON.stringify(moreCash))
+const tieOfThree = offerBadges([pricedOffer(same), pricedOffer(same), pricedOffer({ ...same, factor: 1.4 })])
+check('two tied best offers share a badge against a worse third', tieOfThree[0].length > 0 && tieOfThree[1].join() === tieOfThree[0].join() && tieOfThree[2].length === 0)
+
+// Mortgage framing: computed, and exactly the words the hub uses.
+const house = longLoanTotals(500000, 0.05, 360)
+check('mortgage totals ($2,684.11 a month, $966,279 back)', !!house && near(house.payment, 2684.11, 0.01) && near(house.payback, 966279, 1))
+const MORTGAGE_TEXT =
+  'Buy a house with a $500,000 mortgage over 30 years at 5% and you pay back about $966,000. The extra, about $466,000, is the cost of the money.'
+check('mortgage sentence is the owner-approved wording, computed', mortgageSentence() === MORTGAGE_TEXT, mortgageSentence())
+check('long loan rejects unusable input', longLoanTotals(0, 0.05, 360) === null && longLoanTotals(1000, NaN, 360) === null && longLoanTotals(1000, 0.05, 0) === null)
+const loanCalc = calculators.find(c => c.id === 'total-cost-of-a-loan')
+check('loan capsule leads with the mortgage, then the business loan', !!loanCalc && loanCalc.answer.startsWith(MORTGAGE_TEXT) && loanCalc.answer.includes('A business loan works the same way'))
+check('loan worked example opens with the mortgage', workedExample('total-cost-of-a-loan')[0].includes('$966,000') && workedExample('total-cost-of-a-loan')[0].includes('$466,000'))
+const hubSource = readFileSync(new URL('../src/app/calculators/page.tsx', import.meta.url), 'utf8')
+check('hub hero is computed, with no typed borrow/repay line', hubSource.includes('mortgageSentence()') && !/Borrow \$[\d,]+, repay about/.test(hubSource))
+check('no calculator copy types a "borrow ... repay about" headline', !/Borrow \$[\d,]+[^.]*repay about/.test(JSON.stringify(calculators)))
+
+// Query-param pre-fill: a published contract. Valid values apply and clamp; hostile values are ignored.
+const pf = (slug: string, qs: string) => parsePrefill(slug, new URLSearchParams(qs))
+const fr = pf('factor-rate-to-apr', 'amount=250000&factor=1.35&months=6&freq=weekly&fee=2&revenue=80000')
+check('prefill factor tool: every param applies', JSON.stringify(fr.values) === JSON.stringify({ funding: '250000', factor: '1.35', termMonths: '6', feePct: '2', revenue: '80000', freq: 'weekly' }), JSON.stringify(fr.values))
+const lo = pf('total-cost-of-a-loan', 'amount=500000&apr=7.25&months=84&fee=1')
+check('prefill loan tool', lo.values.funding === '500000' && lo.values.apr === '7.25' && lo.values.termMonths === '84' && lo.values.feePct === '1', JSON.stringify(lo.values))
+const fa = pf('invoice-factoring-cost', 'invoice=60000&advance=90&fee=1.5&days=60')
+check('prefill factoring tool', fa.values.invoice === '60000' && fa.values.advancePct === '90' && fa.values.feePctPer30 === '1.5' && fa.values.daysOpen === '60', JSON.stringify(fa.values))
+const pa = pf('will-the-money-pay-for-itself', 'amount=90000&months=5&revenue=200000&margin=18')
+check('prefill pay tool', pa.values.funding === '90000' && pa.values.termMonths === '5' && pa.values.revenue === '200000' && pa.values.margin === '18' && pa.values.situation === undefined, JSON.stringify(pa.values))
+const ps = pf('will-the-money-pay-for-itself', 'situation=slow-payers')
+check('prefill situation loads the example', ps.values.situation === 'slow-payers' && ps.values.funding === '80000' && ps.values.termMonths === '3' && ps.values.revenue === '120000' && ps.values.margin === '15')
+const pso = pf('will-the-money-pay-for-itself', 'situation=growth&amount=50000')
+check('prefill situation then numeric params override', pso.values.situation === 'growth' && pso.values.funding === '50000' && pso.values.margin === '20')
+for (const id of PAYOFF_SITUATION_IDS) check(`prefill accepts situation ${id}`, pf('will-the-money-pay-for-itself', `situation=${id}`).values.situation === id)
+check('prefill compare tool reads revenue only', JSON.stringify(pf('compare-offers', 'revenue=90000&amount=5&factor=1.3').values) === JSON.stringify({ revenue: '90000' }))
+for (const f of ['daily', 'weekly', 'monthly']) check(`prefill freq ${f}`, pf('factor-rate-to-apr', `freq=${f}`).values.freq === f)
+
+const clamped = pf('factor-rate-to-apr', 'amount=99999999999999&factor=9&months=500&fee=99&revenue=99999999999999')
+check('prefill clamps to field bounds', clamped.values.funding === '10000000000' && clamped.values.factor === '2.5' && clamped.values.termMonths === '120' && clamped.values.feePct === '30' && clamped.values.revenue === '10000000000', JSON.stringify(clamped.values))
+check('prefill clamps small values up', pf('factor-rate-to-apr', 'factor=0.4&months=0.2').values.factor === '1' && pf('factor-rate-to-apr', 'months=0.2').values.termMonths === '1')
+check('prefill clamps percents', pf('invoice-factoring-cost', 'advance=250&days=9999&fee=50').values.advancePct === '100' && pf('invoice-factoring-cost', 'days=9999').values.daysOpen === '365' && pf('invoice-factoring-cost', 'fee=50').values.feePctPer30 === '20')
+check('prefill margin clamps to 100', pf('will-the-money-pay-for-itself', 'margin=250').values.margin === '100')
+check('prefill zero fee and zero margin apply, zero amount does not',
+  pf('factor-rate-to-apr', 'fee=0').values.feePct === '0' && pf('will-the-money-pay-for-itself', 'margin=0').values.margin === '0' && pf('factor-rate-to-apr', 'amount=0').values.funding === undefined)
+const hostileQs = [
+  'amount=-5&factor=abc', 'amount=1e9', 'amount=Infinity&factor=NaN', 'amount=%3Cscript%3E&factor=1.3%20OR%201%3D1', 'amount=12abc', 'amount=&factor=&months=',
+  'amount=1,000', 'amount=$5000', 'amount=0x10', 'amount=--5', 'amount=5.&factor=.5', 'freq=hourly&amount=', 'freq=DAILY', 'freq=daily%20', 'freq[]=daily',
+  'amount=' + '9'.repeat(40), 'amount=1&amount=-1', '__proto__=x&constructor=y&toString=z', 'situation=__proto__', 'situation=BIG-ORDER', 'situation=nope&margin=-3',
+]
+for (const qs of hostileQs) {
+  for (const slug of ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'will-the-money-pay-for-itself', 'compare-offers']) {
+    const v = pf(slug, qs).values
+    const bad = Object.entries(v).filter(([k, x]) => k !== 'freq' && k !== 'situation' && !(typeof x === 'string' && /^\d+(\.\d+)?$/.test(x) && Number(x) >= 0 && Number.isFinite(Number(x))))
+    check(`hostile query is safe: ${slug} ?${qs.slice(0, 40)}`, bad.length === 0 && (v.freq === undefined || ['daily', 'weekly', 'monthly'].includes(v.freq)) && (v.situation === undefined || (PAYOFF_SITUATION_IDS as readonly string[]).includes(v.situation)), JSON.stringify(v))
+  }
+}
+check('hostile amount=-5 and factor=abc are both ignored', Object.keys(pf('factor-rate-to-apr', 'amount=-5&factor=abc').values).length === 0)
+check('unknown params and other tools\' params are ignored', Object.keys(pf('total-cost-of-a-loan', 'utm_source=x&foo=1&factor=1.3&freq=daily&invoice=5').values).length === 0)
+check('unknown slug yields nothing', Object.keys(pf('nope', 'amount=5').values).length === 0)
+check('from=funding sets the note flag on every tool', ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'will-the-money-pay-for-itself', 'compare-offers'].every(slug => pf(slug, 'from=funding').fromFunding))
+check('from=anything else does not', !pf('compare-offers', 'from=Funding').fromFunding && !pf('compare-offers', 'from=blog').fromFunding && !pf('compare-offers', '').fromFunding)
+check('funding note wording', FUNDING_NOTE === "Starting from example numbers based on the funding story you were reading. They are illustrative, not that client's terms. Change anything.")
+check('prefill output is deterministic and never mutates defaults', JSON.stringify(pf('factor-rate-to-apr', 'amount=5')) === JSON.stringify(pf('factor-rate-to-apr', 'amount=5')))
+
 
 if (failures > 0) {
   console.error(`\n${failures} calculator check(s) failed.`)

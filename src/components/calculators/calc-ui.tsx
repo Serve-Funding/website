@@ -6,7 +6,7 @@ import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { COLORS } from '@/lib/colors'
 import { trackEvent } from '@/lib/tracking'
-import { discoverHref, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
+import { discoverHref, formatMoney, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
 import { EXAMPLES_DISCLAIMER, RANGES, rangeNote, type RangeKey, type RangeNote } from '@/data/calculator-ranges'
 
 /** Fires `calculator_used` once per page load, on the first input change. Carries the slug only. */
@@ -177,7 +177,13 @@ export function Segmented<T extends string>({ name, legend, value, options, onCh
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
-            <span className="block px-4 py-2 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 peer-checked:bg-[#65773d] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-[#323b1e]">
+            <span
+              className={`block px-4 py-2 text-sm font-semibold transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-[#323b1e] ${
+                value === o.value
+                  ? 'bg-[#65773d] text-white hover:bg-[#65773d] hover:text-white'
+                  : 'bg-white text-gray-700 hover:bg-[#eef1e3] hover:text-[#323b1e]'
+              }`}
+            >
               {o.label}
             </span>
           </label>
@@ -200,10 +206,12 @@ export function FrequencyField({ name, value, onChange }: { name: string; value:
 interface ExampleChipsProps {
   examples: ReadonlyArray<{ label: string; onSelect: () => void }>
   title?: string
+  /** Label of the chip that is currently loaded, if any. */
+  activeLabel?: string
 }
 
 /** "Start from an example" chips: each loads a whole realistic scenario. */
-export function ExampleChips({ examples, title = 'Start from an example' }: ExampleChipsProps) {
+export function ExampleChips({ examples, title = 'Start from an example', activeLabel }: ExampleChipsProps) {
   return (
     <div>
       <p className="mb-2 text-xs font-semibold text-gray-600">{title}</p>
@@ -213,7 +221,10 @@ export function ExampleChips({ examples, title = 'Start from an example' }: Exam
             key={e.label}
             type="button"
             onClick={e.onSelect}
-            className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d]"
+            aria-pressed={activeLabel === undefined ? undefined : activeLabel === e.label}
+            className={`rounded-md border px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d] ${
+              activeLabel === e.label ? 'border-[#65773d] bg-[#eef1e3]' : 'border-gray-300 bg-white'
+            }`}
           >
             {e.label}
           </button>
@@ -279,14 +290,59 @@ export function CostBar({ received, cost, receivedLabel }: { received: number; c
   )
 }
 
+/** A short, honest strip under the results for someone holding a real offer. No fees, no promises. */
+export function OfferInHand({ slug }: { slug: string }) {
+  return (
+    <div className="rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700">
+      <span className="font-semibold text-[#323b1e]">Offer in hand?</span> Numbers look off, or too good? Send us the offer and we will tell you what we see.{' '}
+      <Link
+        href={discoverHref(slug, null)}
+        onClick={() => trackEvent('calculator_cta_click', { slug, placement: 'offer_in_hand' })}
+        className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]"
+      >
+        Send us the offer
+      </Link>
+    </div>
+  )
+}
+
+/** Profit and cost as two flat bars on one shared scale, so the comparison reads at a glance. */
+export function ProfitCostBars({ profit, cost, scale, label }: { profit: number; cost: number; scale: number; label: string }) {
+  const width = (v: number) => `${scale > 0 ? Math.max(0, Math.min(100, (v / scale) * 100)) : 0}%`
+  return (
+    <div role="img" aria-label={label} className="space-y-1.5">
+      {[
+        { name: 'Expected profit', value: profit, color: COLORS.primary },
+        { name: 'Cost of the money', value: cost, color: COLORS.tertiary },
+      ].map(b => (
+        <div key={b.name} className="flex items-center gap-3 text-xs text-gray-700">
+          <span className="w-28 shrink-0">{b.name}</span>
+          <div className="h-3 flex-1 rounded-sm" style={{ backgroundColor: COLORS.gray }}>
+            <div className="h-3 rounded-sm" style={{ width: width(b.value), backgroundColor: b.color }} />
+          </div>
+          <span className="w-20 shrink-0 text-right font-semibold tabular-nums text-gray-800">{formatMoney(b.value)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** The one call to action on a tool page. The Discover link carries the amount bucket when there is one. */
-export function CalculatorCta({ slug, amount }: { slug: string; amount: number | null }) {
+export function CalculatorCta({
+  slug,
+  amount,
+  title = 'Weighing an offer and want a second set of eyes?',
+  text = 'Tell us what you are looking at. A short conversation, no obligation.',
+}: {
+  slug: string
+  amount: number | null
+  title?: string
+  text?: string
+}) {
   return (
     <div className="mt-8 rounded-2xl p-6 text-center" style={{ backgroundColor: COLORS.background }}>
-      <p className="text-lg font-semibold text-[#323b1e]">Weighing an offer and want a second set of eyes?</p>
-      <p className="mx-auto mt-1 max-w-xl text-gray-700">
-        Tell us what you are looking at. A short conversation, no obligation.
-      </p>
+      <p className="text-lg font-semibold text-[#323b1e]">{title}</p>
+      <p className="mx-auto mt-1 max-w-xl text-gray-700">{text}</p>
       <Link
         href={discoverHref(slug, amount)}
         onClick={() => trackEvent('calculator_cta_click', { slug })}

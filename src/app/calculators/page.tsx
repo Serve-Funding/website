@@ -6,11 +6,12 @@ import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getWebPageSchema } from '@/lib/schema-generators'
 import { lastUpdated } from '@/data/last-updated.generated'
 import { calculators } from '@/data/calculators'
+import { mortgageSentence } from '@/lib/finance-math'
 
 export const metadata: Metadata = {
   title: 'Business Funding Cost Calculators | Serve Funding',
   description:
-    'Free calculators that show what business funding really costs: factor rate to APR, total loan cost, offer comparison and invoice factoring cost.',
+    'Free calculators that show what business funding really costs and whether it pays for itself: factor rate to APR, loan cost, offer comparison and factoring.',
   alternates: { canonical: 'https://servefunding.com/calculators' },
   openGraph: {
     title: 'Business Funding Cost Calculators',
@@ -49,10 +50,10 @@ export default function CalculatorsIndexPage() {
               What does the money really cost?
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-3">
-              Borrow $100,000, repay about $119,000. The extra is the cost of the money.
+              {mortgageSentence()} These calculators do the same for business funding.
             </Text>
             <Text className="text-gray-600">
-              These calculators lay a funding offer out like a mortgage statement: what you receive, what you repay, and what the difference works out to per dollar and per year. They are for learning, and they do not quote any lender&apos;s or Serve Funding&apos;s pricing.
+              The point is a decision, not just a price: will the money earn more than it costs? These tools lay a funding offer out like a mortgage statement and set it against what you expect to make. They are for learning, and they do not quote any lender&apos;s or Serve Funding&apos;s pricing.
             </Text>
           </FadeIn>
         </Container>

@@ -97,3 +97,88 @@ export const COMPARE_EXAMPLE: { revenue: string; offers: CompareOfferDefaults[] 
     { pricing: 'factor', rate: '1.35', funding: '100000', termMonths: '6', freq: 'daily', feePct: '' },
   ],
 }
+
+export const PAYOFF_SITUATION_IDS = ['big-order', 'inventory', 'equipment', 'slow-payers', 'growth', 'acquisition'] as const
+export type PayoffSituationId = (typeof PAYOFF_SITUATION_IDS)[number]
+
+export interface PayoffSituation {
+  id: PayoffSituationId
+  label: string
+  /** One plain sentence, shown after "Example:". */
+  description: string
+  amount: string
+  termMonths: string
+  revenue: string
+  /** Percent. */
+  margin: string
+}
+
+/** "What is the money for?" chips. Each loads an editable example, never a quote. */
+export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
+  {
+    id: 'big-order',
+    label: 'A big order',
+    description:
+      'A manufacturer has a purchase order from a large customer and needs money to buy materials and build it before the customer pays.',
+    amount: '100000',
+    termMonths: '6',
+    revenue: '250000',
+    margin: '20',
+  },
+  {
+    id: 'inventory',
+    label: 'Seasonal inventory',
+    description: 'A retailer buys inventory ahead of its busy season and sells it through over the following months.',
+    amount: '60000',
+    termMonths: '6',
+    revenue: '150000',
+    margin: '35',
+  },
+  {
+    id: 'equipment',
+    label: 'Equipment that adds capacity',
+    description: 'A business buys a machine that lets it take on more work than it can handle today.',
+    amount: '120000',
+    termMonths: '24',
+    revenue: '200000',
+    margin: '30',
+  },
+  {
+    id: 'slow-payers',
+    label: 'Slow-paying customers (a cash gap)',
+    description:
+      'A contractor waits 60 to 90 days on a general contractor to be paid, and needs money for payroll and materials in the meantime.',
+    amount: '80000',
+    termMonths: '3',
+    revenue: '120000',
+    margin: '15',
+  },
+  {
+    id: 'growth',
+    label: 'A hiring or growth push',
+    description: 'A business hires a sales team or opens a new channel, and expects the new revenue to build over a year.',
+    amount: '75000',
+    termMonths: '12',
+    revenue: '150000',
+    margin: '20',
+  },
+  {
+    id: 'acquisition',
+    label: 'Buying a business or location',
+    description: 'An owner buys a competitor or a second location, and counts the revenue it brings over the next two years.',
+    amount: '250000',
+    termMonths: '24',
+    revenue: '600000',
+    margin: '15',
+  },
+]
+
+export const PAYOFF_DEFAULTS = {
+  amount: PAYOFF_SITUATIONS[0].amount,
+  termMonths: PAYOFF_SITUATIONS[0].termMonths,
+  revenue: PAYOFF_SITUATIONS[0].revenue,
+  margin: PAYOFF_SITUATIONS[0].margin,
+  offerPricing: 'factor' as 'factor' | 'apr',
+  offerRate: '',
+  offerFeePct: '',
+}

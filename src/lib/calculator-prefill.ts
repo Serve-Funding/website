@@ -1,0 +1,129 @@
+/**
+ * Query-param pre-fill for the /calculators tools. A PUBLISHED CONTRACT: other builders generate links to it,
+ * so never rename a parameter. Values are INITIAL only, parsed here once, clamped to the bounds the fields use.
+ *
+ * Params per tool (percents are typed as 12, not 0.12; all numbers plain digits with an optional decimal part):
+ *   factor-rate-to-apr            amount, factor, months, freq (daily|weekly|monthly), fee (percent), revenue
+ *   total-cost-of-a-loan          amount, apr (percent), months, fee (percent)
+ *   invoice-factoring-cost        invoice, advance (percent), fee (percent per 30 days), days
+ *   will-the-money-pay-for-itself amount, months, revenue, margin (percent),
+ *                                 situation (big-order|inventory|equipment|slow-payers|growth|acquisition)
+ *   compare-offers                revenue only
+ *   any tool                      from=funding shows a neutral "example numbers from a funding story" note
+ *
+ * Rules: unknown params are ignored; a value that is not a plain non-negative number is ignored; a number is
+ * clamped into the field's bounds (zero is ignored where the field cannot be zero); enumerations map known
+ * values only, case-sensitively, and anything else is dropped. The URL is untrusted input.
+ * `situation` loads that example first, then any numeric param overrides it.
+ */
+
+import { FIELD_LIMITS as L, type Frequency } from '@/lib/finance-math'
+import { PAYOFF_SITUATIONS, PAYOFF_SITUATION_IDS, type PayoffSituationId } from '@/lib/calculator-defaults'
+
+export interface PrefillValues {
+  funding?: string
+  factor?: string
+  termMonths?: string
+  freq?: Frequency
+  feePct?: string
+  revenue?: string
+  apr?: string
+  invoice?: string
+  advancePct?: string
+  feePctPer30?: string
+  daysOpen?: string
+  margin?: string
+  situation?: PayoffSituationId
+}
+
+export interface CalculatorPrefill {
+  fromFunding: boolean
+  values: PrefillValues
+}
+
+type NumericField = Exclude<keyof PrefillValues, 'freq' | 'situation'>
+
+interface NumberSpec {
+  param: string
+  field: NumericField
+  min: number
+  max: number
+  allowZero?: boolean
+}
+
+const AMOUNT = { min: 1, max: L.maxAmount }
+const MONTHS = { min: L.minTermMonths, max: L.maxTermMonths }
+
+const NUMBERS: Record<string, NumberSpec[]> = {
+  'factor-rate-to-apr': [
+    { param: 'amount', field: 'funding', ...AMOUNT },
+    { param: 'factor', field: 'factor', min: L.minFactor, max: L.maxFactor },
+    { param: 'months', field: 'termMonths', ...MONTHS },
+    { param: 'fee', field: 'feePct', min: 0, max: L.maxFeePct, allowZero: true },
+    { param: 'revenue', field: 'revenue', ...AMOUNT },
+  ],
+  'total-cost-of-a-loan': [
+    { param: 'amount', field: 'funding', ...AMOUNT },
+    { param: 'apr', field: 'apr', min: 0, max: L.maxAprPct, allowZero: true },
+    { param: 'months', field: 'termMonths', ...MONTHS },
+    { param: 'fee', field: 'feePct', min: 0, max: L.maxFeePct, allowZero: true },
+  ],
+  'invoice-factoring-cost': [
+    { param: 'invoice', field: 'invoice', ...AMOUNT },
+    { param: 'advance', field: 'advancePct', min: L.minAdvancePct, max: L.maxAdvancePct },
+    { param: 'fee', field: 'feePctPer30', min: 0, max: L.maxFactoringFeePct, allowZero: true },
+    { param: 'days', field: 'daysOpen', min: 1, max: L.maxDays },
+  ],
+  'will-the-money-pay-for-itself': [
+    { param: 'amount', field: 'funding', ...AMOUNT },
+    { param: 'months', field: 'termMonths', ...MONTHS },
+    { param: 'revenue', field: 'revenue', ...AMOUNT },
+    { param: 'margin', field: 'margin', min: 0, max: L.maxMarginPct, allowZero: true },
+  ],
+  'compare-offers': [{ param: 'revenue', field: 'revenue', ...AMOUNT }],
+}
+
+const FREQUENCIES: readonly Frequency[] = ['daily', 'weekly', 'monthly']
+const PLAIN_NUMBER = /^\d{1,15}(?:\.\d{1,6})?$/
+
+type ParamSource = { get(name: string): string | null }
+
+function readNumber(raw: string | null, spec: NumberSpec): string | undefined {
+  if (raw === null || !PLAIN_NUMBER.test(raw)) return undefined
+  const n = Number(raw)
+  if (!Number.isFinite(n) || n < 0 || (n === 0 && !spec.allowZero)) return undefined
+  return String(Number(Math.min(spec.max, Math.max(spec.min, n)).toFixed(4)))
+}
+
+export function parsePrefill(slug: string, params: ParamSource): CalculatorPrefill {
+  const values: PrefillValues = {}
+  const fromFunding = params.get('from') === 'funding'
+
+  if (slug === 'will-the-money-pay-for-itself') {
+    const id = params.get('situation')
+    const situation = PAYOFF_SITUATION_IDS.find(s => s === id)
+    const example = PAYOFF_SITUATIONS.find(s => s.id === situation)
+    if (situation && example) {
+      values.situation = situation
+      values.funding = example.amount
+      values.termMonths = example.termMonths
+      values.revenue = example.revenue
+      values.margin = example.margin
+    }
+  }
+
+  for (const spec of NUMBERS[slug] ?? []) {
+    const v = readNumber(params.get(spec.param), spec)
+    if (v !== undefined) values[spec.field] = v
+  }
+
+  if (slug === 'factor-rate-to-apr') {
+    const freq = FREQUENCIES.find(f => f === params.get('freq'))
+    if (freq) values.freq = freq
+  }
+
+  return { fromFunding, values }
+}
+
+export const FUNDING_NOTE =
+  "Starting from example numbers based on the funding story you were reading. They are illustrative, not that client's terms. Change anything."

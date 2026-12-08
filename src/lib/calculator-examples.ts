@@ -1,4 +1,9 @@
 import {
+  evaluatePayoff,
+  longLoanTotals,
+  MORTGAGE,
+  formatPct,
+  formatMoneyThousands,
   factorRateSentence,
   factoringSentence,
   formatApr,
@@ -16,6 +21,7 @@ import {
   FACTOR_DEFAULTS,
   FACTORING_DEFAULTS,
   LOAN_DEFAULTS,
+  PAYOFF_DEFAULTS,
   type CompareOfferDefaults,
 } from '@/lib/calculator-defaults'
 
@@ -48,6 +54,25 @@ export function workedExample(slug: string): string[] {
         factorRateSentence(r),
       ]
     }
+    case 'will-the-money-pay-for-itself': {
+      const d = PAYOFF_DEFAULTS
+      const input = {
+        amount: parseNumber(d.amount),
+        termMonths: parseNumber(d.termMonths),
+        revenue: parseNumber(d.revenue),
+        margin: parseNumber(d.margin) / 100,
+      }
+      const r = evaluatePayoff(input)
+      const slow = evaluatePayoff(input, 'lower-revenue')
+      if (!r || !slow) return []
+      const [bank, , advance] = r.structures
+      const slowAdvance = slow.structures[2]
+      return [
+        `A manufacturer has a purchase order. It needs ${formatMoney(input.amount)} for ${d.termMonths} months to build it, and the order brings in ${formatMoney(input.revenue)} at a ${d.margin}% margin, so about ${formatMoney(r.profit)} of profit before financing.`,
+        `A ${bank.label.toLowerCase()} would cost about ${formatMoney(bank.cost)} over those months, which leaves ${formatMoney(bank.netGain)}. A ${advance.label.toLowerCase()} would cost ${formatMoney(advance.cost)}, which leaves ${formatMoney(advance.netGain)}. The money pays for itself either way, but the cash advance needs ${formatPct(advance.breakEvenMargin, 0)} margin just to break even.`,
+        `Now pressure-test it. If the customer takes 20% less, profit falls to ${formatMoney(slow.profit)} and the cash advance leaves ${formatMoney(slowAdvance.netGain)}. That is why the tool lets you try what goes wrong before you decide.`,
+      ]
+    }
     case 'total-cost-of-a-loan': {
       const d = LOAN_DEFAULTS
       const r = priceOffer({
@@ -56,9 +81,11 @@ export function workedExample(slug: string): string[] {
         termMonths: parseNumber(d.termMonths),
         freq: 'monthly',
       })
-      if (!r) return []
+      const house = longLoanTotals(MORTGAGE.principal, MORTGAGE.apr, MORTGAGE.years * 12)
+      if (!r || !house) return []
       return [
-        `Take a ${formatMoney(r.funding)} loan at ${d.apr}% over ${d.termMonths} months. The payment is ${formatMoneyCents(r.payment)} a month.`,
+        `A house is the familiar case. Take a ${formatMoney(MORTGAGE.principal)} mortgage at ${MORTGAGE.apr * 100}% over ${MORTGAGE.years} years. The payment is ${formatMoneyCents(house.payment)} a month, and you pay back about ${formatMoneyThousands(house.payback)}. The extra, about ${formatMoneyThousands(house.cost)}, is the cost of the money.`,
+        `A business loan works the same way. Take a ${formatMoney(r.funding)} loan at ${d.apr}% over ${d.termMonths} months. The payment is ${formatMoneyCents(r.payment)} a month.`,
         loanSentence(r),
       ]
     }
