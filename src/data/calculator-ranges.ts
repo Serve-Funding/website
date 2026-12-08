@@ -82,6 +82,25 @@ export const RANGES = {
     low: { message: 'Under 15 days is quick for a business customer. Check you entered days, not weeks.' },
     high: { message: 'Over 90 days is unusually long for an invoice. Check you entered days, not months.' },
   },
+  payoffTerm: {
+    caption: 'Typical: 1 to 24 months',
+    min: 1,
+    max: 24,
+    warnAbove: 36,
+    high: { message: 'Over 36 months is long for money meant to pay for itself. Check you entered months, not days.' },
+  },
+  payoffMargin: {
+    caption: 'Typical: 5% to 40%',
+    min: 5,
+    max: 40,
+    warnBelow: 2,
+    warnAbove: 60,
+    low: { message: 'A margin under 2% leaves almost nothing to repay money with. Check it is a percent of the revenue, not a dollar figure.' },
+    high: { message: 'A margin above 60% is unusual. Check it is the margin on the revenue, not the revenue itself.' },
+  },
+  payoffRevenue: {
+    caption: 'Only the extra revenue this money makes possible, not your whole business.',
+  },
   factoringFee: {
     caption: 'Factors quote this per 30 days or per invoice. Check which before you compare.',
   },

@@ -12,20 +12,10 @@ import { FAQSection } from '@/components/FAQSection'
 import { RelatedSolutions } from '@/components/RelatedSolutions'
 import { COLORS } from '@/lib/colors'
 import { workedExample } from '@/lib/calculator-examples'
-import { FactorRateCalculator } from '@/components/calculators/factor-rate-calculator'
-import { LoanCostCalculator } from '@/components/calculators/loan-cost-calculator'
-import { CompareOffersCalculator } from '@/components/calculators/compare-offers-calculator'
-import { FactoringCalculator } from '@/components/calculators/factoring-calculator'
+import { CalculatorHost } from '@/components/calculators/calculator-host'
 
 interface Props {
   params: Promise<{ slug: string }>
-}
-
-const TOOLS: Record<string, () => React.JSX.Element> = {
-  'factor-rate-to-apr': FactorRateCalculator,
-  'total-cost-of-a-loan': LoanCostCalculator,
-  'compare-offers': CompareOffersCalculator,
-  'invoice-factoring-cost': FactoringCalculator,
 }
 
 export async function generateStaticParams() {
@@ -62,8 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CalculatorPage({ params }: Props) {
   const { slug } = await params
   const c = getCalculator(slug)
-  const Tool = TOOLS[slug]
-  if (!c || !Tool) notFound()
+  if (!c) notFound()
 
   const url = `https://servefunding.com/calculators/${c.id}`
   const example = workedExample(c.id)
@@ -94,14 +83,14 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Breadcrumb items={[{ label: 'Calculators', href: '/calculators' }, { label: c.name }]} />
 
-      <Section className="pt-32 pb-8 bg-gradient-to-b from-gray-50 to-white">
+      <Section className="pt-5! pb-2! bg-gradient-to-b from-gray-50 to-white">
         <Container>
-          <FadeIn className="max-w-4xl mx-auto">
-            <Heading size="h1" className="mb-4 text-[#323b1e]">
+          <FadeIn className="max-w-5xl mx-auto">
+            <Heading size="h1" className="mb-3! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
               {c.h1}
             </Heading>
             <p
-              className="speakable border-l-4 py-1 pl-5 text-lg leading-relaxed text-gray-800"
+              className="speakable border-l-4 py-1 pl-5 text-base leading-relaxed text-gray-800 md:text-lg"
               style={{ borderColor: COLORS.tertiary }}
             >
               {c.answer}
@@ -110,19 +99,19 @@ export default async function CalculatorPage({ params }: Props) {
         </Container>
       </Section>
 
-      <Section className="py-8 bg-white">
+      <Section className="py-3! bg-white">
         <Container>
-          <div className="relative z-10 mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-5 md:p-8">
-            <Tool />
+          <div className="relative z-10 mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-5 md:p-7">
+            <CalculatorHost slug={c.id} />
           </div>
         </Container>
       </Section>
 
-      <Section className="py-8 bg-white">
+      <Section className="py-5! bg-white">
         <Container>
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="max-w-4xl mx-auto space-y-8">
             <div>
-              <Heading size="h2" className="mb-4 text-[#323b1e]">
+              <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
                 How to read the result
               </Heading>
               <ul className="list-disc space-y-2 pl-6 text-gray-800">
@@ -134,7 +123,7 @@ export default async function CalculatorPage({ params }: Props) {
 
             {example.length > 0 && (
               <div>
-                <Heading size="h2" className="mb-4 text-[#323b1e]">
+                <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
                   A worked example
                 </Heading>
                 <div className="space-y-3 text-gray-800">
@@ -146,7 +135,7 @@ export default async function CalculatorPage({ params }: Props) {
             )}
 
             <div>
-              <Heading size="h2" className="mb-4 text-[#323b1e]">
+              <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
                 Method and limits
               </Heading>
               <ul className="list-disc space-y-2 pl-6 text-sm text-gray-700">

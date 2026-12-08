@@ -8,6 +8,8 @@
  * `excerpt` is the meta description (120-160 chars). Both are checked by scripts/verify-seo.ts.
  */
 
+import { formatMoney, mortgageSentence, priceOffer } from '@/lib/finance-math'
+
 export interface CalculatorFaq {
   question: string
   answer: string
@@ -37,7 +39,62 @@ const COMMON_METHOD = [
   'This is an estimate for education. It is not an offer, a quote or financial advice.',
 ]
 
+const BUSINESS_LOAN = priceOffer({ funding: 100000, apr: 0.09, termMonths: 48, freq: 'monthly' })
+const hundreds = (n: number) => formatMoney(Math.round(n / 100) * 100)
+const LOAN_CAPSULE = BUSINESS_LOAN
+  ? `${mortgageSentence()} A business loan works the same way: ${formatMoney(BUSINESS_LOAN.funding)} at 9% over four years repays about ${hundreds(BUSINESS_LOAN.payback)}, so about ${hundreds(BUSINESS_LOAN.cost)} is the cost. A longer term lowers the payment but raises the total.`
+  : ''
+
 export const calculators: Calculator[] = [
+  {
+    id: 'will-the-money-pay-for-itself',
+    title: 'Will the Money Pay for Itself? Calculator',
+    excerpt:
+      'Will a loan or cash advance pay for itself? Set what the money costs against the profit it earns and see the margin you need to break even.',
+    h1: 'Will the money pay for itself?',
+    name: 'Will the Money Pay for Itself?',
+    blurb: 'Set what the money costs against the profit it earns, and see the margin you need to break even.',
+    answer:
+      'Before you take money, compare two numbers: what it costs and what it earns. If financing costs $25,000 and the order only earns $15,000, taking it loses money. This calculator prices the same amount and term under three common structures, shows the margin you need to break even, and lets you test slower sales or a late-paying customer.',
+    howToRead: [
+      'Expected profit is the revenue the money unlocks times your margin, before any financing cost.',
+      'Cost of the money is what the same amount and term would cost under each structure. Net gain is the profit minus that cost.',
+      'Break-even margin is the least margin you need for the money to pay for itself. If your real margin is close to it, a small slip erases the gain.',
+      'The bars set profit beside cost on one scale. Where the cost bar is the longer one, the money loses.',
+      'Use "What if it goes wrong?" to test lower revenue or a late-paying customer before you decide.',
+    ],
+    faqs: [
+      {
+        question: 'Which margin should I use?',
+        answer:
+          'Use the margin on the revenue this money makes possible. Gross margin is revenue minus the direct cost of delivering it. If other costs rise with that revenue, such as commissions or shipping, use contribution margin instead. Leave out overhead you pay whether or not you take the money. If you are unsure, use the lower figure.',
+      },
+      {
+        question: 'What does break-even margin mean?',
+        answer:
+          'It is the margin at which the profit exactly covers the cost of the money: the cost divided by the revenue the money unlocks. Below it, the money costs more than it earns. The closer your real margin is to it, the less room you have for a delay or a smaller order.',
+      },
+      {
+        question: 'Why does the same amount cost so differently across structures?',
+        answer:
+          'A term loan charges interest on a balance that shrinks as you repay. A factor-rate product charges a fixed multiple of the amount, however fast you repay. So the same dollars over the same months can cost very different amounts, which is why the tool prices all three.',
+      },
+      {
+        question: 'If the money pays for itself, should I take it?',
+        answer:
+          'Not automatically. This tool counts financing cost only. It ignores taxes, other costs, the risk that sales come in lower, and what else you could do with the cash, such as a smaller amount or waiting. It tells you whether the math can work, not whether to do it.',
+      },
+    ],
+    method: [
+      'Expected profit is the revenue the money unlocks times your margin. Net gain is that profit minus the cost of the money.',
+      'Cost of the money uses the same pricing math as the other calculators, on your amount and term: a bank-style term loan at 11% APR paid monthly, a revenue-based loan at a 1.25 factor paid weekly, and a cash advance at a 1.35 factor paid daily. These are reference structures for learning. They are not offers, quotes or anyone\'s pricing.',
+      'Break-even margin is the cost of the money divided by the revenue the money unlocks.',
+      'A verdict says pays for itself with room to spare when profit is at least twice the cost, pays for itself with a thinner cushion when it is at least 1.25 times the cost, barely pays for itself when it just covers it, and costs more than it earns when it does not.',
+      'Cost of money here is financing cost only. It ignores taxes, other costs and what else you could do with the cash.',
+      'This is an estimate for education. It is not an offer, a quote or financial advice.',
+    ],
+    relatedSolutions: ['purchase-order-funding', 'working-capital-loans', 'equipment-leasing'],
+  },
   {
     id: 'factor-rate-to-apr',
     title: 'Factor Rate to APR Calculator',
@@ -91,8 +148,7 @@ export const calculators: Calculator[] = [
     h1: 'How much does a business loan really cost in total?',
     name: 'Total Cost of a Loan Calculator',
     blurb: 'See the payment, the total repaid and the interest on a term loan, laid out like a mortgage statement.',
-    answer:
-      'The total cost of a loan is everything you repay minus what you received. Borrow $100,000 at 9% over four years and you repay about $119,400, so roughly $19,400 is the cost of the money. A longer term lowers the payment but raises the total. Enter your own amount, rate and term to see yours.',
+    answer: LOAN_CAPSULE,
     howToRead: [
       'Monthly payment is the level amount you pay each month for the whole term.',
       'Total you repay is the payment times the number of payments.',
@@ -142,8 +198,8 @@ export const calculators: Calculator[] = [
       'Cheapest per year is the lowest estimated APR. It favors offers that keep money outstanding longer.',
       'Cheapest in total dollars is the lowest cost of the money. It can point to a different offer than the yearly rate does.',
       'Most cash today is the largest amount received after any upfront fee.',
+      'A badge appears only on a measure where your offers genuinely differ, and it is not a recommendation. Speed, payment structure and repayment terms matter too.',
       'A warning appears when payments take more than 25% of the monthly revenue you entered. That threshold is a rule of thumb, not a lender standard.',
-      'A badge is not a recommendation. Speed, payment structure and repayment terms matter too and are not in the numbers.',
     ],
     faqs: [
       {
@@ -169,7 +225,7 @@ export const calculators: Calculator[] = [
     ],
     method: [
       ...COMMON_METHOD,
-      'Each offer is priced independently. Cheapest per year compares estimated APR, cheapest in total dollars compares repayment minus cash received, and most cash today compares cash received. Ties share a badge.',
+      'Each offer is priced independently. Cheapest per year compares estimated APR, cheapest in total dollars compares repayment minus cash received, and most cash today compares cash received. A badge appears only for a measure where the offers genuinely differ.',
     ],
     relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'asset-based-lending'],
   },

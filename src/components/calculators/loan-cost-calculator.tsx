@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { LOAN_DEFAULTS, LOAN_EXAMPLES, type LoanExample } from '@/lib/calculator-defaults'
+import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import {
   checkOffer,
   formatApr,
@@ -12,16 +13,17 @@ import {
   priceOffer,
   type OfferInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, CostBar, ExampleChips, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, CostBar, ExampleChips, NumberField, Notice, OfferInHand, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'total-cost-of-a-loan'
 
-export function LoanCostCalculator() {
+export function LoanCostCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const touch = useCalculatorUsage(SLUG)
-  const [funding, setFunding] = useState(LOAN_DEFAULTS.funding)
-  const [apr, setApr] = useState(LOAN_DEFAULTS.apr)
-  const [termMonths, setTermMonths] = useState(LOAN_DEFAULTS.termMonths)
-  const [feePct, setFeePct] = useState(LOAN_DEFAULTS.feePct)
+  const v = prefill?.values ?? {}
+  const [funding, setFunding] = useState(v.funding ?? LOAN_DEFAULTS.funding)
+  const [apr, setApr] = useState(v.apr ?? LOAN_DEFAULTS.apr)
+  const [termMonths, setTermMonths] = useState(v.termMonths ?? LOAN_DEFAULTS.termMonths)
+  const [feePct, setFeePct] = useState(v.feePct ?? LOAN_DEFAULTS.feePct)
 
   const on = (set: (v: string) => void) => (v: string) => {
     touch()
@@ -71,6 +73,7 @@ export function LoanCostCalculator() {
                 {r.fee > 0 && <Stat label="Upfront fee" value={formatMoney(r.fee)} />}
                 {r.fee > 0 && <Stat label="Effective yearly rate" value={formatApr(r.apr)} sub="On the cash you actually receive" />}
               </dl>
+              <OfferInHand slug={SLUG} />
             </>
           )}
         </div>

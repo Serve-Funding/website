@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { FACTOR_DEFAULTS, FACTOR_EXAMPLES, type FactorExample } from '@/lib/calculator-defaults'
+import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import {
   checkOffer,
   factorRateSentence,
@@ -16,20 +17,21 @@ import {
   type Frequency,
   type OfferInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'factor-rate-to-apr'
 const TABLE_TERMS = [3, 6, 12]
 const TABLE_FREQS: Frequency[] = ['daily', 'weekly', 'monthly']
 
-export function FactorRateCalculator() {
+export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const touch = useCalculatorUsage(SLUG)
-  const [funding, setFunding] = useState(FACTOR_DEFAULTS.funding)
-  const [factor, setFactor] = useState(FACTOR_DEFAULTS.factor)
-  const [termMonths, setTermMonths] = useState(FACTOR_DEFAULTS.termMonths)
-  const [freq, setFreq] = useState<Frequency>(FACTOR_DEFAULTS.freq)
-  const [feePct, setFeePct] = useState(FACTOR_DEFAULTS.feePct)
-  const [revenue, setRevenue] = useState(FACTOR_DEFAULTS.revenue)
+  const v = prefill?.values ?? {}
+  const [funding, setFunding] = useState(v.funding ?? FACTOR_DEFAULTS.funding)
+  const [factor, setFactor] = useState(v.factor ?? FACTOR_DEFAULTS.factor)
+  const [termMonths, setTermMonths] = useState(v.termMonths ?? FACTOR_DEFAULTS.termMonths)
+  const [freq, setFreq] = useState<Frequency>(v.freq ?? FACTOR_DEFAULTS.freq)
+  const [feePct, setFeePct] = useState(v.feePct ?? FACTOR_DEFAULTS.feePct)
+  const [revenue, setRevenue] = useState(v.revenue ?? FACTOR_DEFAULTS.revenue)
 
   const on = <T,>(set: (v: T) => void) => (v: T) => {
     touch()
@@ -102,6 +104,7 @@ export function FactorRateCalculator() {
                   <Stat label="Payments as share of revenue" value={formatPct(result.pctOfRevenue, 1)} sub="Of your monthly revenue" />
                 )}
               </dl>
+              <OfferInHand slug={SLUG} />
             </>
           )}
         </div>

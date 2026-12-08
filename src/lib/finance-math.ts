@@ -28,6 +28,22 @@ const MAX_FACTOR = 2.5
 const MAX_APR = 3
 const MAX_FEE = 0.3
 
+/** The bounds the calculator fields enforce, in the units people type (percents as 12, not 0.12). */
+export const FIELD_LIMITS = {
+  maxAmount: MAX_AMOUNT,
+  minTermMonths: 1,
+  maxTermMonths: MAX_TERM_MONTHS,
+  minFactor: 1,
+  maxFactor: MAX_FACTOR,
+  maxAprPct: MAX_APR * 100,
+  maxFeePct: MAX_FEE * 100,
+  maxFactoringFeePct: 20,
+  minAdvancePct: 1,
+  maxAdvancePct: 100,
+  maxDays: 365,
+  maxMarginPct: 100,
+} as const
+
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x)
 
 export function periodsFor(termMonths: number, freq: Frequency): number {
@@ -185,6 +201,260 @@ export function priceFactoring(f: FactoringInput): FactoringResult | null {
     apr: (fee / advance) * (365 / f.daysOpen),
     centsPerDollar: fee / advance,
   }
+}
+
+/** Level-payment total on a long loan (a mortgage). Not capped at the business-loan term limit. */
+export function longLoanTotals(principal: number, apr: number, months: number): { payment: number; payback: number; cost: number } | null {
+  if (!isNum(principal) || principal <= 0 || principal > MAX_AMOUNT) return null
+  if (!isNum(apr) || apr < 0 || apr > MAX_APR) return null
+  if (!isNum(months) || months < 1 || months > 600) return null
+  const payment = annuityPayment(principal, apr, Math.round(months), 12)
+  const payback = payment * Math.round(months)
+  return { payment, payback, cost: payback - principal }
+}
+
+/** Rounds to the nearest thousand and formats, for "about $966,000" style copy. */
+export const formatMoneyThousands = (n: number) => formatMoney(Math.round(n / 1000) * 1000)
+
+/** Does the money pay for itself? Pure helpers. Revenue, margin and cost are all over the same term. */
+export type PayoffScenario = 'planned' | 'lower-revenue' | 'late-payment'
+
+export const REVENUE_HAIRCUT = 0.2
+export const VERDICT_ROOM = 2
+export const VERDICT_TIGHT = 1.25
+
+export interface PayoffInput {
+  amount: number
+  termMonths: number
+  /** Revenue this money unlocks over the term. */
+  revenue: number
+  /** Margin on that revenue as a decimal (0.2 = 20%). */
+  margin: number
+}
+
+export interface ReferenceStructure {
+  id: 'bank' | 'revenue' | 'advance'
+  label: string
+  detail: string
+  apr?: number
+  factor?: number
+  freq: Frequency
+}
+
+/** Illustrative reference structures for learning. Not offers, quotes or anyone's pricing. */
+export const REFERENCE_STRUCTURES: readonly ReferenceStructure[] = [
+  { id: 'bank', label: 'Bank-style term loan', detail: '11% APR, paid monthly', apr: 0.11, freq: 'monthly' },
+  { id: 'revenue', label: 'Revenue-based loan', detail: 'Factor 1.25, paid weekly', factor: 1.25, freq: 'weekly' },
+  { id: 'advance', label: 'Cash advance', detail: 'Factor 1.35, paid daily', factor: 1.35, freq: 'daily' },
+]
+
+export interface YourOffer {
+  pricing: 'factor' | 'apr'
+  /** A factor (1.35) or a yearly rate as a decimal (0.24). */
+  rate: number
+  /** Upfront fee as a decimal share of the amount. */
+  feePct?: number
+}
+
+export function checkPayoff(p: Partial<PayoffInput>): string | null {
+  if (!isNum(p.amount) || p.amount <= 0 || p.amount > MAX_AMOUNT) return 'Enter the amount of money you need, greater than zero.'
+  if (!isNum(p.termMonths) || p.termMonths < 1 || p.termMonths > MAX_TERM_MONTHS) {
+    return `Enter a term between 1 and ${MAX_TERM_MONTHS} months.`
+  }
+  if (!isNum(p.revenue) || p.revenue <= 0 || p.revenue > MAX_AMOUNT) return 'Enter the revenue this money would unlock, greater than zero.'
+  if (!isNum(p.margin) || p.margin < 0 || p.margin > 1) return 'Enter a margin between 0% and 100%.'
+  return null
+}
+
+export function expectedProfit(revenue: number, margin: number): number | null {
+  if (!isNum(revenue) || revenue < 0 || !isNum(margin) || margin < 0 || margin > 1) return null
+  return revenue * margin
+}
+
+/** The margin at which profit exactly covers the cost: cost / revenue. */
+export function breakEvenMargin(cost: number, revenue: number): number | null {
+  if (!isNum(cost) || cost < 0 || !isNum(revenue) || revenue <= 0) return null
+  return cost / revenue
+}
+
+/** Profit on the revenue minus the cost of the money. Negative when the money costs more than it earns. */
+export function netGain(revenue: number, margin: number, cost: number): number | null {
+  const profit = expectedProfit(revenue, margin)
+  if (profit === null || !isNum(cost)) return null
+  return profit - cost
+}
+
+/** The pressure test: the plan as made, a fifth less revenue, or a month's delay. Null for input it cannot price. */
+export function applyScenario(input: PayoffInput, scenario: PayoffScenario): PayoffInput | null {
+  if (checkPayoff(input) !== null) return null
+  if (scenario === 'planned') return { ...input }
+  if (scenario === 'lower-revenue') return { ...input, revenue: input.revenue * (1 - REVENUE_HAIRCUT) }
+  if (scenario === 'late-payment') {
+    const termMonths = input.termMonths + 1
+    return termMonths > MAX_TERM_MONTHS ? null : { ...input, termMonths }
+  }
+  return null
+}
+
+export type VerdictLevel = 'room' | 'tight' | 'barely' | 'loses'
+
+export interface PayoffVerdict {
+  level: VerdictLevel
+  text: string
+}
+
+/** How many times the profit covers the cost. Infinity when the money is free and the plan earns something. */
+export function coverage(profit: number, cost: number): number | null {
+  if (!isNum(profit) || !isNum(cost) || cost < 0) return null
+  if (cost === 0) return profit > 0 ? Infinity : 1
+  return profit / cost
+}
+
+export function payoffVerdict(profit: number, cost: number): PayoffVerdict | null {
+  const c = coverage(profit, cost)
+  if (c === null) return null
+  const fall = Math.round((1 - 1 / c) * 100)
+  if (c >= VERDICT_ROOM) {
+    return { level: 'room', text: 'Pays for itself with room to spare. Profit could fall by half and still cover the cost.' }
+  }
+  if (c >= VERDICT_TIGHT) {
+    return {
+      level: 'tight',
+      text: `Pays for itself, but a delay or a smaller order could erase the gain. Profit only has to fall by about ${fall}% to wipe it out.`,
+    }
+  }
+  if (c >= 1) {
+    return {
+      level: 'barely',
+      text: `Barely pays for itself. Profit only has to fall by about ${fall}% to wipe out the gain, so treat this as a coin flip.`,
+    }
+  }
+  return {
+    level: 'loses',
+    text: `Costs more than it earns, by about ${formatMoney(cost - profit)}. Consider a smaller amount, a cheaper structure, or waiting.`,
+  }
+}
+
+export interface StructureOutcome {
+  id: string
+  label: string
+  detail: string
+  cost: number
+  netGain: number
+  breakEvenMargin: number
+  verdict: PayoffVerdict
+}
+
+export interface PayoffResult {
+  scenario: PayoffScenario
+  /** The input after the scenario was applied: this is what everything below is priced on. */
+  input: PayoffInput
+  profit: number
+  structures: StructureOutcome[]
+  offer: StructureOutcome | null
+  costRange: { min: number; max: number }
+  breakEvenRange: { min: number; max: number }
+}
+
+function outcomeFor(
+  id: string,
+  label: string,
+  detail: string,
+  input: PayoffInput,
+  profit: number,
+  pricing: Pick<OfferInput, 'factor' | 'apr' | 'feePct'>,
+  freq: Frequency,
+): StructureOutcome | null {
+  const priced = priceOffer({ funding: input.amount, termMonths: input.termMonths, freq, ...pricing })
+  if (!priced) return null
+  const be = breakEvenMargin(priced.cost, input.revenue)
+  const verdict = payoffVerdict(profit, priced.cost)
+  if (be === null || !verdict) return null
+  return { id, label, detail, cost: priced.cost, netGain: profit - priced.cost, breakEvenMargin: be, verdict }
+}
+
+/** Prices the same amount and term under each reference structure (and the visitor's own offer) against the plan. */
+export function evaluatePayoff(
+  base: PayoffInput,
+  scenario: PayoffScenario = 'planned',
+  offer: YourOffer | null = null,
+): PayoffResult | null {
+  const input = applyScenario(base, scenario)
+  if (!input) return null
+  const profit = expectedProfit(input.revenue, input.margin)
+  if (profit === null) return null
+  const structures: StructureOutcome[] = []
+  for (const s of REFERENCE_STRUCTURES) {
+    const o = outcomeFor(s.id, s.label, s.detail, input, profit, s.factor !== undefined ? { factor: s.factor } : { apr: s.apr }, s.freq)
+    if (!o) return null
+    structures.push(o)
+  }
+  let yours: StructureOutcome | null = null
+  if (offer) {
+    const fee = offer.feePct !== undefined ? { feePct: offer.feePct } : {}
+    yours = outcomeFor(
+      'offer',
+      'The offer you have',
+      offer.pricing === 'factor' ? `Factor ${offer.rate}` : `${+(offer.rate * 100).toFixed(2)}% APR, paid monthly`,
+      input,
+      profit,
+      offer.pricing === 'factor' ? { factor: offer.rate, ...fee } : { apr: offer.rate, ...fee },
+      offer.pricing === 'factor' ? 'daily' : 'monthly',
+    )
+  }
+  const costs = structures.map(s => s.cost)
+  const margins = structures.map(s => s.breakEvenMargin)
+  return {
+    scenario,
+    input,
+    profit,
+    structures,
+    offer: yours,
+    costRange: { min: Math.min(...costs), max: Math.max(...costs) },
+    breakEvenRange: { min: Math.min(...margins), max: Math.max(...margins) },
+  }
+}
+
+export const MORTGAGE = { principal: 500000, apr: 0.05, years: 30 } as const
+
+/** The opening example on the hub and the loan tool, computed so the figures cannot drift from the math. */
+export function mortgageSentence(): string {
+  const t = longLoanTotals(MORTGAGE.principal, MORTGAGE.apr, MORTGAGE.years * 12)
+  if (!t) return ''
+  return (
+    `Buy a house with a ${formatMoney(MORTGAGE.principal)} mortgage over ${MORTGAGE.years} years at ${MORTGAGE.apr * 100}% and you pay back about ${formatMoneyThousands(t.payback)}. ` +
+    `The extra, about ${formatMoneyThousands(t.cost)}, is the cost of the money.`
+  )
+}
+
+export type OfferBadge = 'Cheapest per year' | 'Cheapest in total dollars' | 'Most cash today'
+
+const APR_TIE = 0.0005
+const DOLLAR_TIE = 1
+
+/**
+ * Badges for the compare tool. A measure is badged only when the priced offers genuinely differ on it, so
+ * identical offers, or a single offer, earn no badge at all. Ties at the best value share it.
+ */
+export function offerBadges(results: ReadonlyArray<OfferResult | null>): OfferBadge[][] {
+  const out: OfferBadge[][] = results.map(() => [])
+  const valid = results.filter((r): r is OfferResult => r !== null)
+  if (valid.length < 2) return out
+  const measures: Array<[OfferBadge, (r: OfferResult) => number, boolean, number]> = [
+    ['Cheapest per year', r => r.apr, true, APR_TIE],
+    ['Cheapest in total dollars', r => r.cost, true, DOLLAR_TIE],
+    ['Most cash today', r => r.net, false, DOLLAR_TIE],
+  ]
+  for (const [badge, pick, lowest, tie] of measures) {
+    const values = valid.map(pick)
+    const best = lowest ? Math.min(...values) : Math.max(...values)
+    const worst = lowest ? Math.max(...values) : Math.min(...values)
+    if (Math.abs(best - worst) <= tie) continue
+    results.forEach((r, i) => {
+      if (r && Math.abs(pick(r) - best) <= tie) out[i].push(badge)
+    })
+  }
+  return out
 }
 
 /** Amount of financing the visitor is weighing, mapped onto the Discover form's first question. */
