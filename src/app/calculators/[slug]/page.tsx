@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Section, Container, Heading, Text, FadeIn, Card } from '@/components/ui'
+import { Section, Container, Heading, Text, FadeIn } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getFAQPageSchema, getWebPageSchema } from '@/lib/schema-generators'
 import { lastUpdated } from '@/data/last-updated.generated'
 import { getCalculator, getCalculatorIds } from '@/data/calculators'
+import { fundingSolutions } from '@/data/solutions'
+import { FAQSection } from '@/components/FAQSection'
+import { RelatedSolutions } from '@/components/RelatedSolutions'
+import { COLORS } from '@/lib/colors'
 import { workedExample } from '@/lib/calculator-examples'
 import { FactorRateCalculator } from '@/components/calculators/factor-rate-calculator'
 import { LoanCostCalculator } from '@/components/calculators/loan-cost-calculator'
@@ -96,16 +100,19 @@ export default async function CalculatorPage({ params }: Props) {
             <Heading size="h1" className="mb-4 text-[#323b1e]">
               {c.h1}
             </Heading>
-            <Card padding="md" noHover className="border-l-4 border-l-gold-500">
-              <Text className="speakable text-gray-800">{c.answer}</Text>
-            </Card>
+            <p
+              className="speakable border-l-4 py-1 pl-5 text-lg leading-relaxed text-gray-800"
+              style={{ borderColor: COLORS.tertiary }}
+            >
+              {c.answer}
+            </p>
           </FadeIn>
         </Container>
       </Section>
 
       <Section className="py-8 bg-white">
         <Container>
-          <div className="max-w-5xl mx-auto">
+          <div className="relative z-10 mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-5 md:p-8">
             <Tool />
           </div>
         </Container>
@@ -140,20 +147,6 @@ export default async function CalculatorPage({ params }: Props) {
 
             <div>
               <Heading size="h2" className="mb-4 text-[#323b1e]">
-                Common questions
-              </Heading>
-              <div className="space-y-6">
-                {c.faqs.map(f => (
-                  <div key={f.question}>
-                    <h3 className="faq-question mb-1 text-lg font-semibold text-[#323b1e]">{f.question}</h3>
-                    <p className="faq-answer text-gray-800">{f.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <Heading size="h2" className="mb-4 text-[#323b1e]">
                 Method and limits
               </Heading>
               <ul className="list-disc space-y-2 pl-6 text-sm text-gray-700">
@@ -162,26 +155,28 @@ export default async function CalculatorPage({ params }: Props) {
                 ))}
               </ul>
             </div>
+          </div>
+        </Container>
+      </Section>
 
-            <div>
-              <Heading size="h2" className="mb-4 text-[#323b1e]">
-                Keep reading
-              </Heading>
-              <ul className="space-y-2">
-                {c.related.map(r => (
-                  <li key={r.href}>
-                    <Link href={r.href} className="font-semibold text-[#65773d] underline-offset-4 hover:underline">
-                      {r.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href="/calculators" className="font-semibold text-[#65773d] underline-offset-4 hover:underline">
-                    All calculators
-                  </Link>
-                </li>
-              </ul>
-            </div>
+      <FAQSection
+        title="Frequently Asked Questions"
+        faqs={c.faqs.map(f => ({ q: f.question, a: f.answer }))}
+        background="white"
+      />
+
+      <RelatedSolutions
+        solutions={c.relatedSolutions
+          .map(id => fundingSolutions.find(s => s.id === id))
+          .filter((s): s is (typeof fundingSolutions)[number] => Boolean(s))}
+      />
+
+      <Section>
+        <Container>
+          <div className="text-center">
+            <Link href="/calculators" className="inline-block hover:underline font-semibold text-olive-green">
+              ← Back to All Calculators
+            </Link>
           </div>
         </Container>
       </Section>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { LOAN_DEFAULTS } from '@/lib/calculator-defaults'
+import { LOAN_DEFAULTS, LOAN_EXAMPLES, type LoanExample } from '@/lib/calculator-defaults'
 import {
   checkOffer,
   formatApr,
@@ -12,7 +12,7 @@ import {
   priceOffer,
   type OfferInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, CostBar, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, CostBar, ExampleChips, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'total-cost-of-a-loan'
 
@@ -26,6 +26,14 @@ export function LoanCostCalculator() {
   const on = (set: (v: string) => void) => (v: string) => {
     touch()
     set(v)
+  }
+
+  const load = (e: LoanExample) => {
+    touch()
+    setFunding(e.funding)
+    setApr(e.apr)
+    setTermMonths(e.termMonths)
+    setFeePct(e.feePct)
   }
 
   const input: OfferInput = {
@@ -42,10 +50,11 @@ export function LoanCostCalculator() {
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5">
+          <ExampleChips examples={LOAN_EXAMPLES.map(e => ({ label: e.label, onSelect: () => load(e) }))} />
           <NumberField id="lc-funding" label="Loan amount" prefix="$" value={funding} onChange={on(setFunding)} />
-          <NumberField id="lc-apr" label="Yearly interest rate (APR)" suffix="%" value={apr} onChange={on(setApr)} />
-          <NumberField id="lc-term" label="Term in months" value={termMonths} onChange={on(setTermMonths)} hint="48 months is 4 years." />
-          <NumberField id="lc-fee" label="Upfront fee (optional)" suffix="%" value={feePct} onChange={on(setFeePct)} hint="Taken out of the loan before the cash reaches you." />
+          <NumberField id="lc-apr" label="Yearly interest rate (APR)" suffix="%" range="loanApr" value={apr} onChange={on(setApr)} />
+          <NumberField id="lc-term" label="Term in months" range="loanTerm" value={termMonths} onChange={on(setTermMonths)} hint="48 months is 4 years." />
+          <NumberField id="lc-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} hint="Taken out of the loan before the cash reaches you." />
         </div>
 
         <div aria-live="polite" className="space-y-4">

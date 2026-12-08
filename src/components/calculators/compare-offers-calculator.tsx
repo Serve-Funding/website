@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui'
-import { COMPARE_DEFAULTS, type CompareOfferDefaults } from '@/lib/calculator-defaults'
+import { COMPARE_DEFAULTS, COMPARE_EXAMPLE, type CompareOfferDefaults } from '@/lib/calculator-defaults'
 import { offerInputFromFields } from '@/lib/calculator-examples'
+import { REVENUE_SHARE_WARNING as REVENUE_WARNING } from '@/data/calculator-ranges'
 import {
   checkOffer,
   formatApr,
@@ -16,10 +17,9 @@ import {
   priceOffer,
   type OfferResult,
 } from '@/lib/finance-math'
-import { CalculatorCta, FrequencyField, NumberField, Notice, Segmented, Stat, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, Segmented, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'compare-offers'
-const REVENUE_WARNING = 0.25
 const NAMES = ['A', 'B', 'C']
 
 const BLANK_OFFER: CompareOfferDefaults = COMPARE_DEFAULTS.offers[2]
@@ -66,6 +66,21 @@ export function CompareOffersCalculator() {
 
   return (
     <div>
+      <div className="mb-6">
+        <ExampleChips
+          examples={[
+            {
+              label: 'Load example offers',
+              onSelect: () => {
+                touch()
+                setRevenue(COMPARE_EXAMPLE.revenue)
+                setOffers(COMPARE_EXAMPLE.offers.map(o => ({ ...o })))
+              },
+            },
+          ]}
+        />
+      </div>
+
       <div className="mb-6 max-w-sm">
         <NumberField
           id="co-revenue"
@@ -101,11 +116,11 @@ export function CompareOffersCalculator() {
                   ]}
                   onChange={pricing => update(i, { pricing, rate: pricing === 'factor' ? '1.30' : '20' })}
                 />
-                <NumberField id={`${id}-rate`} label={rateLabel} suffix={o.pricing === 'apr' ? '%' : undefined} value={o.rate} onChange={rate => update(i, { rate })} />
+                <NumberField id={`${id}-rate`} label={rateLabel} suffix={o.pricing === 'apr' ? '%' : undefined} range={o.pricing === 'factor' ? 'factor' : 'loanApr'} value={o.rate} onChange={rate => update(i, { rate })} />
                 <NumberField id={`${id}-funding`} label="Amount" prefix="$" value={o.funding} onChange={funding => update(i, { funding })} />
-                <NumberField id={`${id}-term`} label="Term in months" value={o.termMonths} onChange={termMonths => update(i, { termMonths })} />
+                <NumberField id={`${id}-term`} label="Term in months" range={o.pricing === 'factor' ? 'factorTerm' : 'loanTerm'} value={o.termMonths} onChange={termMonths => update(i, { termMonths })} />
                 <FrequencyField name={`${id}-freq`} value={o.freq} onChange={freq => update(i, { freq })} />
-                <NumberField id={`${id}-fee`} label="Upfront fee (optional)" suffix="%" value={o.feePct} onChange={feePct => update(i, { feePct })} />
+                <NumberField id={`${id}-fee`} label="Upfront fee (optional)" suffix="%" range="fee" value={o.feePct} onChange={feePct => update(i, { feePct })} />
               </div>
 
               <div aria-live="polite" className="mt-5 space-y-3 border-t border-gray-200 pt-5">
