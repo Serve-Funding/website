@@ -26,6 +26,7 @@ import { fundingCases } from '@/data/fundingData'
 import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
 import { glossaryTerms } from '@/data/glossary'
+import { calculators } from '@/data/calculators'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { getTitleAsString } from '@/lib/solution-helpers'
 import type { FAQ } from '@/types/faq'
@@ -223,6 +224,11 @@ function renderGlossary(): string {
   return `## Glossary\n\n${blocks.join('\n\n---\n\n')}\n`
 }
 
+function renderCalculators(): string {
+  const items = calculators.map(c => `- ${c.name}: ${SITE}/calculators/${c.id}. ${c.blurb}`).join('\n')
+  return `## Calculators\n\nFree educational calculators for the real cost of business funding. Estimates only; they quote no lender's or Serve Funding's pricing. Hub: ${SITE}/calculators\n\n${items}\n`
+}
+
 function buildLlmsFull(): string {
   const allFaqs = [
     renderFaqList('Top Questions', topLevelFAQs),
@@ -240,6 +246,7 @@ function buildLlmsFull(): string {
     renderComparisons(),
     renderIndustries(),
     renderGlossary(),
+    renderCalculators(),
     renderCaseStudies(),
     allFaqs,
     renderBlogPosts(),
