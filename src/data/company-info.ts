@@ -203,7 +203,7 @@ export const qualificationCriteria = {
   general: {
     minimumTimeInBusiness: "6 months - 2 years (varies by lender)",
     minimumMonthlyRevenue: "$15,000 - $50,000",
-    minimumAnnualRevenue: "$200K - $500K (most products)",
+    minimumAnnualRevenue: "$200K – $500K (most products)",
     creditScoreRange: {
       ideal: "700+",
       acceptable: "650-700",

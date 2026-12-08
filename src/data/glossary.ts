@@ -130,9 +130,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     slug: 'invoice-factoring',
     category: 'Products',
     shortDefinition:
-      'The practice of selling unpaid B2B invoices to a third party (the factor) for 75% to 95% of face value within 24 to 48 hours.',
+      'The practice of selling unpaid B2B invoices to a third party (the factor) for 75%–95% of face value within 24–48 hours.',
     fullExplanation:
-      "Picture factoring as a triangle. You at one corner, your customer at another, the factor at the third. The factor steps into the middle and buys the invoice from you at a slight discount, maybe 80 cents on the dollar, and advances most of the value within 24 to 48 hours. When the customer eventually pays, they pay the factor, not you. The factor takes its fee out of the held-back reserve and remits the rest to you. It's not a loan; it's a recurring sale of an asset, which is why it doesn't show up on your balance sheet as debt. And because it's backed by the receivable rather than your tax return, it scales as your sales grow, almost like water in a cup, the line fills back up as customers pay down.",
+      "Picture factoring as a triangle. You at one corner, your customer at another, the factor at the third. The factor steps into the middle and buys the invoice from you at a slight discount, maybe 80 cents on the dollar, and advances most of the value within 24–48 hours. When the customer eventually pays, they pay the factor, not you. The factor takes its fee out of the held-back reserve and remits the rest to you. It's not a loan; it's a recurring sale of an asset, which is why it doesn't show up on your balance sheet as debt. And because it's backed by the receivable rather than your tax return, it scales as your sales grow, almost like water in a cup, the line fills back up as customers pay down.",
     example:
       'On a $1MM invoice paid in 90 days at 80% advance and 1.5% per month, you net about $955,000. The factor keeps $45,000 as the cost of getting 80% of the money in 48 hours instead of waiting 90 days.',
     relatedTerms: [
@@ -150,7 +150,7 @@ export const glossaryTerms: GlossaryTerm[] = [
     slug: 'asset-based-lending-abl',
     category: 'Products',
     shortDefinition:
-      'A revolving credit line, typically $250K to $25M, secured by AR, inventory, equipment, and sometimes real estate.',
+      'A revolving credit line, typically $250K to $25MM, secured by AR, inventory, equipment, and sometimes real estate.',
     fullExplanation:
       "Factoring and ABL are cousins. They both create a revolving line that's collateralized by your AR, and both can include an add-on piece for inventory at a lower advance rate. The difference is structural: factoring is a recurring sale of the asset (no debt on the balance sheet), while ABL is a true line of credit that does show up as debt. ABL still uses a separate lockbox or DACA to control the cash flow, and the borrower supplies either a weekly or a monthly borrowing-base certificate to update the lender on what eligible collateral is available. ABL is usually the answer when a company has outgrown its bank line but still has hard assets and wants to keep the structure of a traditional line.",
     relatedTerms: [
@@ -241,9 +241,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     shortDefinition:
       'A loan or line underwritten primarily on the business\'s historical cash flow and trailing-12-month revenue, not on a specific asset.',
     fullExplanation:
-      "All business lending falls into one of two underwriting buckets: asset-backed (the lender is sized to your AR, inventory, equipment, or real estate) or revenue-based (the lender is sized to your historical cash flows and trailing 12-month revenue). RBF is the second bucket. It's what you use when you don't have AR or inventory to pledge but you do have a real, growing top line. Typical sizing is 10% to 15% of annual revenue, sometimes pushing 20%. The better RBF lenders offer monthly payments, longer terms, 100% interest forgiveness on prepayment, and even a revolving structure that acts more like a true line of credit. The harder end of the RBF spectrum starts to look operationally like an MCA: daily debits, factor-rate-style pricing, triple-digit effective APRs.",
+      "All business lending falls into one of two underwriting buckets: asset-backed (the lender is sized to your AR, inventory, equipment, or real estate) or revenue-based (the lender is sized to your historical cash flows and trailing 12-month revenue). RBF is the second bucket. It's what you use when you don't have AR or inventory to pledge but you do have a real, growing top line. Typical sizing is 10%–15% of annual revenue, sometimes pushing 20%. The better RBF lenders offer monthly payments, longer terms, 100% interest forgiveness on prepayment, and even a revolving structure that acts more like a true line of credit. The harder end of the RBF spectrum starts to look operationally like an MCA: daily debits, factor-rate-style pricing, triple-digit effective APRs.",
     example:
-      'A company doing $5MM in annual revenue can typically qualify for $500K to $750K in revenue-based financing, the standard 10% to 15% of trailing revenue.',
+      'A company doing $5MM in annual revenue can typically qualify for $500K to $750K in revenue-based financing, the standard 10%–15% of trailing revenue.',
     relatedTerms: ['merchant-cash-advance-mca', 'working-capital', 'cost-of-capital'],
     relatedSolutions: ['working-capital-loans'],
   },
@@ -306,9 +306,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     shortDefinition:
       'The percentage of an asset\'s value that a lender will advance against: for example, 80% on AR or 50% on inventory at cost.',
     fullExplanation:
-      "The advance rate is how much of the asset value the lender is willing to put cash against, with the rest held back as reserve. On AR you'll typically see 75% to 95%; on inventory at cost it's usually 50% to 75%; on equipment at liquidation value you'll see 70% to 85%; medical AR runs lower at around 65% to 70% because insurance often pays 50 cents on the dollar. The advance rate plus the holdback equals 100%. The holdback is the lender's cushion against ineligibles, dilution, and the time it takes the customer to actually pay.",
+      "The advance rate is how much of the asset value the lender is willing to put cash against, with the rest held back as reserve. On AR you'll typically see 75%–95%; on inventory at cost it's usually 50%–75%; on equipment at liquidation value you'll see 70% to 85%; medical AR runs lower at around 65% to 70% because insurance often pays 50 cents on the dollar. The advance rate plus the holdback equals 100%. The holdback is the lender's cushion against ineligibles, dilution, and the time it takes the customer to actually pay.",
     example:
-      'On a $1MM invoice at an 80% advance rate, you get $800,000 within 24-48 hours. The remaining $200,000 sits in reserve and is remitted to you (less fees) when the customer pays.',
+      'On a $1MM invoice at an 80% advance rate, you get $800,000 within 24–48 hours. The remaining $200,000 sits in reserve and is remitted to you (less fees) when the customer pays.',
     relatedTerms: ['holdback-reserve', 'invoice-factoring', 'asset-based-lending-abl', 'borrowing-base-certificate'],
     relatedSolutions: ['invoice-factoring', 'asset-based-lending'],
   },
