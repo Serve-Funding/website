@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import { useFormSubmit, FormSubmitData } from './useFormSubmit'
 import { formQuestions } from '@/data/form-questions'
 import { trackEvent, trackFormSubmission, trackHubSpotNativeForm } from '@/lib/tracking'
+import { currentFirstTouchFields } from '@/lib/attribution'
 import { checkTriageRules, triageRules, type TriageAction } from '@/lib/triage-rules'
 
 
@@ -229,6 +230,7 @@ export function useDealInquiryForm(
       phone,
       company,
       ...extra,
+      ...currentFirstTouchFields(),
       submittedAt: new Date().toISOString(),
     }
     try {
