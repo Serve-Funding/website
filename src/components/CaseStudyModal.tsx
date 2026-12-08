@@ -2,13 +2,16 @@
 
 import React, { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { Heading, Text } from '@/components/ui'
-import { trackCaseStudyOpen } from '@/lib/tracking'
+import Link from 'next/link'
+import { trackCaseStudyOpen, trackEvent } from '@/lib/tracking'
+import { fundingCalculatorLink } from '@/lib/funding-calculator-link'
 import { COLORS as BRAND_COLORS } from '@/lib/colors'
 
 interface CaseStudy {
   amount: string
+  fundingType?: string
   title: string
   company: string
   description: string
@@ -57,6 +60,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose,
   }, [isOpen, onClose])
 
   if (!caseStudy) return null
+
+  const calculatorLink = caseStudy.fundingType
+    ? fundingCalculatorLink({ amount: caseStudy.amount, fundingType: caseStudy.fundingType })
+    : null
 
   return (
     <AnimatePresence>
@@ -123,6 +130,27 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose,
                     </>
                   )}
                 </div>
+
+                {calculatorLink && caseStudy.fundingType && (
+                  <div className="mt-8 border-t border-gray-200 pt-6">
+                    <Link
+                      href={calculatorLink.href}
+                      onClick={() =>
+                        trackEvent('funding_calculator_click', {
+                          calculator: calculatorLink.calculator,
+                          funding_type: caseStudy.fundingType ?? '',
+                        })
+                      }
+                      className="inline-flex items-center gap-1 font-semibold text-olive-900 underline underline-offset-4 decoration-gold-500 hover:text-gold-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded-sm"
+                    >
+                      See what a funding like this could look like for you
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                    <Text className="mt-2 text-sm text-gray-500">
+                      Example numbers based on a {caseStudy.amount} funding. Illustrative only, not this client&apos;s terms.
+                    </Text>
+                  </div>
+                )}
 
                 </div>
               </div>

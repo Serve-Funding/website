@@ -28,6 +28,7 @@ function generateSlug(text: string): string {
 
 const caseStudies = fundingCases.map(c => ({
   amount: c.amount,
+  fundingType: c.fundingType,
   title: c.title,
   company: c.company,
   description: c.description,
