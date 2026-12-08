@@ -12,9 +12,13 @@ import { CalendlyWidget } from '@/components/CalendlyWidget'
 import { CALENDLY_URLS } from '@/hooks/useDealInquiryForm'
 import { getAIDealResponse } from '@/lib/ai'
 import { trackEvent } from '@/lib/tracking'
+import { MAX_MESSAGE_CHARS } from '@/lib/api-input-limits'
+import type { SuggestedAnswers } from '@/lib/discover-prefill'
 
 interface ConversationalFormProps {
   initialRole?: string
+  /** Pre-selected options per question id. Never recorded until the visitor taps. */
+  suggestedAnswers?: SuggestedAnswers
   onComplete: (data: FormSubmitData, path: 'schedule' | 'ai_chat') => void
 }
 
@@ -319,8 +323,10 @@ function ContactInfoFields({
   )
 }
 
-export function ConversationalForm({ initialRole, onComplete }: ConversationalFormProps) {
+export function ConversationalForm({ initialRole, suggestedAnswers, onComplete }: ConversationalFormProps) {
   const activeQuestionRef = useRef<HTMLDivElement>(null)
+  // Each suggestion is offered once, so going back to change an answer does not re-apply it.
+  const offeredSuggestions = useRef<Set<string>>(new Set())
 
   const {
     currentQuestion,
@@ -350,6 +356,20 @@ export function ConversationalForm({ initialRole, onComplete }: ConversationalFo
     getCurrentFormData,
     getCalendlyCustomAnswers,
   } = useDealInquiryForm(undefined, initialRole)
+
+  const questionId = currentQuestion?.id
+  const suggestion = questionId ? suggestedAnswers?.[questionId] : undefined
+  const isSuggestionShown =
+    suggestion !== undefined &&
+    JSON.stringify(getFieldValue(questionId as string)) === JSON.stringify(suggestion) &&
+    selectedAnswer === null
+
+  useEffect(() => {
+    if (!questionId || suggestion === undefined || offeredSuggestions.current.has(questionId)) return
+    offeredSuggestions.current.add(questionId)
+    setFieldValue(questionId, suggestion)
+    trackEvent('discover_suggestion_offered', { question: questionId })
+  }, [questionId, suggestion])
 
   const [showCalendlyInline, setShowCalendlyInline] = useState(false)
   const [showAIChat, setShowAIChat] = useState(false)
@@ -673,6 +693,11 @@ export function ConversationalForm({ initialRole, onComplete }: ConversationalFo
                     <HelpText html={currentQuestion.helpHtml} />
                   </div>
                 )}
+                {isSuggestionShown && (
+                  <p className="mt-1 text-center text-xs text-gray-500">
+                    Suggested from your Serve Quest answers. {currentQuestion.type === 'multi' ? 'Adjust if needed, then continue.' : 'Tap to confirm, or pick another.'}
+                  </p>
+                )}
               </div>
             )}
 
@@ -904,6 +929,7 @@ export function ConversationalForm({ initialRole, onComplete }: ConversationalFo
                   ref={aiInputRef}
                   type="text"
                   value={aiInput}
+                  maxLength={MAX_MESSAGE_CHARS}
                   onChange={(e) => setAiInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {

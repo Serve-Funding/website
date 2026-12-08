@@ -266,10 +266,10 @@ export const comparisons: ComparisonPage[] = [
       speed: '2–10 business days',
       cost: '1.25%–4% per month (18%–48% APR equivalent)',
       range: '$100K – $10M+',
-      collateral: 'None, revenue-based underwriting',
+      collateral: 'No specific assets; blanket lien typical',
     },
     introduction:
-      'An SBA 7(a) loan and a working capital loan solve the same general problem, a business that needs cash to grow or stabilize, but they sit at opposite ends of the speed/cost trade-off. The SBA loan is the cheapest dollar a small business will typically ever borrow: government-guaranteed, capped at Prime + 2–3%, amortized over up to 10 years for working capital and 25 years for real estate. The cost of that price is time. Expect 4–12 weeks to close, two years of clean financial statements, complete personal financial disclosures, and in most cases a lien on your home or other personal assets.\n\nA working capital loan inverts every one of those trade-offs. The underwriting is done off your last 3–6 months of bank statements, the term is short (6–24 months), payments are monthly, the rate is 1.25%–4% per month rather than per year, and the money is in your account in 2–10 business days. There is no SBA paperwork, no two-year financial review, no home lien.\n\nThe short answer: if you can wait, take the SBA every time. The rate alone justifies the patience. If you cannot wait, or the bank has already passed because your financials do not fit their credit box, a working capital loan is the structurally honest fast option. It is not cheap. It is also not predatory the way a daily-pull MCA can be. The monthly payment structure keeps cash flow predictable, which is the difference that matters.',
+      'An SBA 7(a) loan and a working capital loan solve the same general problem, a business that needs cash to grow or stabilize, but they sit at opposite ends of the speed/cost trade-off. The SBA loan is the cheapest dollar a small business will typically ever borrow: government-guaranteed, capped at Prime + 2–3%, amortized over up to 10 years for working capital and 25 years for real estate. The cost of that price is time. Expect 4–12 weeks to close, two years of clean financial statements, complete personal financial disclosures, and in most cases a lien on your home or other personal assets.\n\nA working capital loan inverts every one of those trade-offs. The underwriting is done off your last 12 months of bank statements, weighted to the most recent three, the term is short (6–48 months), payments are monthly, the rate is 1.25%–4% per month rather than per year, and the money is in your account in 2–10 business days. There is no SBA paperwork, no two-year financial review, no home lien.\n\nThe short answer: if you can wait, take the SBA every time. The rate alone justifies the patience. If you cannot wait, or the bank has already passed because your financials do not fit their credit box, a working capital loan is the structurally honest fast option. It is not cheap. It is also not predatory the way a daily-pull MCA can be. The monthly payment structure keeps cash flow predictable, which is the difference that matters.',
     featureRows: [
       {
         feature: 'Time to fund',
@@ -284,12 +284,12 @@ export const comparisons: ComparisonPage[] = [
       {
         feature: 'Amortization',
         productA: 'Up to 10 years working capital, 25 years real estate',
-        productB: '6–24 months typical, fully amortizing',
+        productB: '6–48 months, fully amortizing',
       },
       {
         feature: 'Underwriting basis',
         productA: 'Two years of financials, tax returns, personal credit, asset review',
-        productB: 'Last 3–6 months of business bank statements, revenue trend',
+        productB: '12 months of business bank statements, weighted to the last 3, revenue trend',
       },
       {
         feature: 'Personal guarantee',
@@ -330,12 +330,12 @@ export const comparisons: ComparisonPage[] = [
     },
     whenToPickB: {
       narrative:
-        'Pick a working capital loan when speed is the binding constraint, or when your financials do not yet fit a bank or SBA credit box. The underwriting is done off your bank statements, not your tax return, which is exactly why it funds in days when a bank would take weeks. That same speed is also the trade-off: the rate is 1.25%–4% per month, not per year, and the term is short (6–24 months typical) with fixed monthly payments.\n\nThe most important thing to understand about this product is that it is structurally safer than a merchant cash advance even though it sits in roughly the same speed-and-cost neighborhood. MCAs pull payments daily out of your operating account; working capital loans bill monthly. That single difference, monthly versus daily, is the difference between a product you can manage and a product that erodes cash flow every business day. At the same speed as an MCA, a well-structured working capital loan typically costs roughly half as much because the payment is monthly rather than a daily extraction from sales. Use this product the way you would use any short-term loan: with a clear use of funds, a clear payback plan, and a refinance strategy if the use of funds turns into a longer-term need.',
+        'Pick a working capital loan when speed is the binding constraint, or when your financials do not yet fit a bank or SBA credit box. The underwriting is done off your bank statements, not your tax return, which is exactly why it funds in days when a bank would take weeks. That same speed is also the trade-off: the rate is 1.25%–4% per month, not per year, and the term is short (6–48 months) with fixed monthly payments.\n\nThe most important thing to understand about this product is that it is structurally safer than a merchant cash advance even though it sits in roughly the same speed-and-cost neighborhood. MCAs pull payments daily out of your operating account; working capital loans bill monthly. That single difference, monthly versus daily, is the difference between a product you can manage and a product that erodes cash flow every business day. At the same speed as an MCA, a well-structured working capital loan typically costs roughly half as much because the payment is monthly rather than a daily extraction from sales. Use this product the way you would use any short-term loan: with a clear use of funds, a clear payback plan, and a refinance strategy if the use of funds turns into a longer-term need.',
       bullets: [
         'You need money in days, not weeks',
         'Your bank line is maxed but revenue is trending up',
         'You want a fixed monthly payment, not daily MCA-style extractions',
-        'Your last 3–6 months of bank statements tell a stronger story than your tax return',
+        'Your last 12 months of bank statements tell a stronger story than your tax return',
         'The use of funds has a near-term payback (inventory, payroll, a contract about to close)',
       ],
     },
@@ -381,7 +381,7 @@ export const comparisons: ComparisonPage[] = [
       {
         question: 'Why is a working capital loan priced per month and not per year?',
         answer:
-          'Because the term is short and the underwriting is done off recent bank activity rather than years of financials. Monthly pricing is also how the product is structurally honest about what it is: a short-term loan you should pay off in 6–24 months, not a 10-year facility. If you annualize 1.25%–4% per month, the APR equivalent is roughly 18%–48%. That is more expensive than an SBA loan and less expensive than almost any MCA.',
+          'Because the term is short and the underwriting is done off recent bank activity rather than years of financials. Monthly pricing is also how the product is structurally honest about what it is: a short-term loan you should pay off in 6–48 months, not a 10-year facility. If you annualize 1.25%–4% per month, the APR equivalent is roughly 18%–48%. That is more expensive than an SBA loan and less expensive than almost any MCA.',
       },
       {
         question: 'Is a working capital loan the same as an MCA?',
@@ -424,7 +424,7 @@ export const comparisons: ComparisonPage[] = [
       speed: '2–10 business days',
       cost: '1.25%–4% per month (18%–48% APR equivalent)',
       range: '$100K – $10M+',
-      collateral: 'None, revenue-based',
+      collateral: 'No specific assets; blanket lien typical',
     },
     productB: {
       name: 'Revolving Line of Credit',
@@ -436,7 +436,7 @@ export const comparisons: ComparisonPage[] = [
       collateral: 'Varies: revenue-based, AR-backed, or blanket UCC depending on structure',
     },
     introduction:
-      'A working capital loan and a line of credit are both general-purpose answers to a working-capital gap, but they have very different shapes. A working capital loan is a single lump sum that lands in your account on day one and amortizes back over a fixed term, typically 6–24 months, on a fixed monthly payment. You take it, you use it, you pay it back. A line of credit is a pool of approved capital that sits there available; you draw against it as needs come up, you only pay interest on what is currently outstanding, and as you pay it down the availability refills, what Mike calls "water in a cup."\n\nThe short decision: if you have one clear use of funds with a clear payback (a contract about to close, a six-month inventory build, a known seasonal spike), a working capital loan is simpler and cheaper than carrying an unused line. If your cash needs are episodic, with payroll some weeks, vendor payments other weeks and an unpredictable rhythm of working-capital gaps, a line of credit costs less in aggregate because you are not paying interest on dollars you are not currently using.\n\nLines of credit also come in two flavors that matter for this comparison. A traditional bank or non-bank revolver sits there indefinitely and gets renewed annually. A revenue-based revolving line is the fast-funding cousin, typically a non-bank product, available in 2–4 weeks, priced higher than a bank line but lower than a working capital loan if you actually use it lightly.',
+      'A working capital loan and a line of credit are both general-purpose answers to a working-capital gap, but they have very different shapes. A working capital loan is a single lump sum that lands in your account on day one and amortizes back over a fixed term, typically 6–48 months, on a fixed monthly payment. You take it, you use it, you pay it back. A line of credit is a pool of approved capital that sits there available; you draw against it as needs come up, you only pay interest on what is currently outstanding, and as you pay it down the availability refills, what Mike calls "water in a cup."\n\nThe short decision: if you have one clear use of funds with a clear payback (a contract about to close, a six-month inventory build, a known seasonal spike), a working capital loan is simpler and cheaper than carrying an unused line. If your cash needs are episodic, with payroll some weeks, vendor payments other weeks and an unpredictable rhythm of working-capital gaps, a line of credit costs less in aggregate because you are not paying interest on dollars you are not currently using.\n\nLines of credit also come in two flavors that matter for this comparison. A traditional bank or non-bank revolver sits there indefinitely and gets renewed annually. A revenue-based revolving line is the fast-funding cousin, typically a non-bank product, available in 2–4 weeks, priced higher than a bank line but lower than a working capital loan if you actually use it lightly.',
     featureRows: [
       {
         feature: 'Structure',
@@ -460,7 +460,7 @@ export const comparisons: ComparisonPage[] = [
       },
       {
         feature: 'Typical term',
-        productA: '6–24 months, fully amortizing',
+        productA: '6–48 months, fully amortizing',
         productB: '12 months renewable, often multi-year',
       },
       {
@@ -485,7 +485,7 @@ export const comparisons: ComparisonPage[] = [
       bullets: [
         'You can name the use of funds and the payback timeline in one sentence each',
         'You need the money in days, not weeks',
-        'The recovery curve of the use of funds matches a 6–24 month amortization',
+        'The recovery curve of the use of funds matches a 6–48 month amortization',
         'You want a fixed monthly payment with no draw discipline required',
         'You do not need ongoing availability after the use of funds is done',
       ],

@@ -27,7 +27,7 @@ import { COLORS } from '@/lib/colors'
 
 // Comparison data derived from fundingSolutions
 const comparisonData = [
-  { name: 'Working Capital Loans', id: 'working-capital-loans', speed: '2-10 days', collateral: 'None (revenue-based)', amount: '$100K - $10M+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
+  { name: 'Revenue-Based Financing', id: 'working-capital-loans', speed: '2-10 days', collateral: 'No specific assets (blanket lien typical)', amount: '$100K - $10M+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
   { name: 'Invoice Factoring', id: 'invoice-factoring', speed: '3 weeks setup, then 24-48 hrs', collateral: 'Unpaid invoices (AR)', amount: '$250K - $100MM', bestFor: 'Slow-paying customers, strong AR' },
   { name: 'Asset-Based Lending', id: 'asset-based-lending', speed: '6-8 weeks', collateral: 'AR, inventory, equipment', amount: '$250K - $25M', bestFor: 'Growing companies with strong assets' },
   { name: 'Equipment Financing', id: 'equipment-leasing', speed: '2-4 weeks', collateral: 'Equipment being financed', amount: '$100K - $50M+', bestFor: 'Machinery, vehicles, technology' },

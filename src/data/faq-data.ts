@@ -161,7 +161,7 @@ export const aboutServeFundingFAQs: FAQ[] = [
   {
     id: 'why-use-serve-vs-direct',
     q: 'Why should I use Serve Funding instead of going direct to a lender?',
-    a: 'Working with a channel-neutral advisor can improve the terms you get compared with going direct to a single lender. Here\'s why: we have relationships across an extensive lender network and can negotiate aggressively on your behalf because we\'re not committed to any one relationship. We also guide you away from predatory products and help you avoid costly mistakes.  We succeed only when you do.'
+    a: 'Working with a channel-neutral advisor can improve the terms you get compared with going direct to a single lender. Here\'s why: we have relationships across an extensive lender network and can negotiate aggressively on your behalf because we\'re not committed to any one relationship. We also guide you away from predatory products and help you avoid costly mistakes. We succeed only when you do.'
   }
 ]
 
@@ -198,12 +198,12 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'what-is-working-capital-loan',
     q: 'What is a working capital loan?',
-    a: 'A working capital loan is short-term financing ($100K to $5MM+) that provides cash for payroll, inventory, and expenses, typically approved in 1-3 business days. These loans are based on revenue and growth potential rather than credit scores alone, with terms of 6-24 months. Modern working capital loans are often called merchant cash advances (MCAs) and can be used for inventory, marketing, hiring, or bridging payment term gaps.'
+    a: 'A working capital loan, also called revenue-based financing, is financing of $100K to $10MM+ that provides cash for payroll, inventory, and growth, typically approved in 1-3 business days. It is underwritten on revenue and bank deposits rather than credit scores alone, with a fixed monthly payment over 6-48 months. It is often confused with a merchant cash advance, but an MCA buys future receivables and collects through daily or weekly pulls, while this is a loan with a set monthly payment.'
   },
   {
     id: 'how-much-cost-wc-loan',
     q: 'What is the cost of working capital loans?',
-    a: 'Costs typically range from 1.5-4% per month (18-48% annualized) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
+    a: 'Costs typically range from 1.25%-4% per month (roughly 18%-48% effective APR) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
   },
   {
     id: 'can-use-wc-for-growth',
@@ -233,7 +233,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'mca-vs-rbf-which-to-use',
     q: 'Should I use MCA or RBF, and what\'s the difference?',
-    a: 'The core difference: MCAs take daily or weekly cuts from your card sales (typically 10-20%), while RBF takes a fixed monthly percentage (typically 5-15%) that scales with revenue. MCA hits hardest on slow days and weekends when you need cash most; RBF is predictable regardless of daily fluctuations. Working capital loans (RBF) at 1.25%-4% per month typically cost 30-50% less than MCA, making them the better choice for sustainable growth.',
+    a: 'The core difference: MCAs take daily or weekly cuts from your card sales (typically 10-20%), while the RBF we place takes one fixed monthly payment over a known term. MCA hits hardest on slow days and weekends when you need cash most; RBF is predictable regardless of daily fluctuations. Working capital loans (RBF) at 1.25%-4% per month typically cost 30-50% less than MCA, making them the better choice for sustainable growth.',
     relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'debt-refinance']
   },
 
@@ -285,6 +285,54 @@ export const workingCapitalFAQs: FAQ[] = [
 // ============================================================================
 
 export const solutionSpecificFAQs: FAQ[] = [
+  {
+    id: "working-capital-loan-requirements",
+    q: "What are the requirements for a working capital loan or revenue-based financing?",
+    a: "Lenders look at twelve months of bank statements, weighted to the last three, and want deposits consistent enough to carry a fixed monthly payment comfortably. The strongest options start around $2MM in annual revenue. Owner credit matters more here than in asset-based lending, and a clean 680+ score widens the options. What usually disqualifies a file: revenue trending down over the last two quarters, or already carrying two or more merchant cash advances.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "alternative-to-merchant-cash-advance",
+    q: "What is a good alternative to a merchant cash advance?",
+    a: "For most healthy businesses, a revenue-based term loan: it funds on similar paperwork in 2-10 business days, but it is a loan with a fixed monthly payment at 1.25%-4% per month instead of daily pulls that commonly annualize at 50%-200%+. If you have $1MM+ of receivables from business customers, invoice financing or an asset-based line at Prime plus 1%-5% is cheaper still. If you are already carrying two or more advances, the alternative is a consolidation that pays them off and closes them, not another loan on top.",
+    relatedSolutions: ["working-capital-loans", "debt-refinance"]
+  },
+  {
+    id: "is-revenue-based-financing-a-loan",
+    q: "Is revenue-based financing a loan or an advance?",
+    a: "In the structure Serve places, it is a loan: a stated rate, a fixed monthly payment, and a known term of 6-48 months. A merchant cash advance is different. It is a purchase of future receivables, repaid by daily or weekly pulls from your deposits until a fixed factor amount is collected. Both fund in days on similar paperwork, but only the loan gives you a predictable payment and, on the better products, a discount for paying early.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "revenue-based-financing-collateral",
+    q: "Do I need collateral for revenue-based financing?",
+    a: "No specific hard asset is underwritten, and there is no appraisal, field exam, or borrowing base: the loan is sized to your revenue, roughly 10%-15% of annual sales, based on twelve months of bank deposits. That does not mean your assets stay unencumbered. Most lenders file a blanket lien on business assets and ask for a personal guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "revenue-based-financing-saas-recurring-revenue",
+    q: "Can SaaS and subscription businesses get revenue-based financing?",
+    a: "Yes, and recurring revenue helps. Lenders underwrite SaaS, subscription, and managed-service companies on the same deposit history as anyone else, and steady monthly contract revenue reads well. The fit is a company that can carry a fixed monthly payment from its existing revenue. If the business is burning cash and is valued on an ARR multiple, venture debt is usually the closer product.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "revenue-based-financing-vs-venture-debt",
+    q: "Revenue-based financing vs venture debt: which fits my company?",
+    a: "Venture debt is underwritten on your investors: it generally needs a venture-backed company and often comes with warrants. Revenue-based financing is underwritten on your deposits and needs no investor, no warrants, and no board seat. For a profitable or near-profitable company doing $2MM-$50MM, revenue-based financing is usually the simpler, non-dilutive choice. For a cash-burning company between funding rounds, venture debt fits better.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "revenue-based-financing-revenue-requirement",
+    q: "How much revenue do I need to qualify for revenue-based financing?",
+    a: "The strongest options start around $2MM in annual revenue. Loans start around $100K, but the strongest options, and most of what we place, run $250K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
+    relatedSolutions: ["working-capital-loans"]
+  },
+  {
+    id: "revenue-based-line-of-credit",
+    q: "Is there a revenue-based line of credit, or only term loans?",
+    a: "Both exist. A revenue-based term loan funds a lump sum and repays monthly over 6-48 months. A revenue-based line of credit, offered by select lenders, is sized the same way but lets you draw, repay, and draw again, which suits recurring needs like inventory buys or a hiring ramp. Which one fits depends on whether the need is a one-time project or an ongoing cycle.",
+    relatedSolutions: ["working-capital-loans"]
+  },
   // working-capital-loans — folded in from the /funding consolidation
   {
     id: "what-is-the-difference-between-revenue-based",
@@ -295,7 +343,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "how-much-revenue-based-financing-can-i",
     q: "How much revenue-based financing can I get?",
-    a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run $250K to $10MM+. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
+    a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run from about $100K to $10MM+, and most of what we place runs $250K and up. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -542,7 +590,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "rbf-approval-funding",
     q: "What is the fastest timeline for RBF?",
-    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days with funding within 1–5 business days of approval.",
+    a: "Revenue-based financing is the fastest funding product. Approval typically takes 1–3 business days, with funding within 2–10 business days of approval (24–72 hours when payroll is the reason).",
     relatedSolutions: ["working-capital-loans"]
   },
 
@@ -678,13 +726,13 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'wc-loan-size',
     q: 'How much working capital can I borrow?',
-    a: 'As of 2026, working capital loans typically size at 10–15% of your annual revenue, with a practical range of $100K to $10MM+. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
+    a: 'As of 2026, working capital loans typically size at 10–15% of your annual revenue, with a practical range of $100K to $10MM+, and most of what we place runs $250K and up. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
     relatedSolutions: ['working-capital-loans']
   },
   {
     id: 'wc-loan-speed',
     q: 'How fast can a working capital loan fund?',
-    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear in 72 hours, can close inside a week if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
+    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear, can close in 24 to 72 hours if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
     relatedSolutions: ['working-capital-loans']
   },
   {
@@ -1125,7 +1173,7 @@ export const solutionComparisonFAQs: FAQ[] = [
   {
     id: 'collateral-required',
     q: 'Do I need collateral to get business funding?',
-    a: 'Not always. Working capital loans and unsecured bridge capital don\'t require traditional collateral. They\'re approved based on revenue and growth trajectory. Invoice factoring uses your unpaid invoices as collateral. Asset-based lending requires hard assets (AR, inventory, equipment). Real estate lending requires property. We match you to the right product based on what you have available.',
+    a: 'Not always. Working capital loans (revenue-based financing) and unsecured bridge capital aren\'t underwritten against specific assets. They\'re approved based on revenue and growth trajectory, though revenue-based lenders usually file a blanket lien and ask for a personal guarantee. Invoice factoring uses your unpaid invoices as collateral. Asset-based lending requires hard assets (AR, inventory, equipment). Real estate lending requires property. We match you to the right product based on what you have available.',
     relatedSolutions: ['working-capital-loans', 'unsecured-debt', 'invoice-factoring', 'asset-based-lending']
   }
 ]

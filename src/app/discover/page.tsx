@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, Suspense } from 'react'
+import { useState, useRef, useEffect, useMemo, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { FormSubmitData } from '@/components/Forms'
@@ -11,6 +11,7 @@ import { Section, Container, Heading, Text, Card, FadeIn, SocialIcons } from '@/
 import { HeroFadeIn } from '@/components/hero-fade-in'
 import { formQuestions } from '@/data/form-questions'
 import { trackEvent } from '@/lib/tracking'
+import { parseSuggestedAnswers } from '@/lib/discover-prefill'
 
 function DiscoverContent() {
   const searchParams = useSearchParams()
@@ -18,6 +19,9 @@ function DiscoverContent() {
   const initialRole = roleParam === 'partner'
     ? 'A Banker / Business Advisor'
     : undefined
+
+  // Suggested starting answers from a link we sent (the Serve Quest game). Pre-selected only; see discover-prefill.ts.
+  const suggestedAnswers = useMemo(() => parseSuggestedAnswers(searchParams, formQuestions), [searchParams])
 
   const [view, setView] = useState<'form' | 'chat' | 'calendly'>('form')
   const [formData, setFormData] = useState<FormSubmitData>({})
@@ -31,8 +35,11 @@ function DiscoverContent() {
   }, [view])
 
   useEffect(() => {
-    trackEvent('discover_started', { role: roleParam ?? 'unspecified' })
-  }, [roleParam])
+    trackEvent('discover_started', {
+      role: roleParam ?? 'unspecified',
+      suggested_answers: Object.keys(suggestedAnswers).length,
+    })
+  }, [roleParam, suggestedAnswers])
 
   const buildDealContext = (data: FormSubmitData): string => {
     const questionMap = formQuestions.reduce((acc, q) => {
@@ -162,6 +169,7 @@ function DiscoverContent() {
           {view === 'form' && (
             <ConversationalForm
               initialRole={initialRole}
+              suggestedAnswers={suggestedAnswers}
               onComplete={handleFormComplete}
             />
           )}

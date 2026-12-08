@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://servefunding.com/solutions' },
   openGraph: {
     title: "Funding Solutions When Banks Decline",
-    description: "See all 12 funding options. Asset-based lending, invoice factoring, PO funding, equipment leasing, government contracts, and more. Timelines from days to weeks days. $250K-$100MM.",
+    description: "See all 12 funding options. Asset-based lending, invoice factoring, PO funding, equipment leasing, government contracts, and more. Timelines from days to weeks by product. $250K-$100MM.",
     url: "https://servefunding.com/solutions",
     type: "website",
     images: [

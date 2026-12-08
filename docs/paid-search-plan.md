@@ -60,9 +60,14 @@ impressions already come more from AI assistants than from classic search, and t
 were written for that specifically. Find out what they pull on their own before renting
 traffic to them.
 
-- Verify the domain in Google Search Console. There is no historical query data for this
-  site available today, which is why every CPC below is modeled rather than measured, and
-  it is the single cheapest gap to close.
+- Search Console: done. The domain was verified on 2026-11-30 and Google showed 12 months
+  of history: 533 clicks and 30.5K impressions across 981 queries, with nearly every click
+  branded ("serve funding"). Government-contract searches were 57% of query impressions but
+  sat around position 50 and drew about 27 clicks all year, and no query contained "revenue
+  based" until the working capital page was retargeted to revenue-based financing. A daily
+  bulk export to BigQuery (project `serve-search-data`, dataset `searchconsole`) has run
+  since the same date, with no backfill. Use it to watch which RBF queries start to appear
+  before spending on them.
 - Watch landing-page entries and `/discover` starts per page in Umami. The metric that
   matters is not volume; it is whether the companies arriving match the $5MM-$50MM band.
 - Re-read `/llms-full.txt` output after the first crawl cycle and check whether ChatGPT,
@@ -207,6 +212,8 @@ If there is discretionary marketing money, that is a better test than search.
 
 ## Standing caveat
 
-Every CPC here is modeled. There is no Google Ads account on this domain and no Search
-Console history, so none of these figures come from auction or query data for this account.
-Verifying Search Console is step one of the 60-day plan for exactly this reason.
+Every CPC here is modeled. There is no Google Ads account on this domain, so none of these
+figures come from auction data. Search Console has been verified since 2026-11-30 and gives
+real query and impression data, but it does not report cost per click. Keyword Planner
+(free with a Google Ads account, no spend required) is the next step for real volumes and
+bid ranges.
