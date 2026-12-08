@@ -13,11 +13,6 @@ export interface CalculatorFaq {
   answer: string
 }
 
-export interface CalculatorRelated {
-  label: string
-  href: string
-}
-
 export interface Calculator {
   id: string
   title: string
@@ -32,7 +27,7 @@ export interface Calculator {
   howToRead: string[]
   faqs: CalculatorFaq[]
   method: string[]
-  related: CalculatorRelated[]
+  relatedSolutions: string[]
 }
 
 const COMMON_METHOD = [
@@ -86,12 +81,7 @@ export const calculators: Calculator[] = [
       ...COMMON_METHOD,
       'For a factor-rate advance, each payment is the advance times the factor, divided by the number of payments. An upfront fee reduces the cash received but not the amount repaid.',
     ],
-    related: [
-      { label: 'Working capital loans and revenue-based financing', href: '/solutions/working-capital-loans' },
-      { label: 'Refinancing expensive debt', href: '/solutions/debt-refinance' },
-      { label: 'Working capital loan vs line of credit', href: '/compare/working-capital-loan-vs-line-of-credit' },
-      { label: 'Glossary: factor rate', href: '/glossary#factor-rate' },
-    ],
+    relatedSolutions: ['working-capital-loans', 'debt-refinance', 'invoice-factoring'],
   },
   {
     id: 'total-cost-of-a-loan',
@@ -136,12 +126,7 @@ export const calculators: Calculator[] = [
       ...COMMON_METHOD,
       'The payment uses standard level amortization with monthly compounding of the yearly rate divided by 12. Interest here is repayment above the amount borrowed. An upfront fee is shown separately and included in the cost.',
     ],
-    related: [
-      { label: 'SBA loans', href: '/solutions/sba-loans' },
-      { label: 'Working capital loans', href: '/solutions/working-capital-loans' },
-      { label: 'SBA loan vs working capital loan', href: '/compare/sba-loan-vs-working-capital-loan' },
-      { label: 'Bridge loan vs term loan', href: '/compare/bridge-loan-vs-term-loan' },
-    ],
+    relatedSolutions: ['sba-loans', 'working-capital-loans', 'equipment-leasing'],
   },
   {
     id: 'compare-offers',
@@ -186,12 +171,7 @@ export const calculators: Calculator[] = [
       ...COMMON_METHOD,
       'Each offer is priced independently. Cheapest per year compares estimated APR, cheapest in total dollars compares repayment minus cash received, and most cash today compares cash received. Ties share a badge.',
     ],
-    related: [
-      { label: 'Working capital loans and revenue-based financing', href: '/solutions/working-capital-loans' },
-      { label: 'Refinancing expensive debt', href: '/solutions/debt-refinance' },
-      { label: 'Working capital loan vs line of credit', href: '/compare/working-capital-loan-vs-line-of-credit' },
-      { label: 'All head-to-head comparisons', href: '/compare' },
-    ],
+    relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'asset-based-lending'],
   },
   {
     id: 'invoice-factoring-cost',
@@ -238,12 +218,7 @@ export const calculators: Calculator[] = [
       'Real factoring agreements can add processing fees, minimums, tiered rates and recourse terms this tool cannot see. Read the agreement itself.',
       'This is an estimate for education. It is not an offer, a quote or financial advice.',
     ],
-    related: [
-      { label: 'Invoice factoring', href: '/solutions/invoice-factoring' },
-      { label: 'Invoice factoring vs asset-based lending', href: '/compare/invoice-factoring-vs-asset-based-lending' },
-      { label: 'Glossary: invoice factoring', href: '/glossary#invoice-factoring' },
-      { label: 'Glossary: advance rate', href: '/glossary#advance-rate' },
-    ],
+    relatedSolutions: ['asset-based-lending', 'purchase-order-funding', 'working-capital-loans'],
   },
 ]
 

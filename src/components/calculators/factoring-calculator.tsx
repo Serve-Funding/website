@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { FACTORING_DEFAULTS } from '@/lib/calculator-defaults'
+import { FACTORING_DEFAULTS, FACTORING_EXAMPLES, type FactoringExample } from '@/lib/calculator-defaults'
 import {
   checkFactoring,
   factoringSentence,
@@ -12,7 +12,7 @@ import {
   priceFactoring,
   type FactoringInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'invoice-factoring-cost'
 
@@ -28,6 +28,14 @@ export function FactoringCalculator() {
     set(v)
   }
 
+  const load = (e: FactoringExample) => {
+    touch()
+    setInvoice(e.invoice)
+    setAdvancePct(e.advancePct)
+    setFeePct(e.feePctPer30)
+    setDaysOpen(e.daysOpen)
+  }
+
   const input: FactoringInput = {
     invoice: parseNumber(invoice),
     advancePct: parseNumber(advancePct) / 100,
@@ -41,10 +49,11 @@ export function FactoringCalculator() {
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5">
+          <ExampleChips examples={FACTORING_EXAMPLES.map(e => ({ label: e.label, onSelect: () => load(e) }))} />
           <NumberField id="if-invoice" label="Invoice amount" prefix="$" value={invoice} onChange={on(setInvoice)} />
-          <NumberField id="if-advance" label="Advance rate" suffix="%" value={advancePct} onChange={on(setAdvancePct)} hint="The share of the invoice you receive up front." />
-          <NumberField id="if-fee" label="Fee per 30 days" suffix="%" value={feePct} onChange={on(setFeePct)} hint="Charged on the invoice for every 30 days it stays open." />
-          <NumberField id="if-days" label="Days until your customer pays" value={daysOpen} onChange={on(setDaysOpen)} />
+          <NumberField id="if-advance" label="Advance rate" suffix="%" range="advanceRate" value={advancePct} onChange={on(setAdvancePct)} hint="The share of the invoice you receive up front." />
+          <NumberField id="if-fee" label="Fee per 30 days" suffix="%" range="factoringFee" value={feePct} onChange={on(setFeePct)} hint="Charged on the invoice for every 30 days it stays open." />
+          <NumberField id="if-days" label="Days until your customer pays" range="daysToPay" value={daysOpen} onChange={on(setDaysOpen)} />
         </div>
 
         <div aria-live="polite" className="space-y-4">

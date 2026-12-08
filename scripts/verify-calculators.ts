@@ -13,7 +13,18 @@ import { fundingSolutions } from '../src/data/solutions'
 import { comparisons } from '../src/data/comparisons'
 import { formQuestions } from '../src/data/form-questions'
 import { parseSuggestedAnswers } from '../src/lib/discover-prefill'
-import { workedExample } from '../src/lib/calculator-examples'
+import { workedExample, offerInputFromFields } from '../src/lib/calculator-examples'
+import { RANGES, inTypicalBand, rangeNote, type RangeKey } from '../src/data/calculator-ranges'
+import {
+  COMPARE_DEFAULTS,
+  COMPARE_EXAMPLE,
+  FACTOR_DEFAULTS,
+  FACTOR_EXAMPLES,
+  FACTORING_DEFAULTS,
+  FACTORING_EXAMPLES,
+  LOAN_DEFAULTS,
+  LOAN_EXAMPLES,
+} from '../src/lib/calculator-defaults'
 import {
   annuityPayment,
   aprFromPayments,
@@ -145,14 +156,9 @@ for (const c of calculators) {
   for (const text of [...workedExample(c.id), c.answer, ...c.faqs.map(q => q.answer), ...c.method]) {
     check(`${c.id} copy has no NaN or Infinity`, !/NaN|Infinity|undefined/.test(text), text.slice(0, 60))
   }
-  for (const r of c.related) {
-    const [path, hash] = r.href.split('#')
-    const ok =
-      path === '/compare' ||
-      path === '/glossary' ||
-      (path.startsWith('/solutions/') && solutionIds.has(path.slice('/solutions/'.length))) ||
-      (path.startsWith('/compare/') && comparisonIds.has(path.slice('/compare/'.length)))
-    check(`${c.id} related link resolves: ${r.href}`, ok && (hash === undefined || path === '/glossary'))
+  check(`${c.id} lists three related solutions`, c.relatedSolutions.length === 3)
+  for (const id of c.relatedSolutions) {
+    check(`${c.id} related solution exists: ${id}`, solutionIds.has(id))
   }
   const all = JSON.stringify(c)
   check(`${c.id} makes no Serve pricing claim`, !/our (fee|rate|pricing)|we charge|serve funding (charges|rates)/i.test(all))
@@ -163,6 +169,90 @@ const loan = priceOffer({ funding: 100000, apr: 0.09, termMonths: 48, freq: 'mon
 check('copy loan figures ($119,400 repaid, $19,400 cost)', !!loan && near(loan.payback, 119400, 100) && near(loan.cost, 19400, 100), String(loan?.payback))
 check('capsule factoring fee ($800 a month on $40,000 at 2%)', near(40000 * 0.02, 800, 1e-9))
 check('capsule factor figures (1.35 on $100,000 is $135,000)', near(100000 * 1.35, 135000, 1e-9))
+
+// Typical bands: well-formed, every default inside them, examples calm and plausible.
+for (const key of Object.keys(RANGES) as RangeKey[]) {
+  const r: { min?: number; max?: number; warnBelow?: number; warnAbove?: number; caption: string } = RANGES[key]
+  check(`range ${key} has a caption`, r.caption.length > 0)
+  if (r.min !== undefined && r.max !== undefined) check(`range ${key} min < max`, r.min < r.max)
+  if (r.warnBelow !== undefined && r.min !== undefined) check(`range ${key} warnBelow <= min`, r.warnBelow <= r.min)
+  if (r.warnAbove !== undefined && r.max !== undefined) check(`range ${key} warnAbove >= max`, r.warnAbove >= r.max)
+}
+check('factoring fee shows no numeric band', RANGES.factoringFee.caption.startsWith('Factors quote this per 30 days') && !('min' in RANGES.factoringFee))
+
+const inBand = (name: string, key: RangeKey, raw: string) => {
+  if (raw.trim() === '') return
+  check(`default in band: ${name}`, inTypicalBand(key, parseNumber(raw)), raw)
+}
+inBand('factor tool factor', 'factor', FACTOR_DEFAULTS.factor)
+inBand('factor tool term', 'factorTerm', FACTOR_DEFAULTS.termMonths)
+inBand('factor tool fee', 'fee', FACTOR_DEFAULTS.feePct)
+inBand('loan tool apr', 'loanApr', LOAN_DEFAULTS.apr)
+inBand('loan tool term', 'loanTerm', LOAN_DEFAULTS.termMonths)
+inBand('loan tool fee', 'fee', LOAN_DEFAULTS.feePct)
+inBand('factoring advance', 'advanceRate', FACTORING_DEFAULTS.advancePct)
+inBand('factoring days', 'daysToPay', FACTORING_DEFAULTS.daysOpen)
+for (const [i, o] of COMPARE_DEFAULTS.offers.entries()) {
+  inBand(`compare offer ${i} rate`, o.pricing === 'factor' ? 'factor' : 'loanApr', o.rate)
+  inBand(`compare offer ${i} term`, o.pricing === 'factor' ? 'factorTerm' : 'loanTerm', o.termMonths)
+  inBand(`compare offer ${i} fee`, 'fee', o.feePct)
+}
+
+// Out-of-band notes fire for the mistakes people actually make, and stay quiet otherwise.
+check('note fires for 1% APR', rangeNote('loanApr', 1)?.message.includes('rare for a small-business loan') === true)
+check('note fires for factor 1.0', rangeNote('factor', 1.0)?.message.includes('below 1.10') === true)
+check('note fires for factor 3.0', rangeNote('factor', 3.0) !== null)
+check('note fires for 80% APR and points to the factor tool', rangeNote('loanApr', 80)?.href === '/calculators/factor-rate-to-apr')
+check('note fires for a 180 month loan', rangeNote('loanTerm', 180)?.message.includes('real estate') === true)
+check('note fires for a 12% upfront fee', rangeNote('fee', 12) !== null)
+check('note fires for factor term 1 and 36', rangeNote('factorTerm', 1) !== null && rangeNote('factorTerm', 36) !== null)
+check('note fires for 60% advance and 120 days', rangeNote('advanceRate', 60) !== null && rangeNote('daysToPay', 120) !== null)
+check('no note for blank, NaN or zero', rangeNote('factor', NaN) === null && rangeNote('factor', 0) === null)
+check('no note inside the typical bands', rangeNote('factor', 1.3) === null && rangeNote('loanApr', 11) === null && rangeNote('loanTerm', 60) === null)
+check('no note for the factor warn edges', rangeNote('factor', 1.1) === null && rangeNote('factor', 1.6) === null)
+check('no note for a 45% revenue-based loan', rangeNote('loanApr', 45) === null)
+check('factoring fee never notes', rangeNote('factoringFee', 99) === null)
+const noteKeys: Array<[RangeKey, string]> = [
+  ['factor', FACTOR_DEFAULTS.factor], ['factorTerm', FACTOR_DEFAULTS.termMonths], ['fee', FACTOR_DEFAULTS.feePct],
+  ['loanApr', LOAN_DEFAULTS.apr], ['loanTerm', LOAN_DEFAULTS.termMonths], ['advanceRate', FACTORING_DEFAULTS.advancePct],
+  ['daysToPay', FACTORING_DEFAULTS.daysOpen],
+]
+for (const [key, raw] of noteKeys) check(`no note for default ${key}`, rangeNote(key, parseNumber(raw)) === null, raw)
+for (const [i, o] of COMPARE_DEFAULTS.offers.entries()) {
+  check(`no note for compare default ${i}`, rangeNote(o.pricing === 'factor' ? 'factor' : 'loanApr', parseNumber(o.rate)) === null)
+}
+
+// Example presets: all price, none trip a note, and the APRs land where the lesson says.
+const aprOf = (label: string, input: Parameters<typeof priceOffer>[0]) => {
+  const r = priceOffer(input)
+  check(`example prices: ${label}`, r !== null)
+  return r ? r.apr : NaN
+}
+for (const e of FACTOR_EXAMPLES) {
+  const apr = aprOf(e.label, { funding: parseNumber(e.funding), factor: parseNumber(e.factor), termMonths: parseNumber(e.termMonths), freq: e.freq })
+  check(`${e.label} has no note`, rangeNote('factor', parseNumber(e.factor)) === null && rangeNote('factorTerm', parseNumber(e.termMonths)) === null)
+  check(`${e.label} is labelled Example:`, e.label.startsWith('Example: '))
+  if (/revenue-based|cash advance/.test(e.label)) check(`${e.label} APR 40-250%`, apr > 0.4 && apr < 2.5, String(apr))
+}
+for (const e of LOAN_EXAMPLES) {
+  const apr = aprOf(e.label, { funding: parseNumber(e.funding), apr: parseNumber(e.apr) / 100, termMonths: parseNumber(e.termMonths), freq: 'monthly' })
+  check(`${e.label} has no note`, rangeNote('loanApr', parseNumber(e.apr)) === null && rangeNote('loanTerm', parseNumber(e.termMonths)) === null)
+  check(`${e.label} is labelled Example:`, e.label.startsWith('Example: '))
+  if (e.label.includes('bank term loan')) check('bank term loan example APR 10-12%', apr > 0.1 && apr < 0.12, String(apr))
+}
+for (const e of FACTORING_EXAMPLES) {
+  const r = priceFactoring({ invoice: parseNumber(e.invoice), advancePct: parseNumber(e.advancePct) / 100, feePctPer30: parseNumber(e.feePctPer30) / 100, daysOpen: parseNumber(e.daysOpen) })
+  check(`example prices: ${e.label}`, r !== null)
+  check(`${e.label} has no note`, rangeNote('advanceRate', parseNumber(e.advancePct)) === null && rangeNote('daysToPay', parseNumber(e.daysOpen)) === null)
+}
+check('three factoring examples at 30, 60 and 90 days', FACTORING_EXAMPLES.map(e => e.daysOpen).join() === '30,60,90')
+check('compare example fills three offers', COMPARE_EXAMPLE.offers.length === 3)
+const exampleRevenue = parseNumber(COMPARE_EXAMPLE.revenue)
+for (const [i, o] of COMPARE_EXAMPLE.offers.entries()) {
+  const r = priceOffer(offerInputFromFields(o, exampleRevenue))
+  check(`compare example offer ${i} prices`, r !== null)
+  check(`compare example offer ${i} has no note`, rangeNote(o.pricing === 'factor' ? 'factor' : 'loanApr', parseNumber(o.rate)) === null)
+}
 
 if (failures > 0) {
   console.error(`\n${failures} calculator check(s) failed.`)
