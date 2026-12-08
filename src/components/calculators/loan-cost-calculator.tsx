@@ -44,7 +44,7 @@ export function LoanCostCalculator() {
         <div className="space-y-5">
           <NumberField id="lc-funding" label="Loan amount" prefix="$" value={funding} onChange={on(setFunding)} />
           <NumberField id="lc-apr" label="Yearly interest rate (APR)" suffix="%" value={apr} onChange={on(setApr)} />
-          <NumberField id="lc-term" label="Term in months" value={termMonths} onChange={on(setTermMonths)} hint="120 months is 10 years." />
+          <NumberField id="lc-term" label="Term in months" value={termMonths} onChange={on(setTermMonths)} hint="48 months is 4 years." />
           <NumberField id="lc-fee" label="Upfront fee (optional)" suffix="%" value={feePct} onChange={on(setFeePct)} hint="Taken out of the loan before the cash reaches you." />
         </div>
 

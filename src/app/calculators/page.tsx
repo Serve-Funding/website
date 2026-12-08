@@ -49,7 +49,7 @@ export default function CalculatorsIndexPage() {
               What does the money really cost?
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-3">
-              Borrow $300,000, repay about $475,000. The extra is the cost of the money.
+              Borrow $100,000, repay about $119,000. The extra is the cost of the money.
             </Text>
             <Text className="text-gray-600">
               These calculators lay a funding offer out like a mortgage statement: what you receive, what you repay, and what the difference works out to per dollar and per year. They are for learning, and they do not quote any lender&apos;s or Serve Funding&apos;s pricing.

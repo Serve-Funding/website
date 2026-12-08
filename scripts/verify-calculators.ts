@@ -159,8 +159,8 @@ for (const c of calculators) {
 }
 
 // Figures typed into copy must match the library.
-const loan = priceOffer({ funding: 300000, apr: 0.1, termMonths: 120, freq: 'monthly' })
-check('capsule loan figures (about $475,000 repaid, $175,000 cost)', !!loan && near(loan.payback, 475000, 1500) && near(loan.cost, 175000, 1500), String(loan?.payback))
+const loan = priceOffer({ funding: 100000, apr: 0.09, termMonths: 48, freq: 'monthly' })
+check('copy loan figures ($119,400 repaid, $19,400 cost)', !!loan && near(loan.payback, 119400, 100) && near(loan.cost, 19400, 100), String(loan?.payback))
 check('capsule factoring fee ($800 a month on $40,000 at 2%)', near(40000 * 0.02, 800, 1e-9))
 check('capsule factor figures (1.35 on $100,000 is $135,000)', near(100000 * 1.35, 135000, 1e-9))
 

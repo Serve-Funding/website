@@ -102,7 +102,7 @@ export const calculators: Calculator[] = [
     name: 'Total Cost of a Loan Calculator',
     blurb: 'See the payment, the total repaid and the interest on a term loan, laid out like a mortgage statement.',
     answer:
-      'The total cost of a loan is everything you repay minus what you received. Borrow $300,000 at 10% over ten years and you repay close to $475,000, so about $175,000 is the cost of the money. A longer term lowers the payment but raises the total. Enter your own amount, rate and term to see yours.',
+      'The total cost of a loan is everything you repay minus what you received. Borrow $100,000 at 9% over four years and you repay about $119,400, so roughly $19,400 is the cost of the money. A longer term lowers the payment but raises the total. Enter your own amount, rate and term to see yours.',
     howToRead: [
       'Monthly payment is the level amount you pay each month for the whole term.',
       'Total you repay is the payment times the number of payments.',
