@@ -4,6 +4,7 @@ export interface FundingCalculatorLink {
   calculator: FundingCalculatorSlug
   href: string
   amount: number
+  example: string
 }
 
 type Plan =
@@ -70,5 +71,13 @@ export function fundingCalculatorLink(story: { amount: string; fundingType: stri
   params.set('from', 'funding')
   params.set('source', 'funding-story')
 
-  return { calculator: plan.calculator, href: `/calculators/${plan.calculator}?${params.toString()}`, amount }
+  const money = `$${amount.toLocaleString('en-US')}`
+  const example =
+    plan.calculator === 'total-cost-of-a-loan'
+      ? `a ${money} loan at ${GENERIC_APR}% over ${plan.months} months`
+      : plan.calculator === 'invoice-factoring-cost'
+        ? `a ${money} invoice, an 85% advance, a 2% fee per 30 days and 45 days until the customer pays`
+        : `a ${money} advance at a 1.25 factor over 9 months, paid weekly`
+
+  return { calculator: plan.calculator, href: `/calculators/${plan.calculator}?${params.toString()}`, amount, example }
 }

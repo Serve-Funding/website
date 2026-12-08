@@ -147,7 +147,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose,
                       <ArrowRight size={16} aria-hidden="true" />
                     </Link>
                     <Text className="mt-2 text-sm text-gray-500">
-                      Example numbers based on a {caseStudy.amount} funding. Illustrative only, not this client&apos;s terms.
+                      Example numbers: {calculatorLink.example}. Illustrative only, not this client&apos;s terms.
                     </Text>
                   </div>
                 )}

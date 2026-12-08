@@ -52,6 +52,7 @@ for (const story of fundingCases) {
   }
   linked++
 
+  if (!link.example || /\bNaN\b|undefined/.test(link.example)) fail(`${label}: example caption is empty or broken`)
   const url = new URL(link.href, 'https://example.test')
   const m = /^\/calculators\/([a-z-]+)$/.exec(url.pathname)
   const allowed = m ? PARAMS[m[1]] : undefined
