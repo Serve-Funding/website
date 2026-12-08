@@ -3,6 +3,7 @@ import Image from "next/image"
 import { Container, Heading, Text, SocialIcons, Section } from "./ui"
 import { COLORS as BRAND_COLORS } from "@/lib/colors"
 import { getBlogPosts } from "@/lib/blog-utils"
+import { companyInfo } from "@/data/company-info"
 
 export function Footer() {
   const blogPosts = getBlogPosts()
@@ -28,6 +29,7 @@ export function Footer() {
                   <Link href="/bankers" className="text-olive-900 hover:text-gold-500 transition-colors">Bankers</Link>
                   <Link href="/advisors" className="text-olive-900 hover:text-gold-500 transition-colors">Advisors</Link>
                   <Link href="/about-us" className="text-olive-900 hover:text-gold-500 transition-colors">About Us</Link>
+                  <Link href="/how-we-get-paid" className="text-olive-900 hover:text-gold-500 transition-colors">How We Get Paid</Link>
                   <Link href="/discover" className="text-olive-900 hover:text-gold-500 transition-colors">Discover</Link>
                   <Link href="/faq" className="text-olive-900 hover:text-gold-500 transition-colors">FAQ</Link>
                 </div>
@@ -116,6 +118,13 @@ export function Footer() {
         {/* Copyright - Full Width */}
         <div className="py-4" style={{ backgroundColor: BRAND_COLORS.primary }}>
           <Container>
+            <address className="not-italic text-center mb-2 text-sm" style={{ color: '#ffffff' }}>
+              {companyInfo.name}, {companyInfo.contact.address.street}, {companyInfo.contact.address.city}, {companyInfo.contact.address.state} {companyInfo.contact.address.zip}
+              {' · '}
+              <a href={`tel:${companyInfo.contact.phone.replace(/[^\d+]/g, '')}`} className="underline">
+                {companyInfo.contact.phone.replace(/^\+1\s*/, '')}
+              </a>
+            </address>
             <Text size="sm" className="text-center" style={{ color: '#ffffff' }}>
               © {currentYear} Serve Funding, LLC. All rights reserved.
             </Text>

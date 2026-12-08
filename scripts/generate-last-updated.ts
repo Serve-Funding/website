@@ -55,6 +55,7 @@ const TRACKED = [
  */
 const ROUTE_SOURCES: Record<string, string[]> = {
   '/': ['src/app/page.tsx', 'src/data/company-info.ts', 'src/data/solutions.tsx'],
+  '/how-we-get-paid': ['src/app/how-we-get-paid/page.tsx'],
   '/about-us': ['src/app/about-us/page.tsx', 'src/data/company-info.ts'],
   '/solutions': ['src/app/solutions/page.tsx', 'src/data/solutions.tsx'],
   '/solutions/compare': ['src/app/solutions/compare/page.tsx', 'src/data/solutions-comparison.ts'],
