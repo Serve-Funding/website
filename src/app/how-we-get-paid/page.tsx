@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Section, Container, Heading, Text, FadeIn, Card } from '@/components/ui'
+import { Section, Container, Heading, Text, FadeIn } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getWebPageSchema, getFAQPageSchema } from '@/lib/schema-generators'
@@ -104,9 +104,9 @@ export default function HowWeGetPaidPage() {
 
       <Section className="py-12 bg-white">
         <Container>
-          <div className="max-w-3xl mx-auto space-y-8">
-            {SECTIONS.map(s => (
-              <Card key={s.q} noHover className="p-6 md:p-8">
+          <div className="max-w-3xl mx-auto">
+            {SECTIONS.map((s, i) => (
+              <section key={s.q} className={i === 0 ? 'pb-8' : 'border-t border-gray-200 py-8'}>
                 <Heading size="h2" className="mb-4 text-olive-900 faq-question">
                   {s.q}
                 </Heading>
@@ -117,9 +117,9 @@ export default function HowWeGetPaidPage() {
                     </Text>
                   ))}
                 </div>
-              </Card>
+              </section>
             ))}
-            <Text className="text-gray-600">
+            <Text className="border-t border-gray-200 pt-8 text-gray-600">
               More on how we work is on our{' '}
               <Link href="/about-us" className="text-olive-900 underline">
                 About page

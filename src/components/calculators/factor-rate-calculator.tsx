@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { FACTOR_DEFAULTS } from '@/lib/calculator-defaults'
+import { FACTOR_DEFAULTS, FACTOR_EXAMPLES, type FactorExample } from '@/lib/calculator-defaults'
 import {
   checkOffer,
   factorRateSentence,
@@ -16,7 +16,7 @@ import {
   type Frequency,
   type OfferInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, FrequencyField, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'factor-rate-to-apr'
 const TABLE_TERMS = [3, 6, 12]
@@ -34,6 +34,16 @@ export function FactorRateCalculator() {
   const on = <T,>(set: (v: T) => void) => (v: T) => {
     touch()
     set(v)
+  }
+
+  const load = (e: FactorExample) => {
+    touch()
+    setFunding(e.funding)
+    setFactor(e.factor)
+    setTermMonths(e.termMonths)
+    setFreq(e.freq)
+    setFeePct(e.feePct)
+    setRevenue(e.revenue)
   }
 
   const input: OfferInput = {
@@ -63,11 +73,12 @@ export function FactorRateCalculator() {
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-5">
+          <ExampleChips examples={FACTOR_EXAMPLES.map(e => ({ label: e.label, onSelect: () => load(e) }))} />
           <NumberField id="fr-funding" label="Advance amount" prefix="$" value={funding} onChange={on(setFunding)} />
-          <NumberField id="fr-factor" label="Factor rate" value={factor} onChange={on(setFactor)} hint="For example 1.35 means you repay $1.35 for every $1.00 advanced." />
-          <NumberField id="fr-term" label="Term in months" value={termMonths} onChange={on(setTermMonths)} />
+          <NumberField id="fr-factor" label="Factor rate" range="factor" value={factor} onChange={on(setFactor)} hint="For example 1.35 means you repay $1.35 for every $1.00 advanced." />
+          <NumberField id="fr-term" label="Term in months" range="factorTerm" value={termMonths} onChange={on(setTermMonths)} />
           <FrequencyField name="fr-freq" value={freq} onChange={on(setFreq)} />
-          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" value={feePct} onChange={on(setFeePct)} hint="Taken out of the advance before the cash reaches you." />
+          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} hint="Taken out of the advance before the cash reaches you." />
           <NumberField id="fr-revenue" label="Monthly revenue (optional)" prefix="$" value={revenue} onChange={on(setRevenue)} hint="Adds what share of your revenue the payments take." />
         </div>
 

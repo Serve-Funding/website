@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Section, Container, Heading, Text, FadeIn, Card, StaggerContainer } from '@/components/ui'
+import { Section, Container, Heading, Text, FadeIn } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getWebPageSchema } from '@/lib/schema-generators'
@@ -60,21 +60,23 @@ export default function CalculatorsIndexPage() {
 
       <Section className="py-12 bg-white">
         <Container>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
             {calculators.map(c => (
-              <Link key={c.id} href={`/calculators/${c.id}`} className="group">
-                <Card padding="md" className="border-2 border-gray-200">
-                  <Heading size="h3" className="mb-2 text-[#323b1e] group-hover:text-gold-500 transition-colors">
-                    {c.name}
-                  </Heading>
-                  <Text size="sm" className="text-gray-700">
-                    {c.blurb}
-                  </Text>
-                  <div className="mt-4 text-gold-500 font-semibold text-sm">Open the calculator →</div>
-                </Card>
+              <Link
+                key={c.id}
+                href={`/calculators/${c.id}`}
+                className="relative z-10 block rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gold-500"
+              >
+                <Heading size="h4" className="mb-2 text-olive-900">
+                  {c.name}
+                </Heading>
+                <Text size="sm" className="text-gray-700">
+                  {c.blurb}
+                </Text>
+                <span className="mt-4 inline-block font-semibold text-sm text-olive-green">Open the calculator →</span>
               </Link>
             ))}
-          </StaggerContainer>
+          </div>
         </Container>
       </Section>
     </>
