@@ -695,7 +695,7 @@ export function ConversationalForm({ initialRole, suggestedAnswers, onComplete }
                 )}
                 {isSuggestionShown && (
                   <p className="mt-1 text-center text-xs text-gray-500">
-                    Suggested from your Serve Quest answers. {currentQuestion.type === 'multi' ? 'Adjust if needed, then continue.' : 'Tap to confirm, or pick another.'}
+                    Suggested from the page you came from. {currentQuestion.type === 'multi' ? 'Adjust if needed, then continue.' : 'Tap to confirm, or pick another.'}
                   </p>
                 )}
               </div>
