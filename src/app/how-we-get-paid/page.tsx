@@ -53,7 +53,7 @@ const SECTIONS = [
     q: 'Does the way you are paid create a conflict of interest?',
     a: [
       'It can. In this market a broker can be paid more when a lender’s product costs more, and that pull exists for every broker who is paid by lenders, including us.',
-      'The safeguard is that you can check the numbers yourself. Compare every offer by its total cost and its yearly rate, not only the headline, and ask us what we are paid on each one. Our calculators show how to do that math.',
+      'The safeguard is that you can check the numbers yourself. Compare every offer by its total cost and its yearly rate, not only the headline, and ask us what we are paid on each one.',
     ],
   },
   {
