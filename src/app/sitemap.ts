@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { fundingSolutions } from '@/data/solutions'
 import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
+import { calculators } from '@/data/calculators'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { routeLastModified } from '@/data/last-updated.generated'
 
@@ -23,6 +24,7 @@ const STATIC_ROUTES = [
   '/compare',
   '/industries',
   '/glossary',
+  '/calculators',
   '/fundings',
   '/partners',
   '/bankers',
@@ -81,6 +83,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }))
 
+  const calculatorRoutes = calculators.map((c) => ({
+    url: `${baseUrl}/calculators/${c.id}`,
+    lastModified: routeLastModified('/calculators/[slug]'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }))
+
   const blogRoutes = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.id}`,
     lastModified: postDate(post),
@@ -93,6 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...solutionRoutes,
     ...comparisonRoutes,
     ...industryRoutes,
+    ...calculatorRoutes,
     ...blogRoutes,
   ]
 }

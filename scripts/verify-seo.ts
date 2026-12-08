@@ -454,6 +454,7 @@ function validateDataExcerpts(): ValidationResult[] {
   const files = [
     'src/data/comparisons.ts',
     'src/data/industries.ts',
+    'src/data/calculators.ts',
   ]
 
   for (const rel of files) {

@@ -42,6 +42,7 @@ const TRACKED = [
   'src/data/fundingData.ts',
   'src/data/company-info.ts',
   'src/data/partners.ts',
+  'src/data/calculators.ts',
 ]
 
 /**
@@ -62,6 +63,7 @@ const ROUTE_SOURCES: Record<string, string[]> = {
   '/compare': ['src/app/compare/page.tsx', 'src/data/comparisons.ts'],
   '/industries': ['src/app/industries/page.tsx', 'src/data/industries.ts'],
   '/glossary': ['src/app/glossary/page.tsx', 'src/data/glossary.ts'],
+  '/calculators': ['src/app/calculators/page.tsx', 'src/data/calculators.ts'],
   '/fundings': ['src/app/fundings/page.tsx', 'src/data/fundingData.ts'],
   '/partners': ['src/app/partners/page.tsx', 'src/data/partners.ts'],
   '/bankers': ['src/app/bankers/page.tsx', 'src/data/downloads.ts'],
@@ -75,6 +77,12 @@ const ROUTE_SOURCES: Record<string, string[]> = {
   '/solutions/[solution-id]': ['src/app/solutions/[solution-id]/page.tsx', 'src/data/solutions.tsx'],
   '/compare/[comparison-id]': ['src/app/compare/[comparison-id]/page.tsx', 'src/data/comparisons.ts'],
   '/industries/[industry-id]': ['src/app/industries/[industry-id]/page.tsx', 'src/data/industries.ts'],
+  '/calculators/[slug]': [
+    'src/app/calculators/[slug]/page.tsx',
+    'src/data/calculators.ts',
+    'src/lib/finance-math.ts',
+    'src/lib/calculator-examples.ts',
+  ],
 }
 
 /**

@@ -8,6 +8,7 @@
  */
 
 export const DATA_LAST_UPDATED = {
+  'src/data/calculators.ts': '2026-12-08',
   'src/data/company-info.ts': '2026-11-24',
   'src/data/comparisons.ts': '2026-11-30',
   'src/data/faq-data.ts': '2026-11-30',
@@ -24,8 +25,10 @@ export const ROUTE_LAST_MODIFIED = {
   '/about-us': '2026-11-24',
   '/advisors': '2026-09-30',
   '/bankers': '2026-09-30',
-  '/blog': '2026-11-15',
-  '/compare': '2026-11-30',
+  '/blog': '2026-11-24',
+  '/calculators': '2026-12-08',
+  '/calculators/[slug]': '2026-12-08',
+  '/compare': '2026-12-08',
   '/compare/[comparison-id]': '2026-11-30',
   '/discover': '2026-12-08',
   '/faq': '2026-11-30',

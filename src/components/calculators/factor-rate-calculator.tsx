@@ -1,0 +1,136 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { FACTOR_DEFAULTS } from '@/lib/calculator-defaults'
+import {
+  checkOffer,
+  factorRateSentence,
+  formatApr,
+  formatCentsPerDollar,
+  formatMoney,
+  formatMoneyCents,
+  formatPct,
+  FREQUENCY_LABEL,
+  parseNumber,
+  priceOffer,
+  type Frequency,
+  type OfferInput,
+} from '@/lib/finance-math'
+import { CalculatorCta, FrequencyField, NumberField, Notice, Stat, Summary, useCalculatorUsage } from './calc-ui'
+
+const SLUG = 'factor-rate-to-apr'
+const TABLE_TERMS = [3, 6, 12]
+const TABLE_FREQS: Frequency[] = ['daily', 'weekly', 'monthly']
+
+export function FactorRateCalculator() {
+  const touch = useCalculatorUsage(SLUG)
+  const [funding, setFunding] = useState(FACTOR_DEFAULTS.funding)
+  const [factor, setFactor] = useState(FACTOR_DEFAULTS.factor)
+  const [termMonths, setTermMonths] = useState(FACTOR_DEFAULTS.termMonths)
+  const [freq, setFreq] = useState<Frequency>(FACTOR_DEFAULTS.freq)
+  const [feePct, setFeePct] = useState(FACTOR_DEFAULTS.feePct)
+  const [revenue, setRevenue] = useState(FACTOR_DEFAULTS.revenue)
+
+  const on = <T,>(set: (v: T) => void) => (v: T) => {
+    touch()
+    set(v)
+  }
+
+  const input: OfferInput = {
+    funding: parseNumber(funding),
+    factor: parseNumber(factor),
+    feePct: feePct.trim() === '' ? 0 : parseNumber(feePct) / 100,
+    termMonths: parseNumber(termMonths),
+    freq,
+    monthlyRevenue: revenue.trim() === '' ? undefined : parseNumber(revenue),
+  }
+  const problem = checkOffer(input)
+  const result = problem ? null : priceOffer(input)
+
+  const table = useMemo(() => {
+    if (!result) return null
+    return TABLE_TERMS.map(months => ({
+      months,
+      cells: TABLE_FREQS.map(f =>
+        priceOffer({ funding: input.funding, factor: input.factor, feePct: input.feePct, termMonths: months, freq: f }),
+      ),
+    }))
+    // input is rebuilt each render; its parts are the real dependencies
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, input.funding, input.factor, input.feePct])
+
+  return (
+    <div>
+      <div className="grid gap-8 lg:grid-cols-2">
+        <div className="space-y-5">
+          <NumberField id="fr-funding" label="Advance amount" prefix="$" value={funding} onChange={on(setFunding)} />
+          <NumberField id="fr-factor" label="Factor rate" value={factor} onChange={on(setFactor)} hint="For example 1.35 means you repay $1.35 for every $1.00 advanced." />
+          <NumberField id="fr-term" label="Term in months" value={termMonths} onChange={on(setTermMonths)} />
+          <FrequencyField name="fr-freq" value={freq} onChange={on(setFreq)} />
+          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" value={feePct} onChange={on(setFeePct)} hint="Taken out of the advance before the cash reaches you." />
+          <NumberField id="fr-revenue" label="Monthly revenue (optional)" prefix="$" value={revenue} onChange={on(setRevenue)} hint="Adds what share of your revenue the payments take." />
+        </div>
+
+        <div aria-live="polite" className="space-y-4">
+          {!result ? (
+            <Notice>{problem}</Notice>
+          ) : (
+            <>
+              <Summary>{factorRateSentence(result)}</Summary>
+              <dl className="grid gap-3 sm:grid-cols-2">
+                <Stat label="Cash you receive" value={formatMoney(result.net)} />
+                <Stat label="Total you repay" value={formatMoney(result.payback)} />
+                <Stat label="Cost of the money" value={formatMoney(result.cost)} sub={`${formatCentsPerDollar(result.centsPerDollar)} per dollar received`} />
+                <Stat label="Estimated APR" value={formatApr(result.apr)} sub="Yearly rate on the money you hold" />
+                <Stat
+                  label={`${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`}
+                  value={formatMoneyCents(result.payment)}
+                  sub={`${result.payments.toLocaleString('en-US')} payments`}
+                />
+                {result.pctOfRevenue !== null && (
+                  <Stat label="Payments as share of revenue" value={formatPct(result.pctOfRevenue, 1)} sub="Of your monthly revenue" />
+                )}
+              </dl>
+            </>
+          )}
+        </div>
+      </div>
+
+      {table && (
+        <div className="mt-10">
+          <h3 className="mb-1 text-xl font-semibold text-[#323b1e]">Same factor rate, very different yearly rates</h3>
+          <p className="mb-3 text-sm text-gray-600">
+            Estimated APR for the same advance and a {parseNumber(factor).toFixed(2)} factor. Only the timing changes.
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-gray-200">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Estimated APR by term and payment frequency</caption>
+              <thead className="bg-gray-50 text-[#323b1e]">
+                <tr>
+                  <th scope="col" className="px-4 py-3 font-semibold">Term</th>
+                  {TABLE_FREQS.map(f => (
+                    <th key={f} scope="col" className="px-4 py-3 font-semibold">
+                      Paid {FREQUENCY_LABEL[f].adjective}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                {table.map(row => (
+                  <tr key={row.months}>
+                    <th scope="row" className="px-4 py-3 font-semibold text-[#323b1e]">{row.months} months</th>
+                    {row.cells.map((c, i) => (
+                      <td key={TABLE_FREQS[i]} className="px-4 py-3 text-gray-800">{c ? formatApr(c.apr) : 'n/a'}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <CalculatorCta slug={SLUG} amount={result ? input.funding : null} />
+    </div>
+  )
+}
