@@ -18,6 +18,7 @@ const baseUrl = 'https://servefunding.com'
 const STATIC_ROUTES = [
   '/',
   '/about-us',
+  '/how-we-get-paid',
   '/solutions',
   '/solutions/compare',
   '/compare',

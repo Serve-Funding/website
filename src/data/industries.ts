@@ -74,7 +74,7 @@ export const industries: IndustryPage[] = [
     hook: "You pay your people every Friday. Your customers pay you in 45 days. That math is the entire problem, and the entire reason invoice factoring exists.",
     image: "/blog/staffing-rbf-vs-factoring.webp",
     introduction:
-      "Staffing is the textbook factoring industry. The mechanics are simple and they have been the same for decades: you bill a customer net-30 or net-60, your placements expect to be paid that week, and someone has to hold the cash in between. Invoice factoring is the product that was built to solve exactly that gap. The typical structure is an 85%–90% advance against eligible AR, factor fees of roughly 1%–2% per month the invoice is outstanding, and funding in 24–48 hours after onboarding. Approval generally lands in three to four weeks once a clean AR aging and a top customer list are in hand.\n\nThe right way to think about a factoring line is that it grows with you. It is not a fixed-amount loan. As your weekly billings climb, the availability climbs with them. We have seen agencies start at a $500K facility and scale past $5MM inside a year because that is how the product is designed. It tracks the sales, not the balance sheet. That is also why factoring tolerates the kind of tax returns that make a bank squint. The lender is underwriting your customers' credit, not yours.\n\nAt scale, the conversation usually shifts from factoring to asset-based lending. ABL is factoring's close cousin, with the same lockbox mechanics and the same AR collateral, but it sits on the balance sheet as debt and prices cheaper, typically Prime + 1–4%. Most ABL desks start at $3MM minimums, which is why the cleanest move is to factor first, build a couple of years of clean reporting, then graduate. The other common layer is a revenue-based working capital loan sitting subordinate to the factoring line, useful when you have a payroll spike that runs ahead of billings, like onboarding a new shift or a new contract.\n\nWhat staffing usually does *not* need: MCAs. The product fit is so clean for factoring that taking a daily-debit advance to bridge payroll is almost always the wrong call. If the AR is there, factor it.",
+      "Staffing is the textbook factoring industry. The mechanics are simple and they have been the same for decades: you bill a customer net-30 or net-60, your placements expect to be paid that week, and someone has to hold the cash in between. Invoice factoring is the product that was built to solve exactly that gap. The typical structure is an 85%–90% advance against eligible AR, factor fees of roughly 1%–2% per month the invoice is outstanding, and funding in 24–48 hours after onboarding. Approval generally lands in three to four weeks once a clean AR aging and a top customer list are in hand.\n\nThe right way to think about a factoring line is that it grows with you. It is not a fixed-amount loan. As your weekly billings climb, the availability climbs with them. We have seen agencies start at a $500K facility and scale past $5MM inside a year because that is how the product is designed. It tracks the sales, not the balance sheet. That is also why factoring tolerates the kind of tax returns that make a bank squint. The lender is underwriting your customers' credit, not yours.\n\nAt scale, the conversation usually shifts from factoring to asset-based lending. ABL is factoring's close cousin, with the same lockbox mechanics and the same AR collateral, but it sits on the balance sheet as debt and prices cheaper, typically Prime + 1–5%. Most ABL desks start at $3MM minimums, which is why the cleanest move is to factor first, build a couple of years of clean reporting, then graduate. The other common layer is a revenue-based working capital loan sitting subordinate to the factoring line, useful when you have a payroll spike that runs ahead of billings, like onboarding a new shift or a new contract.\n\nWhat staffing usually does *not* need: MCAs. The product fit is so clean for factoring that taking a daily-debit advance to bridge payroll is almost always the wrong call. If the AR is there, factor it.",
     challenges: [
       "Weekly payroll against net-30 to net-60+ customer payment cycles ties up 8%–20% of annual revenue in working AR at any time",
       "Large enterprise customers (logistics, healthcare systems, government primes) often dictate net-60 to net-90 terms with no negotiation",
@@ -121,15 +121,15 @@ export const industries: IndustryPage[] = [
       }
     ],
     terms: [
-      { label: "Facility size", value: "$250K - $25MM" },
-      { label: "Advance rate on eligible AR", value: "80%-95%" },
-      { label: "ABL pricing (2026)", value: "Prime + 1%-5% on drawn funds" },
-      { label: "Factoring pricing (2026)", value: "0.5%-1.5% per invoice, depending on terms and client credit" },
-      { label: "Funding speed once live", value: "24-48 hours from invoice upload" },
-      { label: "Setup time", value: "10-20 business days" },
+      { label: "Facility size", value: "$250K – $25MM" },
+      { label: "Advance rate on eligible AR", value: "80%–95%" },
+      { label: "ABL pricing (2026)", value: "Prime + 1%–5% on drawn funds" },
+      { label: "Factoring pricing (2026)", value: "0.5%–1.5% per invoice, depending on terms and client credit" },
+      { label: "Funding speed once live", value: "24–48 hours from invoice upload" },
+      { label: "Setup time", value: "10–20 business days" },
       { label: "Ineligible collateral", value: "Unbilled accrued time, invoices past 90 days, disputed hours, intercompany" },
       { label: "Hard gate", value: "Payroll taxes current. An IRS lien primes the lender and stops the deal" },
-      { label: "Concentration", value: "Reserves typically begin above 30%-40% for a single client" },
+      { label: "Concentration", value: "Reserves typically begin above 30%–40% for a single client" },
       { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     workedExample:
@@ -162,7 +162,7 @@ export const industries: IndustryPage[] = [
       },
       {
         question: "Factoring or ABL for a staffing agency?",
-        answer: "Factoring if you need speed, have thin financials, or are growing fast enough that collections management is a burden. It funds in 24-48 hours and the factor handles the lockbox. ABL if your financials support it and you want to keep collecting and pay less. A common path is factoring for the first twelve to eighteen months, then ABL once there is clean history to underwrite.",
+        answer: "Factoring if you need speed, have thin financials, or are growing fast enough that collections management is a burden. It funds in 24–48 hours and the factor handles the lockbox. ABL if your financials support it and you want to keep collecting and pay less. A common path is factoring for the first twelve to eighteen months, then ABL once there is clean history to underwrite.",
       },
       {
         question: "Will my clients know I am financing my receivables?",
@@ -170,7 +170,7 @@ export const industries: IndustryPage[] = [
       },
       {
         question: "How much can a staffing agency borrow?",
-        answer: "80%-95% of eligible invoiced receivables, with facilities from $250K to $25MM. Eligible excludes unbilled time, invoices past 90 days, disputed hours, and a reserve against any client concentrated above roughly 30%-40% of the book. The useful exercise is to run your current AR aging through those rules. The answer is usually within a day.",
+        answer: "80%–95% of eligible invoiced receivables, with facilities from $250K to $25MM. Eligible excludes unbilled time, invoices past 90 days, disputed hours, and a reserve against any client concentrated above roughly 30%–40% of the book. The useful exercise is to run your current AR aging through those rules. The answer is usually within a day.",
       },
       {
         question: "Does this work for direct-hire placements?",
@@ -199,7 +199,7 @@ export const industries: IndustryPage[] = [
       {
         question: "When do we graduate from factoring to ABL?",
         answer:
-          "Usually somewhere between $5MM and $15MM in annual revenue, paired with two years of clean financials and a CFO or controller in seat. ABL prices cheaper, Prime + 1–4% versus the all-in cost of factoring, but most ABL desks start at $3MM minimum facility size, which is why factoring is almost always the first step. We can run the math on the breakpoint when the time comes."
+          "Usually somewhere between $5MM and $15MM in annual revenue, paired with two years of clean financials and a CFO or controller in seat. ABL prices cheaper, Prime + 1–5% versus the all-in cost of factoring, but most ABL desks start at $3MM minimum facility size, which is why factoring is almost always the first step. We can run the math on the breakpoint when the time comes."
       },
       {
         question: "Can a staffing agency with stacked MCAs still get a factoring line?",
@@ -209,7 +209,7 @@ export const industries: IndustryPage[] = [
       {
         question: "How is factoring priced compared to a working capital loan?",
         answer:
-          "Factor fees typically run 1%–2% per month an invoice is outstanding, so on a net-45 book the effective cost is roughly 1.5%–3% of invoice value. That is more expensive than an ABL line (Prime + 1–4%) and cheaper than a fast working capital loan (1.25%–4% per month). The right product is usually the one that matches the cash flow shape: factoring tracks AR, working capital tracks revenue, ABL is the cheaper version of factoring once you can qualify."
+          "Factor fees typically run 1%–2% per month an invoice is outstanding, so on a net-45 book the effective cost is roughly 1.5%–3% of invoice value. That is more expensive than an ABL line (Prime + 1–5%) and cheaper than a fast working capital loan (1.25%–4% per month). The right product is usually the one that matches the cash flow shape: factoring tracks AR, working capital tracks revenue, ABL is the cheaper version of factoring once you can qualify."
       }
     ],
     publicCaseStudyTitle: "Strategic Acquisition" // Telecom Engineering Staffing, OH — $515K
@@ -274,9 +274,9 @@ export const industries: IndustryPage[] = [
       }
     ],
     terms: [
-      { label: "Facility size", value: "$250K - $25MM" },
-      { label: "Advance rate", value: "65%-85% of net collectible value, not of billed charges" },
-      { label: "Pricing (2026)", value: "Prime + 2%-6%, depending on payor mix and collection history" },
+      { label: "Facility size", value: "$250K – $25MM" },
+      { label: "Advance rate", value: "65%–85% of net collectible value, not of billed charges" },
+      { label: "Pricing (2026)", value: "Prime + 2%–6%, depending on payor mix and collection history" },
       { label: "Time to close", value: "15-30 business days" },
       { label: "Payors financed", value: "Commercial insurance, managed care, Medicare, Medicaid, workers compensation" },
       { label: "Government payor structure", value: "Two-account lockbox with a deposit account control agreement, because direct assignment is barred" },
@@ -315,7 +315,7 @@ export const industries: IndustryPage[] = [
       },
       {
         question: "What does healthcare asset-based lending cost in 2026?",
-        answer: "Prime plus 2%-6% on drawn funds, with pricing driven mainly by payor mix and documented collection history. A commercial-heavy book with a low denial rate prices near the bottom of that range; a Medicaid-heavy book with inconsistent reporting prices near the top or gets declined. Setup costs include the payor analysis and, sometimes, a third-party billing review.",
+        answer: "Prime plus 2%–6% on drawn funds, with pricing driven mainly by payor mix and documented collection history. A commercial-heavy book with a low denial rate prices near the bottom of that range; a Medicaid-heavy book with inconsistent reporting prices near the top or gets declined. Setup costs include the payor analysis and, sometimes, a third-party billing review.",
       },
       {
         question: "How long does it take to close?",
@@ -374,7 +374,7 @@ export const industries: IndustryPage[] = [
     hook: "When a manufacturer needs capital, the question is rarely 'which product?', it's 'how do we stack three products against four collateral types into one facility?'",
     image: "/blog/Walking.webp",
     introduction:
-      "Manufacturing is where the asset-based playbook really shines, because you usually have more than one collateral type on the balance sheet. There's AR from your commercial customers, inventory at cost (raw materials, work-in-process, and finished goods), equipment you own free-and-clear or partly financed, and sometimes real estate. ABL was built for exactly this picture: a single revolving line that advances against the whole stack: typically 80%–90% on AR, 50%–60% on inventory, plus an equipment and sometimes real estate piece. Facility sizes generally start at $3MM and run up to $25MM and beyond, priced at Prime + 1–4%, with funding in 6–8 weeks once full diligence runs.\n\nUnder the ABL minimum threshold, the default is invoice factoring on the AR alone, typically with an inventory sublimit added on a case-by-case basis. There are also a handful of specialty inventory lenders who will do standalone deals, usually two or three lenders we know of will advance roughly 40%–50% of inventory at cost, on top of a 13-week cash flow forecast and a math story (not a sales story) for how the inventory turns. That product is harder to source and pricier than ABL, but it can be the right answer when AR is too lumpy to anchor a deal.\n\nWhen a large purchase order lands, especially one with international suppliers, long lead times, or tariff exposure, PO funding becomes the right tool. PO funding pays your vendors for 70%–100% of confirmed order cost at roughly 1.5%–3% per 30 days. It pairs cleanly with factoring on the back end: PO funds production, factoring funds the wait after delivery, and you don't burn equity capital on materials.\n\nEquipment financing rounds out the stack for capacity expansion. Terms run 24–84 months, rates from single digits to low double digits depending on collateral and credit. Sale-leaseback is the move when you have free-and-clear equipment and need to pull cash without taking on covenanted bank debt.",
+      "Manufacturing is where the asset-based playbook really shines, because you usually have more than one collateral type on the balance sheet. There's AR from your commercial customers, inventory at cost (raw materials, work-in-process, and finished goods), equipment you own free-and-clear or partly financed, and sometimes real estate. ABL was built for exactly this picture: a single revolving line that advances against the whole stack: typically 80%–85% on eligible AR, 60%–75% of net orderly liquidation value on finished goods, plus an equipment and sometimes real estate piece. Facility sizes generally start at $3MM and run up to $25MM and beyond, priced at Prime + 1–5%, with funding in 6–8 weeks once full diligence runs.\n\nUnder the ABL minimum threshold, the default is invoice factoring on the AR alone, typically with an inventory sublimit added on a case-by-case basis. There are also a handful of specialty inventory lenders who will do standalone deals, usually two or three lenders we know of will advance roughly 40%–50% of inventory at cost, on top of a 13-week cash flow forecast and a math story (not a sales story) for how the inventory turns. That product is harder to source and pricier than ABL, but it can be the right answer when AR is too lumpy to anchor a deal.\n\nWhen a large purchase order lands, especially one with international suppliers, long lead times, or tariff exposure, PO funding becomes the right tool. PO funding pays your vendors for 70%–100% of confirmed order cost at roughly 2%–3% per 30 days. It pairs cleanly with factoring on the back end: PO funds production, factoring funds the wait after delivery, and you don't burn equity capital on materials.\n\nEquipment financing rounds out the stack for capacity expansion. Terms run 24–84 months, rates from single digits to low double digits depending on collateral and credit. Sale-leaseback is the move when you have free-and-clear equipment and need to pull cash without taking on covenanted bank debt.",
     challenges: [
       "Multiple collateral types (AR, inventory, equipment, real estate), usually under-leveraged on a single bank line",
       "Net-30 to net-90 payment terms from large customers create predictable but painful AR aging",
@@ -388,7 +388,7 @@ export const industries: IndustryPage[] = [
       {
         solutionId: "asset-based-lending",
         rank: 1,
-        why: "The right structure once a manufacturer has $3MM+ facility need and multiple collateral types. Combines AR (80%–90% advance), inventory (50%–60% advance), and sometimes equipment into one revolving line at Prime + 1–4%."
+        why: "The right structure once a manufacturer has $3MM+ facility need and multiple collateral types. Combines AR (80%–85% advance), finished-goods inventory (60%–75% of net orderly liquidation value), and sometimes equipment into one revolving line at Prime + 1–5%."
       },
       {
         solutionId: "invoice-factoring",
@@ -427,14 +427,14 @@ export const industries: IndustryPage[] = [
       }
     ],
     terms: [
-      { label: "Facility size", value: "$250K - $25MM" },
-      { label: "Pricing (2026)", value: "Roughly Prime + 1%-5%" },
-      { label: "Eligible receivables", value: "80%-85% advance; typically under 90 days, no intercompany, concentration reserved" },
-      { label: "Finished goods", value: "60%-75% of net orderly liquidation value" },
+      { label: "Facility size", value: "$250K – $25MM" },
+      { label: "Pricing (2026)", value: "Roughly Prime + 1%–5%" },
+      { label: "Eligible receivables", value: "80%–85% advance; typically under 90 days, no intercompany, concentration reserved" },
+      { label: "Finished goods", value: "60%–75% of net orderly liquidation value" },
       { label: "Raw materials", value: "Generally ineligible. Lenders want finished goods" },
       { label: "Work in process", value: "Almost always ineligible, zero borrowing base credit" },
-      { label: "Machinery and equipment", value: "70%-80% of appraised liquidation value, often as a term tranche" },
-      { label: "Time to close", value: "10-20 business days including field exam and appraisal" },
+      { label: "Machinery and equipment", value: "70%–80% of appraised liquidation value, often as a term tranche" },
+      { label: "Time to close", value: "10–20 business days including field exam and appraisal" },
       { label: "Ongoing reporting", value: "Monthly borrowing base certificate, AR aging, inventory report" },
       { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
@@ -460,15 +460,15 @@ export const industries: IndustryPage[] = [
     faqs: [
       {
         question: "Why does my inventory not count for as much as I expected?",
-        answer: "Because ABL advance rates are set against liquidation value rather than book value, and most of a manufacturer inventory does not qualify at all. Work in process is excluded entirely, since a partially machined part has no resale market, and raw materials are generally ineligible too. What lenders want is finished goods, which advance at 60%-75% of net orderly liquidation value. It is common for $4MM of book inventory to produce $1.5MM of availability, which is why we model the borrowing base before anyone pays for a field exam.",
+        answer: "Because ABL advance rates are set against liquidation value rather than book value, and most of a manufacturer inventory does not qualify at all. Work in process is excluded entirely, since a partially machined part has no resale market, and raw materials are generally ineligible too. What lenders want is finished goods, which advance at 60%–75% of net orderly liquidation value. It is common for $4MM of book inventory to produce $1.5MM of availability, which is why we model the borrowing base before anyone pays for a field exam.",
       },
       {
         question: "What does a manufacturing ABL cost in 2026?",
-        answer: "Roughly Prime plus 1%-5% on drawn funds, plus an unused line fee, plus field exam and appraisal costs at setup. Bank-owned lenders price at the low end and are more rigid on eligibility; independent lenders are more flexible and slightly pricier. For most manufacturers who do not qualify for a bank line, it remains the cheapest revolving structure available.",
+        answer: "Roughly Prime plus 1%–5% on drawn funds, plus an unused line fee, plus field exam and appraisal costs at setup. Bank-owned lenders price at the low end and are more rigid on eligibility; independent lenders are more flexible and slightly pricier. For most manufacturers who do not qualify for a bank line, it remains the cheapest revolving structure available.",
       },
       {
         question: "Will an ABL work if one customer is most of my revenue?",
-        answer: "It gets harder. Concentration above roughly 20%-25% draws a reserve, and a single customer at 60% or more of the book usually caps the facility below what the company needs. Factoring with credit insurance on that specific account debtor sometimes works where ABL will not, because the risk can be insured rather than reserved against.",
+        answer: "It gets harder. Concentration above roughly 20%–25% draws a reserve, and a single customer at 60% or more of the book usually caps the facility below what the company needs. Factoring with credit insurance on that specific account debtor sometimes works where ABL will not, because the risk can be insured rather than reserved against.",
       },
       {
         question: "How is this different from invoice factoring?",
@@ -480,17 +480,17 @@ export const industries: IndustryPage[] = [
       },
       {
         question: "How long does it take?",
-        answer: "10-20 business days, driven by the field exam and equipment appraisal. If capital is needed sooner, the standard sequence is a working capital loan or bridge closing in days while the ABL underwrites in parallel, with the ABL retiring the bridge on close.",
+        answer: "10–20 business days, driven by the field exam and equipment appraisal. If capital is needed sooner, the standard sequence is a working capital loan or bridge closing in days while the ABL underwrites in parallel, with the ABL retiring the bridge on close.",
       },
       {
         question: "What's the difference between factoring and ABL for a manufacturer?",
         answer:
-          "They are cousins. Both run a revolving line against AR, both use a lockbox, both can include inventory as a secondary collateral piece. The difference is factoring isn't debt on your balance sheet, it's a recurring sale of an asset, while ABL is a true line of credit. ABL prices cheaper (Prime + 1–4% versus factoring's 1%–2% per month) but generally requires $3MM+ facility size and cleaner financials. Most manufacturers start in factoring and graduate to ABL."
+          "They are cousins. Both run a revolving line against AR, both use a lockbox, both can include inventory as a secondary collateral piece. The difference is factoring isn't debt on your balance sheet, it's a recurring sale of an asset, while ABL is a true line of credit. ABL prices cheaper (Prime + 1–5% versus factoring's 1%–2% per month) but generally requires $3MM+ facility size and cleaner financials. Most manufacturers start in factoring and graduate to ABL."
       },
       {
         question: "How does PO funding actually work alongside factoring?",
         answer:
-          "PO funding pays your supplier 70%–100% of the cost of goods on a confirmed customer purchase order, at roughly 1.5%–3% per 30 days. Once you ship the goods and invoice the customer, the factoring line (or ABL line) advances against the new receivable and uses that advance to pay off the PO facility. The two products are designed to hand off cleanly. The combined cost is real, but so is the alternative of turning away the order."
+          "PO funding pays your supplier 70%–100% of the cost of goods on a confirmed customer purchase order, at roughly 2%–3% per 30 days. Once you ship the goods and invoice the customer, the factoring line (or ABL line) advances against the new receivable and uses that advance to pay off the PO facility. The two products are designed to hand off cleanly. The combined cost is real, but so is the alternative of turning away the order."
       },
       {
         question: "Can I get inventory-only financing without an AR line?",
@@ -682,7 +682,7 @@ export const industries: IndustryPage[] = [
       {
         solutionId: "asset-based-lending",
         rank: 5,
-        why: "At $5MM+ revenue with clean financials, an ABL line combining AR, equipment, and sometimes inventory replaces multiple smaller facilities at Prime + 1–4%."
+        why: "At $5MM+ revenue with clean financials, an ABL line combining AR, equipment, and sometimes inventory replaces multiple smaller facilities at Prime + 2–6%."
       },
       {
         solutionId: "debt-refinance",
@@ -706,10 +706,10 @@ export const industries: IndustryPage[] = [
       }
     ],
     terms: [
-      { label: "Facility size", value: "$250K - $25MM" },
-      { label: "Pricing (2026)", value: "Prime + 2%-6%" },
-      { label: "Equipment advance", value: "70%-80% of appraised liquidation value on owned, free-and-clear machinery" },
-      { label: "Approved progress billings", value: "70%-80% advance, with documented sign-off required" },
+      { label: "Facility size", value: "$250K – $25MM" },
+      { label: "Pricing (2026)", value: "Prime + 2%–6%" },
+      { label: "Equipment advance", value: "70%–80% of appraised liquidation value on owned, free-and-clear machinery" },
+      { label: "Approved progress billings", value: "70%–80% advance, with documented sign-off required" },
       { label: "Retainage", value: "Excluded from the borrowing base" },
       { label: "Time to close", value: "15-30 business days including appraisal and contract review" },
       { label: "Contract-specific option", value: "Contract financing against a single assigned contract, strongest on public work" },
@@ -896,7 +896,7 @@ export const industries: IndustryPage[] = [
       {
         question: "When does PO funding make sense for a DTC brand?",
         answer:
-          "For large production runs with overseas suppliers, especially when there's a tariff window, a launch deadline, or a bulk-order discount that justifies the cost. The PO lender pays your supplier 70%–100% of confirmed order cost at roughly 1.5%–3% per 30 days, and the exit happens when the goods land and roll into your inventory financing facility (or, less cleanly, when the launch revenue comes in). It's a way to preserve your equity capital for ad spend through the launch."
+          "For large production runs with overseas suppliers, especially when there's a tariff window, a launch deadline, or a bulk-order discount that justifies the cost. The PO lender pays your supplier 70%–100% of confirmed order cost at roughly 2%–3% per 30 days, and the exit happens when the goods land and roll into your inventory financing facility (or, less cleanly, when the launch revenue comes in). It's a way to preserve your equity capital for ad spend through the launch."
       },
       {
         question: "I took on multiple MCAs to fund ad spend on a launch that didn't return. What now?",

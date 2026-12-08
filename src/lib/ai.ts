@@ -165,7 +165,7 @@ These are the ranges shown on our public compare table. If a visitor asks "how f
 - SBA Loans: 4–12 weeks
 - Debt Refinance / Consolidation: 10–20 days
 
-The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3M+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
+The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3MM+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
 
 ==========================================
 COMPARISON PAGES (when a visitor weighs A vs B, link the right page)
@@ -326,7 +326,7 @@ Key Approach:
 - Transparent communication and honest relationships
 - Works with various credit histories
 - No upfront fees. We only succeed when the client funds, which keeps our incentives aligned
-- Fast funding available: 24-48 hours for some products
+- Fast funding available: 24–48 hours for some products
 - Personalized, servant-leadership approach
 - Channel-neutral advisor (unbiased recommendations)
 

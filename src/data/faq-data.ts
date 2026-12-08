@@ -59,7 +59,7 @@ export const topLevelFAQs: FAQ[] = [
   {
     id: 'top-how-fast-funding',
     q: "How fast can I get funding?",
-    a: "Funding speed ranges from 24 hours to 8 weeks depending on the product: emergency payroll in 24-72 hours, working capital loans in 2-10 days, invoice factoring in 3-5 days, and asset-based lending in 4-8 weeks. Serve Funding has closed deals in as little as 3 business days when time was critical."
+    a: "Funding speed ranges from 24 hours to 8 weeks depending on the product: emergency payroll in 24–72 hours, working capital loans in 2–10 days, invoice factoring in 3-5 days, and asset-based lending in 4–8 weeks. Serve Funding has closed deals in as little as 3 business days when time was critical."
   },
   {
     id: 'top-debt-refinance',
@@ -131,7 +131,7 @@ export const aboutServeFundingFAQs: FAQ[] = [
   {
     id: 'profitable-need-capital',
     q: 'How much working capital do profitable companies actually need?',
-    a: 'Profitability and cash flow are different. A $5M profitable company might need $2.5M+ in working capital to fulfill a $10M growth contract because that money funds materials, payroll, and inventory BEFORE customer payment arrives. A simple rule of thumb: maintain 2-3 months of operating expenses as working capital. For example, $500K monthly expenses suggests $1M-$1.5M in working capital. Growing companies and those with uneven payment terms need even more.'
+    a: 'Profitability and cash flow are different. A $5MM profitable company might need $2.5MM+ in working capital to fulfill a $10MM growth contract because that money funds materials, payroll, and inventory BEFORE customer payment arrives. A simple rule of thumb: maintain 2-3 months of operating expenses as working capital. For example, $500K monthly expenses suggests $1MM-$1.5MM in working capital. Growing companies and those with uneven payment terms need even more.'
   },
   {
     id: 'layered-capital-stacking',
@@ -156,7 +156,7 @@ export const aboutServeFundingFAQs: FAQ[] = [
   {
     id: 'emergency-payroll-speed',
     q: 'How fast can emergency payroll be funded?',
-    a: 'In urgent situations (24-72 hours), we can secure bridge loans, invoice factoring, or lines of credit against upcoming receivables. Real example: $500K payroll emergency funded in 4 business days. Costs vary: bridge solutions typically 1-3% of payroll amount, or Prime + 4-12% annualized for term loans. The key is having assets or invoices to collateralize. Without collateral, speed increases but costs rise accordingly.'
+    a: 'In urgent situations (24–72 hours), we can secure bridge loans, invoice factoring, or lines of credit against upcoming receivables. Real example: $500K payroll emergency funded in 4 business days. Costs vary: bridge solutions typically 1-3% of payroll amount, or Prime + 4-12% annualized for term loans. The key is having assets or invoices to collateralize. Without collateral, speed increases but costs rise accordingly.'
   },
   {
     id: 'why-use-serve-vs-direct',
@@ -178,7 +178,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'how-to-refinance-business-debt',
     q: 'How do I refinance high-cost business debt?',
-    a: 'Debt refinancing replaces expensive debt (MCAs, high-interest loans, multiple payments) with a single, more affordable solution. We help you consolidate debt, reduce monthly payments by 30-50%, and often cash out additional working capital. Most refinances close in 10-20 business days using asset-based lending or term loans. The key is having sufficient revenue ($1MM+ annually) and ideally some collateral (AR, inventory, equipment, or real estate).'
+    a: 'Debt refinancing replaces expensive debt (MCAs, high-interest loans, multiple payments) with a single, more affordable solution. We help you consolidate debt, reduce monthly payments by 30-50%, and often cash out additional working capital. Most refinances close in 10–20 business days using asset-based lending or term loans. The key is having sufficient revenue ($1MM+ annually) and ideally some collateral (AR, inventory, equipment, or real estate).'
   },
   {
     id: 'how-to-escape-mca-debt',
@@ -188,22 +188,22 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'emergency-payroll-financing',
     q: 'How fast can I get emergency payroll financing?',
-    a: 'Emergency payroll financing can fund in 24-72 hours in many cases. Our fastest payroll solution closed in 4 business days, ensuring every employee was paid on time with zero disruption. We structure payroll financing through short-term bridge loans, invoice factoring, or lines of credit against upcoming receivables. Costs range from 1-3% of payroll amount for bridge solutions or Prime + 4-12% annualized for term loans.'
+    a: 'Emergency payroll financing can fund in 24–72 hours in many cases. Our fastest payroll solution closed in 4 business days, ensuring every employee was paid on time with zero disruption. We structure payroll financing through short-term bridge loans, invoice factoring, or lines of credit against upcoming receivables. Costs range from 1-3% of payroll amount for bridge solutions or Prime + 4-12% annualized for term loans.'
   },
   {
     id: 'how-much-working-capital-needed',
     q: 'How much working capital do I need?',
-    a: 'The amount varies by business size, growth rate, industry, and operating costs. Heavier overhead industries need more, while asset-light businesses need less. A common rule of thumb is maintaining 2-3 months of operating expenses. For example, $500K in monthly expenses suggests $1M-$1.5M in working capital. Rapidly growing companies and those with uneven payment terms need more to bridge cash flow gaps.'
+    a: 'The amount varies by business size, growth rate, industry, and operating costs. Heavier overhead industries need more, while asset-light businesses need less. A common rule of thumb is maintaining 2-3 months of operating expenses. For example, $500K in monthly expenses suggests $1MM-$1.5MM in working capital. Rapidly growing companies and those with uneven payment terms need more to bridge cash flow gaps.'
   },
   {
     id: 'what-is-working-capital-loan',
     q: 'What is a working capital loan?',
-    a: 'A working capital loan, also called revenue-based financing, is financing of $100K to $10MM+ that provides cash for payroll, inventory, and growth, typically approved in 1-3 business days. It is underwritten on revenue and bank deposits rather than credit scores alone, with a fixed monthly payment over 6-48 months. It is often confused with a merchant cash advance, but an MCA buys future receivables and collects through daily or weekly pulls, while this is a loan with a set monthly payment.'
+    a: 'A working capital loan, also called revenue-based financing, is financing of $100K to $10MM+ that provides cash for payroll, inventory, and growth, typically approved in 1–3 business days. It is underwritten on revenue and bank deposits rather than credit scores alone, with a fixed monthly payment over 6-48 months. It is often confused with a merchant cash advance, but an MCA buys future receivables and collects through daily or weekly pulls, while this is a loan with a set monthly payment.'
   },
   {
     id: 'how-much-cost-wc-loan',
     q: 'What is the cost of working capital loans?',
-    a: 'Costs typically range from 1.25%-4% per month (roughly 18%-48% effective APR) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
+    a: 'Costs typically range from 1.25%–4% per month (roughly 18%–48% effective APR) depending on creditworthiness, revenue, and who negotiates on your behalf. Strong credit (700+), established businesses (3+ years), and growing revenues get lower rates (18-25% APR), while newer businesses or cash flow challenges face higher rates. Serve Funding fights hard to negotiate 10-20 percentage point reductions compared to going direct to lenders.'
   },
   {
     id: 'can-use-wc-for-growth',
@@ -233,14 +233,14 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'mca-vs-rbf-which-to-use',
     q: 'Should I use MCA or RBF, and what\'s the difference?',
-    a: 'The core difference: MCAs take daily or weekly cuts from your card sales (typically 10-20%), while the RBF we place takes one fixed monthly payment over a known term. MCA hits hardest on slow days and weekends when you need cash most; RBF is predictable regardless of daily fluctuations. Working capital loans (RBF) at 1.25%-4% per month typically cost 30-50% less than MCA, making them the better choice for sustainable growth.',
+    a: 'The core difference: MCAs take daily or weekly cuts from your card sales (typically 10-20%), while the RBF we place takes one fixed monthly payment over a known term. MCA hits hardest on slow days and weekends when you need cash most; RBF is predictable regardless of daily fluctuations. Working capital loans (RBF) at 1.25%–4% per month typically cost 30-50% less than MCA, making them the better choice for sustainable growth.',
     relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'debt-refinance']
   },
 
   {
     id: 'mca-factor-rate-real-cost',
     q: 'What is an MCA factor rate, and how much will it actually cost me?',
-    a: 'Factor rates hide true costs. A "1.3 factor rate" means you owe $130K on a $100K advance, which looks like 30% but is actually much higher depending on repayment speed. Over 5-6 months, that 1.3x factor rate translates to roughly 50-80%+ APR; over 3 months, it\'s significantly higher. By comparison, invoice factoring at Prime + 1-6% or working capital loans at 1.25%-4% monthly give you transparent pricing you can actually compare.',
+    a: 'Factor rates hide true costs. A "1.3 factor rate" means you owe $130K on a $100K advance, which looks like 30% but is actually much higher depending on repayment speed. Over 5-6 months, that 1.3x factor rate translates to roughly 50-80%+ APR; over 3 months, it\'s significantly higher. By comparison, invoice factoring at Prime + 1-6% or working capital loans at 1.25%–4% monthly give you transparent pricing you can actually compare.',
     relatedSolutions: ['debt-refinance', 'invoice-factoring', 'working-capital-loans']
   },
 
@@ -254,7 +254,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'how-to-escape-mca-process',
     q: 'How do I actually escape MCA debt?',
-    a: 'Stop taking new advances immediately, then refinance your balance into a term loan, asset-based line, or invoice factoring, typically closing in 10-20 business days. We shop your situation across an extensive lender network because your invoices, AR, and revenue are real collateral; most clients qualify for solutions that cost 10-20 percentage points less annually than their current MCA. Real example: a staffing company paying $15K/month in MCA fees refinanced into an $8K/month term loan, freeing up $7K monthly for growth.',
+    a: 'Stop taking new advances immediately, then refinance your balance into a term loan, asset-based line, or invoice factoring, typically closing in 10–20 business days. We shop your situation across an extensive lender network because your invoices, AR, and revenue are real collateral; most clients qualify for solutions that cost 10-20 percentage points less annually than their current MCA. Real example: a staffing company paying $15K/month in MCA fees refinanced into an $8K/month term loan, freeing up $7K monthly for growth.',
     relatedSolutions: ['debt-refinance', 'asset-based-lending', 'invoice-factoring']
   },
 
@@ -268,7 +268,7 @@ export const workingCapitalFAQs: FAQ[] = [
   {
     id: 'rbf-vs-traditional-loan-when-use',
     q: 'When should I use RBF instead of a bank loan?',
-    a: 'Use RBF when you\'re growing faster than banks can approve, your tax return doesn\'t match current revenue, or you\'ve maxed your bank line but are still scaling. Banks typically approve in 4-8 weeks; RBF closes in 1-2 weeks and adapts to revenue growth. RBF costs more (1.25%-4% monthly) than bank loans (typically 6-12% APR), so our advice is always bank first if your banker can help, but RBF when they can\'t keep up with your growth.',
+    a: 'Use RBF when you\'re growing faster than banks can approve, your tax return doesn\'t match current revenue, or you\'ve maxed your bank line but are still scaling. Banks typically approve in 4–8 weeks; RBF closes in 1-2 weeks and adapts to revenue growth. RBF costs more (1.25%–4% monthly) than bank loans (typically 6-12% APR), so our advice is always bank first if your banker can help, but RBF when they can\'t keep up with your growth.',
     relatedSolutions: ['working-capital-loans', 'invoice-factoring']
   },
 
@@ -294,7 +294,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "alternative-to-merchant-cash-advance",
     q: "What is a good alternative to a merchant cash advance?",
-    a: "For most healthy businesses, a revenue-based term loan: it funds on similar paperwork in 2-10 business days, but it is a loan with a fixed monthly payment at 1.25%-4% per month instead of daily pulls that commonly annualize at 50%-200%+. If you have $1MM+ of receivables from business customers, invoice financing or an asset-based line at Prime plus 1%-5% is cheaper still. If you are already carrying two or more advances, the alternative is a consolidation that pays them off and closes them, not another loan on top.",
+    a: "For most healthy businesses, a revenue-based term loan: it funds on similar paperwork in 2–10 business days, but it is a loan with a fixed monthly payment at 1.25%–4% per month instead of daily pulls that commonly annualize at 50%–200%+. If you have $1MM+ of receivables from business customers, invoice financing or an asset-based line at Prime plus 1%–5% is cheaper still. If you are already carrying two or more advances, the alternative is a consolidation that pays them off and closes them, not another loan on top.",
     relatedSolutions: ["working-capital-loans", "debt-refinance"]
   },
   {
@@ -306,7 +306,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "revenue-based-financing-collateral",
     q: "Do I need collateral for revenue-based financing?",
-    a: "No specific hard asset is underwritten, and there is no appraisal, field exam, or borrowing base: the loan is sized to your revenue, roughly 10%-15% of annual sales, based on twelve months of bank deposits. That does not mean your assets stay unencumbered. Most lenders file a blanket lien on business assets and ask for a personal guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
+    a: "No specific hard asset is underwritten, and there is no appraisal, field exam, or borrowing base: the loan is sized to your revenue, roughly 10%–15% of annual sales, based on twelve months of bank deposits. That does not mean your assets stay unencumbered. Most lenders file a blanket lien on business assets and ask for a personal guarantee, and we tell you which terms apply before you sign. Structures that sit behind an existing bank line or ABL are available.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -324,7 +324,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "revenue-based-financing-revenue-requirement",
     q: "How much revenue do I need to qualify for revenue-based financing?",
-    a: "The strongest options start around $2MM in annual revenue. Loans start around $100K, but the strongest options, and most of what we place, run $250K to $10MM+, sized at roughly 10%-15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
+    a: "The strongest options start around $2MM in annual revenue. Loans start around $100K, but the strongest options, and most of what we place, run $250K to $10MM+, sized at roughly 10%–15% of annual revenue. Below about $2MM, revenue-based options thin out and most offers become advances. A consistent three-month run of healthy deposits matters as much as the annual number, because lenders weight the most recent months most heavily.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -337,19 +337,19 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "what-is-the-difference-between-revenue-based",
     q: "What is the difference between revenue-based financing and a merchant cash advance?",
-    a: "The repayment mechanic, and it drives everything else. An MCA buys a share of future receivables and collects 10%-20% of revenue by daily or weekly ACH until a fixed factor amount is paid, commonly annualizing at 50%-200%+. Revenue-based financing is a loan with a fixed monthly payment over a known term at 1.25%-4% per month. Both fund in days on similar underwriting. One takes cash on days your customers have not paid you; the other does not.",
+    a: "The repayment mechanic, and it drives everything else. An MCA buys a share of future receivables and collects 10%–20% of revenue by daily or weekly ACH until a fixed factor amount is paid, commonly annualizing at 50%–200%+. Revenue-based financing is a loan with a fixed monthly payment over a known term at 1.25%–4% per month. Both fund in days on similar underwriting. One takes cash on days your customers have not paid you; the other does not.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "how-much-revenue-based-financing-can-i",
     q: "How much revenue-based financing can I get?",
-    a: "Plan on 10%-15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run from about $100K to $10MM+, and most of what we place runs $250K and up. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
+    a: "Plan on 10%–15% of annual revenue as the realistic ceiling, so roughly $1.2MM to $1.8MM on $12MM of revenue. Facilities run from about $100K to $10MM+, and most of what we place runs $250K and up. If the number you need is well above that band, the answer is usually a different product rather than a different lender: an asset-based line sizes to collateral instead of revenue and can go considerably higher.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
     id: "what-does-revenue-based-financing-cost-in",
     q: "What does revenue-based financing cost in 2026?",
-    a: "1.25%-4% per month, which is roughly 18%-48% effective APR depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
+    a: "1.25%–4% per month, which is roughly 18%–48% effective APR depending on deposit consistency, time in business, industry, and owner credit. The single question most worth asking on a term sheet is what happens on early payoff. Real forgiveness of unearned interest can nearly halve what the money costs, and it is not standard across lenders.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -361,7 +361,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "should-i-use-this-if-i-have",
     q: "Should I use this if I have a lot of receivables?",
-    a: "Probably not as the destination. A commercial receivable book of $1MM or more supports an asset-based line or an invoice facility at Prime plus 1%-5%, which is a fraction of the cost and grows with sales. The honest structure in that case is revenue-based financing now, because it closes in days, with the cheaper facility underwriting in parallel and retiring it in six to eight weeks. Speed and price are both available, just not on the same day.",
+    a: "Probably not as the destination. A commercial receivable book of $1MM or more supports an asset-based line or an invoice facility at Prime plus 1%–5%, which is a fraction of the cost and grows with sales. The honest structure in that case is revenue-based financing now, because it closes in days, with the cheaper facility underwriting in parallel and retiring it in six to eight weeks. Speed and price are both available, just not on the same day.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -373,7 +373,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "how-fast-can-this-actually-fund",
     q: "How fast can this actually fund?",
-    a: "Two to ten business days normally, and 24 to 72 hours when payroll is the reason. What determines where you land is almost entirely how fast the file gets assembled: twelve months of bank statements, a current AR aging if you have one, and a clear explanation of what the money is for. Lenders are rarely the bottleneck.",
+    a: "Two to ten business days normally, and 24–72 hours when payroll is the reason. What determines where you land is almost entirely how fast the file gets assembled: twelve months of bank statements, a current AR aging if you have one, and a clear explanation of what the money is for. Lenders are rarely the bottleneck.",
     relatedSolutions: ["working-capital-loans"]
   },
 
@@ -387,25 +387,25 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "what-is-the-difference-between-recourse-and",
     q: "What is the difference between recourse and non-recourse factoring?",
-    a: "Under recourse factoring, if your customer never pays, you buy the invoice back. Under non-recourse, the factor absorbs that loss. The distinction is narrower than it sounds: non-recourse ordinarily covers customer insolvency only, not disputes, short payments, or a customer withholding because of a quality issue. Those come back to you under either structure. Non-recourse typically costs 0.25%-0.75% more per 30 days, and it is worth paying when the ledger is concentrated in a few names.",
+    a: "Under recourse factoring, if your customer never pays, you buy the invoice back. Under non-recourse, the factor absorbs that loss. The distinction is narrower than it sounds: non-recourse ordinarily covers customer insolvency only, not disputes, short payments, or a customer withholding because of a quality issue. Those come back to you under either structure. Non-recourse typically costs 0.25%–0.75% more per 30 days, and it is worth paying when the ledger is concentrated in a few names.",
     relatedSolutions: ["invoice-factoring"]
   },
   {
     id: "can-i-factor-a-single-invoice-instead",
     q: "Can I factor a single invoice instead of my whole ledger?",
-    a: "Spot factoring exists and can solve a one-off gap, though it prices well above a committed facility, often 3%-5% for a single invoice, because the funder underwrites a customer relationship it will not see again. Most facilities instead ask for the whole ledger or all invoices from selected customers. If your need genuinely is one invoice once, say so early, because the lender set is different.",
+    a: "Spot factoring exists and can solve a one-off gap, though it prices well above a committed facility, often 3%–5% for a single invoice, because the funder underwrites a customer relationship it will not see again. Most facilities instead ask for the whole ledger or all invoices from selected customers. If your need genuinely is one invoice once, say so early, because the lender set is different.",
     relatedSolutions: ["invoice-factoring"]
   },
   {
     id: "which-invoices-will-a-factor-refuse-to",
     q: "Which invoices will a factor refuse to buy?",
-    a: "Anything pre-billed or covering work still in progress. Invoices already more than 90 days old. Invoices to a customer you also buy from, because the contra account can be netted against what you are owed. Related-party invoices. Consignment and guaranteed-sale arrangements, where the sale is not final. Progress billings and retainage. Foreign receivables without credit insurance. Anything under dispute. Expect roughly 5%-15% of a typical ledger to be ineligible, and size the facility on the eligible portion rather than on the gross ageing.",
+    a: "Anything pre-billed or covering work still in progress. Invoices already more than 90 days old. Invoices to a customer you also buy from, because the contra account can be netted against what you are owed. Related-party invoices. Consignment and guaranteed-sale arrangements, where the sale is not final. Progress billings and retainage. Foreign receivables without credit insurance. Anything under dispute. Expect roughly 5%–15% of a typical ledger to be ineligible, and size the facility on the eligible portion rather than on the gross ageing.",
     relatedSolutions: ["invoice-factoring"]
   },
   {
     id: "how-quickly-can-a-facility-be-in",
     q: "How quickly can a facility be in place?",
-    a: "Five to ten business days from a complete submission to the first funded invoice, then 24 to 48 hours per submission after that. The step that most often extends it is obtaining a subordination or lien release from an existing secured lender, which depends on that lender rather than on the factor. If you know a blanket lien is on file, raise it in the first conversation.",
+    a: "Five to ten business days from a complete submission to the first funded invoice, then 24–48 hours per submission after that. The step that most often extends it is obtaining a subordination or lien release from an existing secured lender, which depends on that lender rather than on the factor. If you know a blanket lien is on file, raise it in the first conversation.",
     relatedSolutions: ["invoice-factoring"]
   },
 
@@ -419,7 +419,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "what-does-purchase-order-financing-cost-in",
     q: "What does purchase order financing cost in 2026?",
-    a: "Roughly 2%-4% per 30 days on the funded amount. A typical 60-day cycle from supplier payment to customer collection therefore runs 4%-8% of the financed amount. Add the factoring fee on the exit and plan for total financing cost of 5%-10% of the transaction. That is why the margin floor sits around 20%-25%.",
+    a: "Roughly 2%–4% per 30 days on the funded amount. A typical 60-day cycle from supplier payment to customer collection therefore runs 4%–8% of the financed amount. Add the factoring fee on the exit and plan for total financing cost of 5%–10% of the transaction. That is why the margin floor sits around 20%–25%.",
     relatedSolutions: ["purchase-order-funding"]
   },
   {
@@ -489,7 +489,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "how-much-does-mca-consolidation-cost-in",
     q: "How much does MCA consolidation cost in 2026?",
-    a: "The realistic first step is an 18-36 month term loan around 18%-22% APR. In isolation that is expensive money. Against a stacked position with a blended true cost above 70%, it typically cuts monthly debt service by 30%-50% and stops the daily extraction. The cheap money comes at the second step, twelve months later, once there is clean payment history to underwrite.",
+    a: "The realistic first step is an 18-36 month term loan around 18%–22% APR. In isolation that is expensive money. Against a stacked position with a blended true cost above 70%, it typically cuts monthly debt service by 30%–50% and stops the daily extraction. The cheap money comes at the second step, twelve months later, once there is clean payment history to underwrite.",
     relatedSolutions: ["debt-refinance"]
   },
   {
@@ -526,7 +526,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "how-much-can-borrow-abl",
     q: "How much can I borrow with ABL?",
-    a: "Most typical ABL asset-based lenders start their facilities sizes from 3-5 million and up. However, at Serve Funding, we can facilitate ABL lines from as low as $250K. Advance rates are: 70-90% of accounts receivable, 50-75% of inventory, and 40-70% of equipment.",
+    a: "Most typical ABL asset-based lenders start their facilities sizes from 3-5 million and up. However, at Serve Funding, we can facilitate ABL lines from as low as $250K. Advance rates are: 80%–85% of eligible receivables, 60%–75% of net orderly liquidation value on finished-goods inventory, and 70%–80% of appraised liquidation value on equipment.",
     relatedSolutions: ["asset-based-lending"]
   },
   {
@@ -540,13 +540,13 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "what-is-invoice-factoring",
     q: "What is invoice factoring?",
-    a: "Invoice factoring is when you sell your unpaid B2B invoices to a factor for immediate cash. You get 75-95% of invoice value within 24-48 hours instead of waiting 30-90 days. Unlike a term loan, factoring is self-liquidating. As customers pay, the debt automatically decreases.",
+    a: "Invoice factoring is when you sell your unpaid B2B invoices to a factor for immediate cash. You get 75%–95% of invoice value within 24–48 hours instead of waiting 30-90 days. Unlike a term loan, factoring is self-liquidating. As customers pay, the debt automatically decreases.",
     relatedSolutions: ["invoice-factoring"]
   },
   {
     id: "how-quickly-cash-factoring",
     q: "How quickly can I get cash?",
-    a: "Approval typically takes 2-3 weeks. Once approved, you receive 75-95% of invoice value within 24-48 hours. Our real example: healthcare supply manufacturer approved and funded in 3 weeks, then expanded from $1MM to $1.5MM within 2 months as sales grew.",
+    a: "Approval typically takes 2–3 weeks. Once approved, you receive 75%–95% of invoice value within 24–48 hours. Our real example: healthcare supply manufacturer approved and funded in 3 weeks, then expanded from $1MM to $1.5MM within 2 months as sales grew.",
     relatedSolutions: ["invoice-factoring"]
   },
   {
@@ -584,7 +584,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "wc-loan-cost",
     q: "What does it cost?",
-    a: "You can expect to pay anywhere from 1.25% to 4% per month for these products. The rates vary depending upon a number of factors, such as industry, time in business, and profitability.",
+    a: "You can expect to pay anywhere from 1.25%–4% per month for these products. The rates vary depending upon a number of factors, such as industry, time in business, and profitability.",
     relatedSolutions: ["working-capital-loans"]
   },
   {
@@ -644,7 +644,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "cre-bridge-timing",
     q: "What is a bridge loan in real estate?",
-    a: "A bridge loan is short-term real estate financing (12-36 months, interest-only common) used for timing gaps. Example: you're selling one property and need to close on another before the sale completes. Bridge financing covers the gap, then refinances from sale proceeds. Close in 2-3 weeks.",
+    a: "A bridge loan is short-term real estate financing (12-36 months, interest-only common) used for timing gaps. Example: you're selling one property and need to close on another before the sale completes. Bridge financing covers the gap, then refinances from sale proceeds. Close in 2–3 weeks.",
     relatedSolutions: ["real-estate-lending"]
   },
   {
@@ -656,7 +656,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "cre-cash-out",
     q: "Can I do a cash-out refinance and use it for working capital?",
-    a: "Yes. Many business owners refinance commercial property at higher LTV to extract equity for working capital, acquisitions, or other business needs. LTV typically ranges 50-75% depending on property type and lender.",
+    a: "Yes. Many business owners refinance commercial property at higher LTV to extract equity for working capital, acquisitions, or other business needs. LTV typically ranges 50%–75% depending on property type and lender.",
     relatedSolutions: ["real-estate-lending"]
   },
 
@@ -726,13 +726,13 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'wc-loan-size',
     q: 'How much working capital can I borrow?',
-    a: 'As of 2026, working capital loans typically size at 10–15% of your annual revenue, with a practical range of $100K to $10MM+, and most of what we place runs $250K and up. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
+    a: 'As of 2026, working capital loans typically size at 10%–15% of your annual revenue, with a practical range of $100K to $10MM+, and most of what we place runs $250K and up. A $5MM revenue business should expect $500K–$750K of capacity on a clean profile. We always ask what the perfect-world ask is and what the minimum is to make it make sense. Those two numbers shape which lender we go to first.',
     relatedSolutions: ['working-capital-loans']
   },
   {
     id: 'wc-loan-speed',
     q: 'How fast can a working capital loan fund?',
-    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear, can close in 24 to 72 hours if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
+    a: 'A typical working capital loan funds in 2–10 business days from approval. Emergency situations, like a payroll that has to clear, can close in 24–72 hours if the deposit history and documentation are clean. The fastest closings happen when the business has at least three months of consistent deposits and no recent MCA activity gumming up the picture.',
     relatedSolutions: ['working-capital-loans']
   },
   {
@@ -868,7 +868,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'abl-minimum-deal-size',
     q: 'Is there a minimum deal size for asset-based lending?',
-    a: 'Most bank-owned ABL desks start at $3M to $5M minimums, which is why we place most of our ABL in the $3M and up range. Below that, we usually steer clients to factoring or a structured revenue-based line because the underwriting cost of a true ABL does not pencil out for the lender on a smaller facility. We will tell you honestly if you are below the threshold and route you to the right product.',
+    a: 'Most bank-owned ABL desks start at $3MM to $5MM minimums, which is why we place most of our ABL in the $3MM and up range. Below that, we usually steer clients to factoring or a structured revenue-based line because the underwriting cost of a true ABL does not pencil out for the lender on a smaller facility. We will tell you honestly if you are below the threshold and route you to the right product.',
     relatedSolutions: ['asset-based-lending', 'invoice-factoring']
   },
   {
@@ -902,7 +902,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'standalone-inventory-vs-abl-inventory',
     q: 'What is the difference between standalone inventory financing and inventory inside an ABL?',
-    a: 'Inside an ABL, inventory is layered underneath your AR, usually at a 50% to 75% advance rate and capped at a percentage of eligible AR. Standalone inventory is a different animal: the inventory itself is the entire collateral package, advance rates are often lower (40% to 60% of cost), and only two or three lenders we work with will do a true standalone deal. Standalone is the answer when there is no B2B AR to anchor an ABL, which is exactly the situation most e-commerce and DTC brands are in.',
+    a: 'Inside an ABL, inventory is layered underneath your AR, usually at a 50%–75% advance rate and capped at a percentage of eligible AR. Standalone inventory is a different animal: the inventory itself is the entire collateral package, advance rates are often lower (40% to 60% of cost), and only two or three lenders we work with will do a true standalone deal. Standalone is the answer when there is no B2B AR to anchor an ABL, which is exactly the situation most e-commerce and DTC brands are in.',
     relatedSolutions: ['inventory-financing', 'asset-based-lending']
   },
   {
@@ -998,7 +998,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'sba-vs-alternative-financing',
     q: "When is SBA better than alternative financing, and when isn't it?",
-    a: "SBA wins on price and term: prime + 2%–3% over 10 to 25 years is hard to beat. It loses on speed and flexibility. As of 2026, SBA underwriting is 4 to 12 weeks; asset-based lending is 4 to 8 weeks; factoring is 2 to 4 weeks; a revenue-based bridge can fund in days. If your business is clean and profitable and you can wait, do SBA. If you need money sooner or your numbers aren't SBA-ready, alternative financing is the better answer.",
+    a: "SBA wins on price and term: prime + 2%–3% over 10 to 25 years is hard to beat. It loses on speed and flexibility. As of 2026, SBA underwriting is 4 to 12 weeks; asset-based lending is 4–8 weeks; factoring is 2 to 4 weeks; a revenue-based bridge can fund in days. If your business is clean and profitable and you can wait, do SBA. If you need money sooner or your numbers aren't SBA-ready, alternative financing is the better answer.",
     relatedSolutions: ['sba-loans', 'asset-based-lending', 'invoice-factoring', 'working-capital-loans']
   },
   {
@@ -1044,7 +1044,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 're-sell-leaseback',
     q: 'What is a sell-leaseback and when does it make sense?',
-    a: "Sell-leaseback is when you sell your owner-occupied property to an investor and immediately lease it back, so operations continue uninterrupted. It extracts the maximum cash, close to 100% of the value versus 65-75% on a mortgage, but you give up the asset and take on a long-term lease obligation. It usually makes sense when an owner wants to pull the most capital possible to redeploy into the business and doesn't mind no longer owning the real estate.",
+    a: "Sell-leaseback is when you sell your owner-occupied property to an investor and immediately lease it back, so operations continue uninterrupted. It extracts the maximum cash, close to 100% of the value versus 65%–75% on a mortgage, but you give up the asset and take on a long-term lease obligation. It usually makes sense when an owner wants to pull the most capital possible to redeploy into the business and doesn't mind no longer owning the real estate.",
     relatedSolutions: ['real-estate-lending']
   },
   {
@@ -1106,7 +1106,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'bridge-while-abl-set-up',
     q: 'Can I use a bridge while my asset-based line is being set up?',
-    a: 'Yes. This is one of the most common ways we sequence capital. We call it a "one-then-three" approach: get a fast revenue-based or unsecured bridge in place in days, then run the asset-based facility in parallel knowing it takes 6-8 weeks to close. The bridge stabilizes operations during the gap; the ABL is the permanent structure. When the ABL funds, it takes out the bridge.',
+    a: 'Yes. This is one of the most common ways we sequence capital. We call it a "one-then-three" approach: get a fast revenue-based or unsecured bridge in place in days, then run the asset-based facility in parallel knowing it takes 6–8 weeks to close. The bridge stabilizes operations during the gap; the ABL is the permanent structure. When the ABL funds, it takes out the bridge.',
     relatedSolutions: ['bridge-funding', 'asset-based-lending']
   },
   {
@@ -1131,7 +1131,7 @@ export const solutionComparisonFAQs: FAQ[] = [
   {
     id: 'which-funding-fastest',
     q: 'Which funding solution is the fastest?',
-    a: 'Working capital loans and revenue-based financing are the fastest, with approval in 1-3 business days and funding in 2-10 days. Bridge funding and invoice factoring (once approved) can also move quickly. Factoring releases cash within 24-48 hours per invoice. Asset-based lending and SBA loans take longer (4-8 weeks) but offer lower rates.',
+    a: 'Working capital loans and revenue-based financing are the fastest, with approval in 1–3 business days and funding in 2–10 days. Bridge funding and invoice factoring (once approved) can also move quickly. Factoring releases cash within 24–48 hours per invoice. Asset-based lending and SBA loans take longer (4–8 weeks) but offer lower rates.',
     relatedSolutions: ['working-capital-loans', 'bridge-funding', 'invoice-factoring']
   },
   {
@@ -1149,7 +1149,7 @@ export const solutionComparisonFAQs: FAQ[] = [
   {
     id: 'how-much-qualify-for',
     q: 'How much can I qualify for?',
-    a: 'Qualification depends on your assets, revenue, and the funding type. Working capital loans range from $100K-$10M+ based on revenue. Invoice factoring provides 75-95% of your AR value ($250K-$100MM). Asset-based lending offers $250K-$25M against receivables, inventory, and equipment. We typically find the right structure within your first consultation.',
+    a: 'Qualification depends on your assets, revenue, and the funding type. Working capital loans range from $100K-$10MM+ based on revenue. Invoice factoring provides 75%–95% of your AR value ($250K-$100MM). Asset-based lending offers $250K-$25MM against receivables, inventory, and equipment. We typically find the right structure within your first consultation.',
     relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'asset-based-lending']
   },
   {
@@ -1161,13 +1161,13 @@ export const solutionComparisonFAQs: FAQ[] = [
   {
     id: 'how-long-approval-takes',
     q: 'How long does approval take?',
-    a: 'Timeline varies by product: working capital loans approve in 1-3 business days, invoice factoring in 2-3 weeks (then 24-48 hours per invoice), asset-based lending in 4-8 weeks, and SBA loans in 4-12 weeks. Bridge funding and emergency payroll can close in as few as 3-5 business days when time is critical.',
+    a: 'Timeline varies by product: working capital loans approve in 1–3 business days, invoice factoring in 2–3 weeks (then 24–48 hours per invoice), asset-based lending in 4–8 weeks, and SBA loans in 4-12 weeks. Bridge funding and emergency payroll can close in as few as 3-5 business days when time is critical.',
     relatedSolutions: ['working-capital-loans', 'invoice-factoring', 'asset-based-lending', 'bridge-funding']
   },
   {
     id: 'which-solution-cheapest',
     q: 'Which funding solution has the lowest cost?',
-    a: 'SBA loans offer the lowest rates (Prime + 2-3%) but take the longest to close. Invoice factoring (Prime + 1-6%) and asset-based lending (Prime + 1-5%) are next, offering competitive rates with faster timelines. Working capital loans (1.25-4% monthly) cost more but close in days. The cheapest option depends on your timeline, collateral, and business profile. We help you find the best balance of cost and speed.',
+    a: 'SBA loans offer the lowest rates (Prime + 2-3%) but take the longest to close. Invoice factoring (Prime + 1-6%) and asset-based lending (Prime + 1-5%) are next, offering competitive rates with faster timelines. Working capital loans (1.25%–4% monthly) cost more but close in days. The cheapest option depends on your timeline, collateral, and business profile. We help you find the best balance of cost and speed.',
     relatedSolutions: ['sba-loans', 'invoice-factoring', 'asset-based-lending', 'working-capital-loans']
   },
   {

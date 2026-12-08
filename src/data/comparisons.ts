@@ -92,7 +92,7 @@ export const comparisons: ComparisonPage[] = [
         'A revolving credit line on your balance sheet, secured by AR plus inventory plus equipment.',
       speed: '4–8 weeks to close',
       cost: 'Prime + 1–5%',
-      range: '$250K – $25M',
+      range: '$250K – $25MM',
       collateral: 'AR + inventory + equipment + sometimes real estate',
     },
     introduction:
@@ -115,13 +115,13 @@ export const comparisons: ComparisonPage[] = [
       },
       {
         feature: 'Typical AR advance rate',
-        productA: '75% – 95% of face value',
-        productB: '70% – 90% of eligible AR',
+        productA: '75%–95% of face value',
+        productB: '70%–90% of eligible AR',
       },
       {
         feature: 'Typical inventory advance',
         productA: 'Limited or none (rarely capped at 50% of eligible AR)',
-        productB: '50% – 75% of liquidation value of finished goods',
+        productB: '50%–75% of liquidation value of finished goods',
       },
       {
         feature: 'Speed to first dollar',
@@ -151,7 +151,7 @@ export const comparisons: ComparisonPage[] = [
     ],
     whenToPickA: {
       narrative:
-        'Pick factoring when the strongest thing on your balance sheet is your receivable, and especially when your tax return understates your real business. Factors are not really lending against you; they are buying your receivable at a small discount, and the credit risk they care about is your customer\'s ability to pay. That is the wedge. A staffing agency with three years of growth but a loss-year tax return cannot get a $2M bank line. But if the agency is invoicing creditworthy commercial customers on net-30 to net-60 terms, a factor will buy those invoices all day. The setup runs 2–3 weeks, advances on individual invoices clear in 24–48 hours, and the line scales automatically as you invoice more.\n\nFactoring also wins when AR is the only collateral story you have. There is no minimum inventory requirement, no equipment audit, no real-estate appraisal. The underwriting is the receivable itself: the verification call, the aging, and the customer\'s payment history. You do give up some flexibility: the factor sets up a separate lockbox so customer payments come straight to them, and you have to be comfortable with your customers knowing the bank account changed. In our experience most B2B customers do not notice or care. The notification letter goes to AP, they update the remittance, and life goes on.',
+        'Pick factoring when the strongest thing on your balance sheet is your receivable, and especially when your tax return understates your real business. Factors are not really lending against you; they are buying your receivable at a small discount, and the credit risk they care about is your customer\'s ability to pay. That is the wedge. A staffing agency with three years of growth but a loss-year tax return cannot get a $2MM bank line. But if the agency is invoicing creditworthy commercial customers on net-30 to net-60 terms, a factor will buy those invoices all day. The setup runs 2–3 weeks, advances on individual invoices clear in 24–48 hours, and the line scales automatically as you invoice more.\n\nFactoring also wins when AR is the only collateral story you have. There is no minimum inventory requirement, no equipment audit, no real-estate appraisal. The underwriting is the receivable itself: the verification call, the aging, and the customer\'s payment history. You do give up some flexibility: the factor sets up a separate lockbox so customer payments come straight to them, and you have to be comfortable with your customers knowing the bank account changed. In our experience most B2B customers do not notice or care. The notification letter goes to AP, they update the remittance, and life goes on.',
       bullets: [
         'Your tax return shows a loss but sales are growing and customers pay on time',
         'You are a staffing, commercial construction, manufacturing, or government-contracting business with net-30 to net-90 terms',
@@ -213,7 +213,7 @@ export const comparisons: ComparisonPage[] = [
       {
         question: 'Can I borrow against inventory under a factoring line?',
         answer:
-          'Sometimes, but it is usually small and secondary. Most factors will fold in an inventory advance as an add-on to the AR line, often capped at 50% of eligible AR rather than priced as a separate inventory facility. If inventory is a meaningful piece of your collateral story, ABL is structurally the better tool. The lender will size a real inventory bucket (typically 50–75% advance on liquidation value of finished goods) inside the same revolver as the AR.',
+          'Sometimes, but it is usually small and secondary. Most factors will fold in an inventory advance as an add-on to the AR line, often capped at 50% of eligible AR rather than priced as a separate inventory facility. If inventory is a meaningful piece of your collateral story, ABL is structurally the better tool. The lender will size a real inventory bucket (typically 60%–75% of net orderly liquidation value on finished goods) inside the same revolver as the AR.',
       },
       {
         question: 'How fast can I get money under each one?',
@@ -233,7 +233,7 @@ export const comparisons: ComparisonPage[] = [
       {
         question: 'My bank says they have an ABL desk. Should I just go there?',
         answer:
-          'If your facility is $3–5M or larger and your financials are clean, a bank ABL desk is often the cheapest answer and you should pursue it. Bank ABL desks rarely look at deals below $3M, though, and they are stricter on financial covenants than non-bank ABL lenders. For deals in the $250K–$3M range, or for borrowers whose financials are growing into the credit box rather than already sitting in it, non-bank ABL lenders and factors are typically where the deal actually closes.',
+          'If your facility is $3–5M or larger and your financials are clean, a bank ABL desk is often the cheapest answer and you should pursue it. Bank ABL desks rarely look at deals below $3MM, though, and they are stricter on financial covenants than non-bank ABL lenders. For deals in the $250K–$3MM range, or for borrowers whose financials are growing into the credit box rather than already sitting in it, non-bank ABL lenders and factors are typically where the deal actually closes.',
       },
     ],
     relatedSolutions: ['invoice-factoring', 'asset-based-lending', 'inventory-financing'],
@@ -247,7 +247,7 @@ export const comparisons: ComparisonPage[] = [
     title: 'SBA Loan vs Working Capital Loan',
     subtitle: 'The cheapest capital small businesses can get versus the fastest. Both are real answers, but rarely to the same question.',
     excerpt:
-      'SBA loans are the cheapest small-business capital out there at Prime + 2–3%. Working capital loans fund in days at 1.25–4% per month. Here is how to choose.',
+      'SBA loans are the cheapest small-business capital out there at Prime + 2–3%. Working capital loans fund in days at 1.25%–4% per month. Here is how to choose.',
     productA: {
       solutionId: 'sba-loans',
       name: 'SBA 7(a) Loan',
@@ -265,7 +265,7 @@ export const comparisons: ComparisonPage[] = [
         'Fast, monthly-payment financing underwritten to your bank deposits. The closest competitor to an MCA, at roughly half the cost.',
       speed: '2–10 business days',
       cost: '1.25%–4% per month (18%–48% APR equivalent)',
-      range: '$100K – $10M+',
+      range: '$100K – $10MM+',
       collateral: 'No specific assets; blanket lien typical',
     },
     introduction:
@@ -304,7 +304,7 @@ export const comparisons: ComparisonPage[] = [
       {
         feature: 'Loan size',
         productA: '$250K – $5MM (7(a) cap is $5MM)',
-        productB: '$100K – $10M+',
+        productB: '$100K – $10MM+',
       },
       {
         feature: 'Prepayment',
@@ -423,7 +423,7 @@ export const comparisons: ComparisonPage[] = [
         'A lump-sum term loan with a fixed monthly payment. Fast, simple, structured for a specific use of funds with a clear payback.',
       speed: '2–10 business days',
       cost: '1.25%–4% per month (18%–48% APR equivalent)',
-      range: '$100K – $10M+',
+      range: '$100K – $10MM+',
       collateral: 'No specific assets; blanket lien typical',
     },
     productB: {
@@ -432,7 +432,7 @@ export const comparisons: ComparisonPage[] = [
         'A pool of approved capital you draw against as needed. Pay interest only on what is outstanding; redraw as the line refills.',
       speed: '2–4 weeks for non-bank revolving; 4–8 weeks for bank LOC',
       cost: 'Prime + 2–8% on drawn balance (varies by lender type)',
-      range: '$100K – $25M+',
+      range: '$100K – $25MM+',
       collateral: 'Varies: revenue-based, AR-backed, or blanket UCC depending on structure',
     },
     introduction:
@@ -492,7 +492,7 @@ export const comparisons: ComparisonPage[] = [
     },
     whenToPickB: {
       narrative:
-        'Pick a line of credit when your cash-flow shape is episodic rather than event-driven. Payroll Fridays where deposits run a little behind. Vendor payment days where you front the cash before customer payments land. A seasonal business that ramps inventory in Q3 and unwinds it in Q4. In these cases, you are not solving a single problem. You are smoothing a recurring rhythm, and the right tool is a pool of capital you can draw against as needs come up, only paying interest on what is currently out.\n\nThe key discipline of a line of credit is that you have to actually pay it down when you have cash. The water-in-a-cup mechanic only works if you keep refilling the cup. Borrowers who treat a line as a permanent draw end up paying full-balance interest indefinitely and lose the entire structural advantage. The product rewards borrowers who use it the way it was designed: in and out. For businesses with strong AR, an AR-backed revolver (factoring or ABL) is typically the cheapest version of this product. For businesses without strong AR, such as services firms, SaaS and recurring-revenue businesses, a revenue-based revolving line is the non-bank alternative, sized at roughly 10–15% of annual revenue, priced higher than a bank line but available in 2–4 weeks.',
+        'Pick a line of credit when your cash-flow shape is episodic rather than event-driven. Payroll Fridays where deposits run a little behind. Vendor payment days where you front the cash before customer payments land. A seasonal business that ramps inventory in Q3 and unwinds it in Q4. In these cases, you are not solving a single problem. You are smoothing a recurring rhythm, and the right tool is a pool of capital you can draw against as needs come up, only paying interest on what is currently out.\n\nThe key discipline of a line of credit is that you have to actually pay it down when you have cash. The water-in-a-cup mechanic only works if you keep refilling the cup. Borrowers who treat a line as a permanent draw end up paying full-balance interest indefinitely and lose the entire structural advantage. The product rewards borrowers who use it the way it was designed: in and out. For businesses with strong AR, an AR-backed revolver (factoring or ABL) is typically the cheapest version of this product. For businesses without strong AR, such as services firms, SaaS and recurring-revenue businesses, a revenue-based revolving line is the non-bank alternative, sized at roughly 10%–15% of annual revenue, priced higher than a bank line but available in 2–4 weeks.',
       bullets: [
         'Your working-capital gaps are episodic, not one-time',
         'You have the discipline to pay the line down between draws',
@@ -520,11 +520,11 @@ export const comparisons: ComparisonPage[] = [
         quote:
           'there\'s a great lender that we have that does a revolving line and go up to 350k, which is usually one of my gripes about them that I wish they did a bigger… their rate is actually lower, like their true APR rate is like in the mid teens. So it\'s actually even lower than 2% a month.',
         context:
-          'Mike on the non-bank revenue-based revolver: fast to set up, priced between a bank line and a working capital loan, sized to about 10–15% of annual revenue.',
+          'Mike on the non-bank revenue-based revolver: fast to set up, priced between a bank line and a working capital loan, sized to about 10%–15% of annual revenue.',
       },
       {
         quote:
-          'In that case, we\'d be looking at more of like a revenue-based – in other words, underwritten cash flows, not tied to a specific asset such as AR, but like a revenue-based revolving line. We have a great lender that will probably qualify you, maybe $100,000 to $150,000, they\'re generally going to go kind of 10% to 15%, maybe pushing 20%, but more like 10% to 15% of annual revenues.',
+          'In that case, we\'d be looking at more of like a revenue-based – in other words, underwritten cash flows, not tied to a specific asset such as AR, but like a revenue-based revolving line. We have a great lender that will probably qualify you, maybe $100,000 to $150,000, they\'re generally going to go kind of 10%–15%, maybe pushing 20%, but more like 10%–15% of annual revenues.',
         context:
           'Mike explaining how a revenue-based revolver gets sized when there is no AR to anchor the underwriting.',
       },
@@ -594,7 +594,7 @@ export const comparisons: ComparisonPage[] = [
         'Permanent structured debt with full principal-and-interest amortization over 3–7 years. The standard answer when the use of funds has a long payback.',
       speed: '3–8 weeks',
       cost: 'Prime + 2–6% for non-SBA; lower for SBA 7(a) at Prime + 2–3%',
-      range: '$100K – $25M+',
+      range: '$100K – $25MM+',
       collateral: 'Blanket UCC, personal guarantee, often specific asset lien',
     },
     introduction:
@@ -638,7 +638,7 @@ export const comparisons: ComparisonPage[] = [
       {
         feature: 'Loan size',
         productA: '$50K – $5MM+',
-        productB: '$100K – $25M+',
+        productB: '$100K – $25MM+',
       },
     ],
     whenToPickA: {
