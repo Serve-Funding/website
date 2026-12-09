@@ -6,8 +6,8 @@
  *   factor-rate-to-apr            amount, factor, months, freq (daily|weekly|monthly), fee (percent), revenue
  *   total-cost-of-a-loan          amount, apr (percent), months, fee (percent)
  *   invoice-factoring-cost        invoice, advance (percent), fee (percent per 30 days), days
- *   will-the-money-pay-for-itself amount, months, revenue, margin (percent),
- *                                 situation (big-order|inventory|equipment|slow-payers|growth|acquisition)
+ *   alternative-funding-roi-calculator  amount, months, revenue, margin (percent),
+ *                                  situation (big-order|inventory|equipment|slow-payers|growth|acquisition)
  *   compare-offers                revenue only
  *   any tool                      from=funding shows a neutral "example numbers from a funding story" note
  *
@@ -74,7 +74,7 @@ const NUMBERS: Record<string, NumberSpec[]> = {
     { param: 'fee', field: 'feePctPer30', min: 0, max: L.maxFactoringFeePct, allowZero: true },
     { param: 'days', field: 'daysOpen', min: 1, max: L.maxDays },
   ],
-  'will-the-money-pay-for-itself': [
+  'alternative-funding-roi-calculator': [
     { param: 'amount', field: 'funding', ...AMOUNT },
     { param: 'months', field: 'termMonths', ...MONTHS },
     { param: 'revenue', field: 'revenue', ...AMOUNT },
@@ -99,7 +99,7 @@ export function parsePrefill(slug: string, params: ParamSource): CalculatorPrefi
   const values: PrefillValues = {}
   const fromFunding = params.get('from') === 'funding'
 
-  if (slug === 'will-the-money-pay-for-itself') {
+  if (slug === 'alternative-funding-roi-calculator') {
     const id = params.get('situation')
     const situation = PAYOFF_SITUATION_IDS.find(s => s === id)
     const example = PAYOFF_SITUATIONS.find(s => s.id === situation)

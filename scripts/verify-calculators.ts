@@ -162,12 +162,13 @@ for (const c of calculators) {
   seen.add(c.id)
   check(`${c.id} title fits with suffix`, c.title.length + ' | Serve Funding'.length <= 70, String(c.title.length))
   check(`${c.id} excerpt length`, c.excerpt.length >= 120 && c.excerpt.length <= 160, String(c.excerpt.length))
-  const words = c.answer.trim().split(/\s+/).length
-  check(`${c.id} answer capsule is 40-75 words`, words >= 40 && words <= 75, String(words))
-  check(`${c.id} has 3-5 reading bullets`, c.howToRead.length >= 3 && c.howToRead.length <= 5)
-  check(`${c.id} has 3-4 FAQs in question form`, c.faqs.length >= 3 && c.faqs.length <= 4 && c.faqs.every(q => q.question.endsWith('?')))
-  check(`${c.id} h1 is a question`, c.h1.endsWith('?'))
-  check(`${c.id} has a worked example`, workedExample(c.id).length > 0)
+  const wc = (t: string) => t.trim().split(/\s+/).length
+  check(`${c.id} answer is one short sentence (8-30 words)`, wc(c.answer) >= 8 && wc(c.answer) <= 30, String(wc(c.answer)))
+  check(`${c.id} has 3 reading bullets of 14 words or fewer`, c.howToRead.length === 3 && c.howToRead.every(b => wc(b) <= 14), c.howToRead.map(wc).join())
+  check(`${c.id} has 3 FAQs in question form, answers 45 words or fewer`, c.faqs.length === 3 && c.faqs.every(q => q.question.endsWith('?') && wc(q.answer) <= 45), c.faqs.map(q => wc(q.answer)).join())
+  check(`${c.id} h1 ends with Calculator and a subheader question exists`, c.h1.endsWith('Calculator') && c.subhead.endsWith('?'))
+  check(`${c.id} has 3 method bullets`, c.method.length === 3)
+  check(`${c.id} has a short worked example`, workedExample(c.id).length > 0 && workedExample(c.id).length <= 2 && wc(workedExample(c.id).join(' ')) <= 60, String(wc(workedExample(c.id).join(' '))))
   for (const text of [...workedExample(c.id), c.answer, ...c.faqs.map(q => q.answer), ...c.method]) {
     check(`${c.id} copy has no NaN or Infinity`, !/NaN|Infinity|undefined/.test(text), text.slice(0, 60))
   }
@@ -187,13 +188,17 @@ check('capsule factor figures (1.35 on $100,000 is $135,000)', near(100000 * 1.3
 
 // Typical bands: well-formed, every default inside them, examples calm and plausible.
 for (const key of Object.keys(RANGES) as RangeKey[]) {
-  const r: { min?: number; max?: number; warnBelow?: number; warnAbove?: number; caption: string } = RANGES[key]
+  const r: { min?: number; max?: number; warnBelow?: number; warnAbove?: number; caption: string; low?: { message: string; linkText?: string }; high?: { message: string; linkText?: string } } = RANGES[key]
   check(`range ${key} has a caption`, r.caption.length > 0)
   if (r.min !== undefined && r.max !== undefined) check(`range ${key} min < max`, r.min < r.max)
+  check(`range ${key} caption is 8 words or fewer`, r.caption.trim().split(/\s+/).length <= 8, r.caption)
+  for (const n of [r.low, r.high]) {
+    if (n) check(`range ${key} note is 20 words or fewer`, `${n.message} ${n.linkText ?? ''}`.trim().split(/\s+/).length <= 20, n.message)
+  }
   if (r.warnBelow !== undefined && r.min !== undefined) check(`range ${key} warnBelow <= min`, r.warnBelow <= r.min)
   if (r.warnAbove !== undefined && r.max !== undefined) check(`range ${key} warnAbove >= max`, r.warnAbove >= r.max)
 }
-check('factoring fee shows no numeric band', RANGES.factoringFee.caption.startsWith('Factors quote this per 30 days') && !('min' in RANGES.factoringFee))
+check('factoring fee shows no numeric band', RANGES.factoringFee.caption.startsWith('Per 30 days or per invoice') && !('min' in RANGES.factoringFee))
 
 const inBand = (name: string, key: RangeKey, raw: string) => {
   if (raw.trim() === '') return
@@ -272,7 +277,8 @@ for (const [i, o] of COMPARE_EXAMPLE.offers.entries()) {
 // ---------------------------------------------------------------------------------------------
 // Will the money pay for itself?
 // ---------------------------------------------------------------------------------------------
-check('pay tool is first on the hub', calculators[0].id === 'will-the-money-pay-for-itself')
+check('pay tool is first on the hub', calculators[0].id === 'alternative-funding-roi-calculator' && calculators[0].h1 === 'Alternative Funding ROI Calculator')
+check('the old ROI slug 301s to the new one', /source: '\/calculators\/will-the-money-pay-for-itself', destination: '\/calculators\/alternative-funding-roi-calculator', permanent: true/.test(readFileSync(new URL('../next.config.ts', import.meta.url), 'utf8')))
 
 const base = { amount: 100000, termMonths: 6, revenue: 250000, margin: 0.2 }
 check('expected profit is revenue x margin', expectedProfit(250000, 0.2) === 50000)
@@ -371,7 +377,7 @@ for (const sit of PAYOFF_SITUATIONS) {
   if (!r) continue
   check(`situation verdicts: ${sit.id}`, r.structures.map(x => x.verdict.level).join() === EXPECTED_LEVELS[sit.id], r.structures.map(x => x.verdict.level).join())
   check(`situation has no range note: ${sit.id}`, rangeNote('payoffTerm', parseNumber(sit.termMonths)) === null && rangeNote('payoffMargin', parseNumber(sit.margin)) === null)
-  check(`situation reads as plain English: ${sit.id}`, sit.label.length > 0 && sit.description.endsWith('.') && !/typical|quote/i.test(sit.label + sit.description))
+  check(`situation reads as plain English, one line: ${sit.id}`, sit.label.length > 0 && sit.description.endsWith('.') && sit.description.trim().split(/\s+/).length <= 14 && !/typical|quote/i.test(sit.label + sit.description))
   check(`situation costs are ordered bank < revenue-based < advance: ${sit.id}`, r.structures[0].cost < r.structures[1].cost && r.structures[1].cost < r.structures[2].cost)
   if (r.structures[2].verdict.level === 'loses') honestCase = true
 }
@@ -403,9 +409,10 @@ const MORTGAGE_TEXT =
 check('mortgage sentence is the owner-approved wording, computed', mortgageSentence() === MORTGAGE_TEXT, mortgageSentence())
 check('long loan rejects unusable input', longLoanTotals(0, 0.05, 360) === null && longLoanTotals(1000, NaN, 360) === null && longLoanTotals(1000, 0.05, 0) === null)
 const loanCalc = calculators.find(c => c.id === 'total-cost-of-a-loan')
-check('loan capsule leads with the mortgage, then the business loan', !!loanCalc && loanCalc.answer.startsWith(MORTGAGE_TEXT) && loanCalc.answer.includes('A business loan works the same way'))
-check('loan worked example opens with the mortgage', workedExample('total-cost-of-a-loan')[0].includes('$966,000') && workedExample('total-cost-of-a-loan')[0].includes('$466,000'))
+check('loan answer is the computed business-loan figures; the mortgage moved to the worked example', !!loanCalc && loanCalc.answer.includes('$119,400') && loanCalc.answer.includes('$19,400') && !loanCalc.answer.includes('mortgage'))
+check('loan worked example is the mortgage', workedExample('total-cost-of-a-loan').join(' ').includes('$966,000') && workedExample('total-cost-of-a-loan').join(' ').includes('$466,000') && workedExample('total-cost-of-a-loan')[0].includes('$966,000'))
 const hubSource = readFileSync(new URL('../src/app/calculators/page.tsx', import.meta.url), 'utf8')
+check('hub paragraph is 45 words or fewer', (mortgageSentence() + ' These calculators do the same for business funding.').split(/\s+/).length <= 45)
 check('hub hero is computed, with no typed borrow/repay line', hubSource.includes('mortgageSentence()') && !/Borrow \$[\d,]+, repay about/.test(hubSource))
 check('no calculator copy types a "borrow ... repay about" headline', !/Borrow \$[\d,]+[^.]*repay about/.test(JSON.stringify(calculators)))
 
@@ -417,13 +424,13 @@ const lo = pf('total-cost-of-a-loan', 'amount=500000&apr=7.25&months=84&fee=1')
 check('prefill loan tool', lo.values.funding === '500000' && lo.values.apr === '7.25' && lo.values.termMonths === '84' && lo.values.feePct === '1', JSON.stringify(lo.values))
 const fa = pf('invoice-factoring-cost', 'invoice=60000&advance=90&fee=1.5&days=60')
 check('prefill factoring tool', fa.values.invoice === '60000' && fa.values.advancePct === '90' && fa.values.feePctPer30 === '1.5' && fa.values.daysOpen === '60', JSON.stringify(fa.values))
-const pa = pf('will-the-money-pay-for-itself', 'amount=90000&months=5&revenue=200000&margin=18')
+const pa = pf('alternative-funding-roi-calculator', 'amount=90000&months=5&revenue=200000&margin=18')
 check('prefill pay tool', pa.values.funding === '90000' && pa.values.termMonths === '5' && pa.values.revenue === '200000' && pa.values.margin === '18' && pa.values.situation === undefined, JSON.stringify(pa.values))
-const ps = pf('will-the-money-pay-for-itself', 'situation=slow-payers')
+const ps = pf('alternative-funding-roi-calculator', 'situation=slow-payers')
 check('prefill situation loads the example', ps.values.situation === 'slow-payers' && ps.values.funding === '80000' && ps.values.termMonths === '3' && ps.values.revenue === '120000' && ps.values.margin === '15')
-const pso = pf('will-the-money-pay-for-itself', 'situation=growth&amount=50000')
+const pso = pf('alternative-funding-roi-calculator', 'situation=growth&amount=50000')
 check('prefill situation then numeric params override', pso.values.situation === 'growth' && pso.values.funding === '50000' && pso.values.margin === '20')
-for (const id of PAYOFF_SITUATION_IDS) check(`prefill accepts situation ${id}`, pf('will-the-money-pay-for-itself', `situation=${id}`).values.situation === id)
+for (const id of PAYOFF_SITUATION_IDS) check(`prefill accepts situation ${id}`, pf('alternative-funding-roi-calculator', `situation=${id}`).values.situation === id)
 check('prefill compare tool reads revenue only', JSON.stringify(pf('compare-offers', 'revenue=90000&amount=5&factor=1.3').values) === JSON.stringify({ revenue: '90000' }))
 for (const f of ['daily', 'weekly', 'monthly']) check(`prefill freq ${f}`, pf('factor-rate-to-apr', `freq=${f}`).values.freq === f)
 
@@ -431,16 +438,16 @@ const clamped = pf('factor-rate-to-apr', 'amount=99999999999999&factor=9&months=
 check('prefill clamps to field bounds', clamped.values.funding === '10000000000' && clamped.values.factor === '2.5' && clamped.values.termMonths === '120' && clamped.values.feePct === '30' && clamped.values.revenue === '10000000000', JSON.stringify(clamped.values))
 check('prefill clamps small values up', pf('factor-rate-to-apr', 'factor=0.4&months=0.2').values.factor === '1' && pf('factor-rate-to-apr', 'months=0.2').values.termMonths === '1')
 check('prefill clamps percents', pf('invoice-factoring-cost', 'advance=250&days=9999&fee=50').values.advancePct === '100' && pf('invoice-factoring-cost', 'days=9999').values.daysOpen === '365' && pf('invoice-factoring-cost', 'fee=50').values.feePctPer30 === '20')
-check('prefill margin clamps to 100', pf('will-the-money-pay-for-itself', 'margin=250').values.margin === '100')
+check('prefill margin clamps to 100', pf('alternative-funding-roi-calculator', 'margin=250').values.margin === '100')
 check('prefill zero fee and zero margin apply, zero amount does not',
-  pf('factor-rate-to-apr', 'fee=0').values.feePct === '0' && pf('will-the-money-pay-for-itself', 'margin=0').values.margin === '0' && pf('factor-rate-to-apr', 'amount=0').values.funding === undefined)
+  pf('factor-rate-to-apr', 'fee=0').values.feePct === '0' && pf('alternative-funding-roi-calculator', 'margin=0').values.margin === '0' && pf('factor-rate-to-apr', 'amount=0').values.funding === undefined)
 const hostileQs = [
   'amount=-5&factor=abc', 'amount=1e9', 'amount=Infinity&factor=NaN', 'amount=%3Cscript%3E&factor=1.3%20OR%201%3D1', 'amount=12abc', 'amount=&factor=&months=',
   'amount=1,000', 'amount=$5000', 'amount=0x10', 'amount=--5', 'amount=5.&factor=.5', 'freq=hourly&amount=', 'freq=DAILY', 'freq=daily%20', 'freq[]=daily',
   'amount=' + '9'.repeat(40), 'amount=1&amount=-1', '__proto__=x&constructor=y&toString=z', 'situation=__proto__', 'situation=BIG-ORDER', 'situation=nope&margin=-3',
 ]
 for (const qs of hostileQs) {
-  for (const slug of ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'will-the-money-pay-for-itself', 'compare-offers']) {
+  for (const slug of ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'alternative-funding-roi-calculator', 'compare-offers']) {
     const v = pf(slug, qs).values
     const bad = Object.entries(v).filter(([k, x]) => k !== 'freq' && k !== 'situation' && !(typeof x === 'string' && /^\d+(\.\d+)?$/.test(x) && Number(x) >= 0 && Number.isFinite(Number(x))))
     check(`hostile query is safe: ${slug} ?${qs.slice(0, 40)}`, bad.length === 0 && (v.freq === undefined || ['daily', 'weekly', 'monthly'].includes(v.freq)) && (v.situation === undefined || (PAYOFF_SITUATION_IDS as readonly string[]).includes(v.situation)), JSON.stringify(v))
@@ -449,7 +456,7 @@ for (const qs of hostileQs) {
 check('hostile amount=-5 and factor=abc are both ignored', Object.keys(pf('factor-rate-to-apr', 'amount=-5&factor=abc').values).length === 0)
 check('unknown params and other tools\' params are ignored', Object.keys(pf('total-cost-of-a-loan', 'utm_source=x&foo=1&factor=1.3&freq=daily&invoice=5').values).length === 0)
 check('unknown slug yields nothing', Object.keys(pf('nope', 'amount=5').values).length === 0)
-check('from=funding sets the note flag on every tool', ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'will-the-money-pay-for-itself', 'compare-offers'].every(slug => pf(slug, 'from=funding').fromFunding))
+check('from=funding sets the note flag on every tool', ['factor-rate-to-apr', 'total-cost-of-a-loan', 'invoice-factoring-cost', 'alternative-funding-roi-calculator', 'compare-offers'].every(slug => pf(slug, 'from=funding').fromFunding))
 check('from=anything else does not', !pf('compare-offers', 'from=Funding').fromFunding && !pf('compare-offers', 'from=blog').fromFunding && !pf('compare-offers', '').fromFunding)
 check('funding note wording', FUNDING_NOTE === "Starting from example numbers based on the funding story you were reading. They are illustrative, not that client's terms. Change anything.")
 check('prefill output is deterministic and never mutates defaults', JSON.stringify(pf('factor-rate-to-apr', 'amount=5')) === JSON.stringify(pf('factor-rate-to-apr', 'amount=5')))

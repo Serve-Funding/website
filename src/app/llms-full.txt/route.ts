@@ -226,7 +226,7 @@ function renderGlossary(): string {
 
 function renderCalculators(): string {
   const items = calculators.map(c => `- ${c.name}: ${SITE}/calculators/${c.id}. ${c.blurb}`).join('\n')
-  return `## Calculators\n\nFree educational calculators for the real cost of business funding and whether the money will pay for itself. Estimates only; they quote no lender's or Serve Funding's pricing. Hub: ${SITE}/calculators\n\n${items}\n`
+  return `## Calculators\n\nFree educational calculators for the real cost of business funding, plus an ROI calculator for whether the money will pay for itself. Estimates only; they quote no lender's or Serve Funding's pricing. Hub: ${SITE}/calculators\n\n${items}\n`
 }
 
 function buildLlmsFull(): string {

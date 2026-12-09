@@ -43,14 +43,10 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
     return { input, problem, result: problem ? null : priceOffer(input) }
   })
   const badges = offerBadges(checked.map(c => c.result))
-  const validCount = checked.filter(c => c.result).length
   const biggest = Math.max(0, ...checked.map(c => (c.result ? c.result.funding : 0)))
 
   return (
     <div>
-      <p className="mb-5 max-w-3xl text-base leading-relaxed text-gray-800">
-        Enter up to three offers you have received. Choose how each one is quoted, and we convert them all to the same measures: the real yearly rate, total cost, cash you receive and payments as a share of your revenue.
-      </p>
       <div className="mb-6">
         <ExampleChips
           examples={[
@@ -76,7 +72,7 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
             touch()
             setRevenue(v)
           }}
-          hint={`Your average revenue per month, before expenses. We flag any offer whose payments take more than ${REVENUE_WARNING * 100}% of it.`}
+          hint={`We flag payments above ${REVENUE_WARNING * 100}% of it.`}
         />
       </div>
 
@@ -87,10 +83,9 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
           const rateLabel = o.pricing === 'factor' ? 'Factor rate' : 'Yearly rate (APR)'
           return (
             <section key={id} aria-labelledby={`${id}-title`} className="rounded-2xl border border-gray-200 p-5">
-              <h3 id={`${id}-title`} className="text-lg font-semibold text-[#323b1e]">
+              <h3 id={`${id}-title`} className="mb-4 text-lg font-semibold text-[#323b1e]">
                 Offer {NAMES[i]}
               </h3>
-              <p className="mb-4 mt-1 text-xs text-gray-600">Enter the offer exactly as the funder quoted it.</p>
               <div className="space-y-4">
                 <Segmented
                   name={`${id}-pricing`}
@@ -102,11 +97,11 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
                   ]}
                   onChange={pricing => update(i, { pricing, rate: pricing === 'factor' ? '1.30' : '20' })}
                 />
-                <NumberField id={`${id}-rate`} label={rateLabel} suffix={o.pricing === 'apr' ? '%' : undefined} range={o.pricing === 'factor' ? 'factor' : 'loanApr'} value={o.rate} onChange={rate => update(i, { rate })} hint={o.pricing === 'factor' ? 'The multiplier on the quote, for example 1.30.' : 'The yearly interest rate on the quote.'} />
-                <NumberField id={`${id}-funding`} label="Amount" prefix="$" value={o.funding} onChange={funding => update(i, { funding })} hint="The amount funded, before any upfront fee." />
-                <NumberField id={`${id}-term`} label="Term in months" range={o.pricing === 'factor' ? 'factorTerm' : 'loanTerm'} value={o.termMonths} onChange={termMonths => update(i, { termMonths })} hint="How long until it is fully repaid." />
+                <NumberField id={`${id}-rate`} label={rateLabel} suffix={o.pricing === 'apr' ? '%' : undefined} range={o.pricing === 'factor' ? 'factor' : 'loanApr'} value={o.rate} onChange={rate => update(i, { rate })} />
+                <NumberField id={`${id}-funding`} label="Amount" prefix="$" value={o.funding} onChange={funding => update(i, { funding })} />
+                <NumberField id={`${id}-term`} label="Term in months" range={o.pricing === 'factor' ? 'factorTerm' : 'loanTerm'} value={o.termMonths} onChange={termMonths => update(i, { termMonths })} />
                 <FrequencyField name={`${id}-freq`} value={o.freq} onChange={freq => update(i, { freq })} />
-                <NumberField id={`${id}-fee`} label="Upfront fee (optional)" suffix="%" range="fee" value={o.feePct} onChange={feePct => update(i, { feePct })} hint="Origination or other fee taken from the amount." />
+                <NumberField id={`${id}-fee`} label="Upfront fee (optional)" suffix="%" range="fee" value={o.feePct} onChange={feePct => update(i, { feePct })} />
               </div>
 
               <div aria-live="polite" className="mt-5 space-y-3 border-t border-gray-200 pt-5">
@@ -125,7 +120,7 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
                     )}
                     {result.pctOfRevenue !== null && result.pctOfRevenue > REVENUE_WARNING && (
                       <p role="alert" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                        Payments would take {formatPct(result.pctOfRevenue)} of your monthly revenue, more than {REVENUE_WARNING * 100}%. Check that your cash flow can carry that.
+                        Payments take {formatPct(result.pctOfRevenue)} of monthly revenue, above {REVENUE_WARNING * 100}%. Check your cash flow.
                       </p>
                     )}
                     <dl className="grid gap-2">
@@ -176,12 +171,6 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
             Add a third offer
           </Button>
         </div>
-      )}
-
-      {validCount >= 2 && (
-        <p className="mt-6 rounded-xl bg-gray-50 px-4 py-3 text-sm leading-relaxed text-gray-800">
-          The offer that is cheapest per year is not always the one that costs the fewest dollars. A short, expensive-looking offer can cost less in total than a long, cheap-looking one. Speed, how the payments are taken, and what happens if you repay early matter too, and none of them show up in a rate.
-        </p>
       )}
 
       <div className="mt-6">

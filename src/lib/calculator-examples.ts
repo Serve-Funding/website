@@ -4,12 +4,9 @@ import {
   MORTGAGE,
   formatPct,
   formatMoneyThousands,
-  factorRateSentence,
-  factoringSentence,
   formatApr,
   formatMoney,
   formatMoneyCents,
-  loanSentence,
   parseNumber,
   priceFactoring,
   priceOffer,
@@ -37,7 +34,7 @@ export function offerInputFromFields(f: CompareOfferDefaults, monthlyRevenue?: n
   }
 }
 
-/** Worked-example paragraphs, computed from the same library and defaults the calculators start with. */
+/** Worked example: two short sentences, computed from the same library and defaults the calculators start with. */
 export function workedExample(slug: string): string[] {
   switch (slug) {
     case 'factor-rate-to-apr': {
@@ -50,11 +47,11 @@ export function workedExample(slug: string): string[] {
       })
       if (!r) return []
       return [
-        `Take a ${formatMoney(r.funding)} advance at a ${d.factor} factor rate, repaid daily over ${d.termMonths} months. That is ${r.payments} payments of ${formatMoneyCents(r.payment)}.`,
-        factorRateSentence(r),
+        `A ${formatMoney(r.funding)} advance at a ${d.factor} factor, repaid daily over ${d.termMonths} months, means ${r.payments} payments of ${formatMoneyCents(r.payment)}.`,
+        `You repay ${formatMoney(r.payback)}, so the cost is ${formatMoney(r.cost)}, about ${formatApr(r.apr)} a year.`,
       ]
     }
-    case 'will-the-money-pay-for-itself': {
+    case 'alternative-funding-roi-calculator': {
       const d = PAYOFF_DEFAULTS
       const input = {
         amount: parseNumber(d.amount),
@@ -63,30 +60,19 @@ export function workedExample(slug: string): string[] {
         margin: parseNumber(d.margin) / 100,
       }
       const r = evaluatePayoff(input)
-      const slow = evaluatePayoff(input, 'lower-revenue')
-      if (!r || !slow) return []
+      if (!r) return []
       const [bank, , advance] = r.structures
-      const slowAdvance = slow.structures[2]
       return [
-        `A manufacturer has a purchase order. It needs ${formatMoney(input.amount)} for ${d.termMonths} months to build it, and the order brings in ${formatMoney(input.revenue)} at a ${d.margin}% margin, so about ${formatMoney(r.profit)} of profit before financing.`,
-        `A ${bank.label.toLowerCase()} would cost about ${formatMoney(bank.cost)} over those months, which leaves ${formatMoney(bank.netGain)}. A ${advance.label.toLowerCase()} would cost ${formatMoney(advance.cost)}, which leaves ${formatMoney(advance.netGain)}. The money pays for itself either way, but the cash advance needs ${formatPct(advance.breakEvenMargin, 0)} margin just to break even.`,
-        `Now pressure-test it. If the customer takes 20% less, profit falls to ${formatMoney(slow.profit)} and the cash advance leaves ${formatMoney(slowAdvance.netGain)}. That is why the tool lets you try what goes wrong before you decide.`,
+        `A manufacturer needs ${formatMoney(input.amount)} for ${d.termMonths} months to fill a ${formatMoney(input.revenue)} order at ${d.margin}% margin: about ${formatMoney(r.profit)} of profit.`,
+        `A ${bank.label.toLowerCase()} leaves ${formatMoney(bank.netGain)}; a ${advance.label.toLowerCase()} leaves ${formatMoney(advance.netGain)} and needs ${formatPct(advance.breakEvenMargin, 0)} margin to break even.`,
       ]
     }
     case 'total-cost-of-a-loan': {
-      const d = LOAN_DEFAULTS
-      const r = priceOffer({
-        funding: parseNumber(d.funding),
-        apr: parseNumber(d.apr) / 100,
-        termMonths: parseNumber(d.termMonths),
-        freq: 'monthly',
-      })
       const house = longLoanTotals(MORTGAGE.principal, MORTGAGE.apr, MORTGAGE.years * 12)
-      if (!r || !house) return []
+      if (!house) return []
       return [
-        `A house is the familiar case. Take a ${formatMoney(MORTGAGE.principal)} mortgage at ${MORTGAGE.apr * 100}% over ${MORTGAGE.years} years. The payment is ${formatMoneyCents(house.payment)} a month, and you pay back about ${formatMoneyThousands(house.payback)}. The extra, about ${formatMoneyThousands(house.cost)}, is the cost of the money.`,
-        `A business loan works the same way. Take a ${formatMoney(r.funding)} loan at ${d.apr}% over ${d.termMonths} months. The payment is ${formatMoneyCents(r.payment)} a month.`,
-        loanSentence(r),
+        `A ${formatMoney(MORTGAGE.principal)} mortgage at ${MORTGAGE.apr * 100}% over ${MORTGAGE.years} years is ${formatMoneyCents(house.payment)} a month and repays about ${formatMoneyThousands(house.payback)}.`,
+        `The extra, about ${formatMoneyThousands(house.cost)}, is the cost of the money. A business loan works the same way.`,
       ]
     }
     case 'compare-offers': {
@@ -95,18 +81,17 @@ export function workedExample(slug: string): string[] {
       if (priced.some(p => !p.r)) return []
       const describe = ({ o, r }: (typeof priced)[number], label: string) => {
         const res = r!
-        const pricing = o.pricing === 'factor' ? `a ${o.rate} factor rate` : `${o.rate}% APR`
-        return `${label} is ${formatMoney(res.funding)} at ${pricing} over ${o.termMonths} months, paid ${FREQUENCY_LABEL[o.freq].adjective}. You repay ${formatMoney(res.payback)}, which is ${formatMoney(res.cost)} of cost and about ${formatApr(res.apr)} a year.`
+        const pricing = o.pricing === 'factor' ? `a ${o.rate} factor` : `${o.rate}% APR`
+        return `${label} (${pricing}, ${o.termMonths} months) costs ${formatMoney(res.cost)}, about ${formatApr(res.apr)} a year`
       }
       const [a, b] = priced
       const cheaperYear = a.r!.apr < b.r!.apr ? 'A' : 'B'
       const fewerDollars = a.r!.cost < b.r!.cost ? 'A' : 'B'
       return [
-        describe(a, 'Offer A'),
-        describe(b, 'Offer B'),
+        `On ${formatMoney(a.r!.funding)}: ${describe(a, 'Offer A')}; ${describe(b, 'Offer B')}.`,
         cheaperYear === fewerDollars
           ? `Offer ${cheaperYear} is cheaper on both measures.`
-          : `Offer ${cheaperYear} has the lower yearly rate, but Offer ${fewerDollars} costs fewer dollars in total. Both numbers matter, and so does how each one fits your cash flow.`,
+          : `Offer ${cheaperYear} has the lower yearly rate, but Offer ${fewerDollars} costs fewer dollars in total.`,
       ]
     }
     case 'invoice-factoring-cost': {
@@ -120,8 +105,8 @@ export function workedExample(slug: string): string[] {
       })
       if (!r) return []
       return [
-        `Take a ${formatMoney(r.invoice)} invoice with an ${d.advancePct}% advance and a ${d.feePctPer30}% fee for every 30 days it stays open. Your customer pays in ${d.daysOpen} days.`,
-        factoringSentence(r, days),
+        `A ${formatMoney(r.invoice)} invoice with an ${d.advancePct}% advance and a ${d.feePctPer30}% fee per 30 days, paid in ${d.daysOpen} days, advances ${formatMoney(r.advance)} today.`,
+        `The fee is ${formatMoney(r.fee)}, the rebate ${formatMoney(r.rebate)}, and the fee works out to about ${formatApr(r.apr)} a year.`,
       ]
     }
     default:

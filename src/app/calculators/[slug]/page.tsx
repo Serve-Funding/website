@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Section, Container, Heading, Text, FadeIn } from '@/components/ui'
+import { Section, Container, Heading, FadeIn } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getFAQPageSchema, getWebPageSchema } from '@/lib/schema-generators'
@@ -86,11 +86,12 @@ export default async function CalculatorPage({ params }: Props) {
       <Section className="pt-5! pb-2! bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-5xl mx-auto">
-            <Heading size="h1" className="mb-3! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
+            <Heading size="h1" className="mb-1! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
               {c.h1}
             </Heading>
+            <p className="mb-3 text-base font-semibold text-gray-600">{c.subhead}</p>
             <p
-              className="speakable border-l-4 py-1 pl-5 text-base leading-relaxed text-gray-800 md:text-lg"
+              className="speakable border-l-4 py-1 pl-5 text-base leading-relaxed text-gray-800"
               style={{ borderColor: COLORS.tertiary }}
             >
               {c.answer}
@@ -109,41 +110,34 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Section className="py-5! bg-white">
         <Container>
-          <div className="max-w-4xl mx-auto space-y-8">
-            <div>
-              <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
-                How to read the result
-              </Heading>
-              <ul className="list-disc space-y-2 pl-6 text-gray-800">
-                {c.howToRead.map(item => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+          <div className="mx-auto max-w-5xl">
+            <div className="grid gap-8 md:grid-cols-2">
+              <div>
+                <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">How to read the result</h2>
+                <ul className="list-disc space-y-1.5 pl-6 text-gray-800">
+                  {c.howToRead.map(item => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {example.length > 0 && (
+                <div>
+                  <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">A worked example</h2>
+                  <p className="text-gray-800">{example.join(' ')}</p>
+                </div>
+              )}
             </div>
 
-            {example.length > 0 && (
-              <div>
-                <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
-                  A worked example
-                </Heading>
-                <div className="space-y-3 text-gray-800">
-                  {example.map(p => (
-                    <Text key={p}>{p}</Text>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div>
-              <Heading size="h2" className="mb-3! mt-0! text-[#323b1e]">
-                Method and limits
-              </Heading>
-              <ul className="list-disc space-y-2 pl-6 text-sm text-gray-700">
+            <details className="mt-6 rounded-md border border-gray-200 px-4 py-2">
+              <summary className="cursor-pointer text-sm font-semibold text-[#323b1e]">How we calculate</summary>
+              <ul className="mt-2 list-disc space-y-1.5 pb-1 pl-5 text-sm text-gray-700">
                 {c.method.map(m => (
                   <li key={m}>{m}</li>
                 ))}
               </ul>
-            </div>
+            </details>
+            <p className="mt-3 text-sm text-gray-600">Estimates for learning. Not an offer or advice.</p>
           </div>
         </Container>
       </Section>

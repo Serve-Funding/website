@@ -104,7 +104,7 @@ export type PayoffSituationId = (typeof PAYOFF_SITUATION_IDS)[number]
 export interface PayoffSituation {
   id: PayoffSituationId
   label: string
-  /** One plain sentence, shown after "Example:". */
+  /** One line, 14 words or fewer. */
   description: string
   amount: string
   termMonths: string
@@ -113,13 +113,13 @@ export interface PayoffSituation {
   margin: string
 }
 
-/** "What is the money for?" chips. Each loads an editable example, never a quote. */
+/** Situation chips. Each loads an editable example, never a quote. */
 export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   {
     id: 'big-order',
     label: 'A big order',
     description:
-      'A manufacturer has a purchase order from a large customer and needs money to buy materials and build it before the customer pays.',
+      'A manufacturer buys materials to build a large customer order before payment.',
     amount: '100000',
     termMonths: '6',
     revenue: '250000',
@@ -128,7 +128,7 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   {
     id: 'inventory',
     label: 'Seasonal inventory',
-    description: 'A retailer buys inventory ahead of its busy season and sells it through over the following months.',
+    description: 'A retailer buys inventory ahead of its busy season and sells through it.',
     amount: '60000',
     termMonths: '6',
     revenue: '150000',
@@ -136,8 +136,8 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   },
   {
     id: 'equipment',
-    label: 'Equipment that adds capacity',
-    description: 'A business buys a machine that lets it take on more work than it can handle today.',
+    label: 'Equipment',
+    description: 'A business buys a machine that lets it take on more work.',
     amount: '120000',
     termMonths: '24',
     revenue: '200000',
@@ -145,9 +145,9 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   },
   {
     id: 'slow-payers',
-    label: 'Slow-paying customers (a cash gap)',
+    label: 'Slow payers',
     description:
-      'A contractor waits 60 to 90 days on a general contractor to be paid, and needs money for payroll and materials in the meantime.',
+      'A contractor covers payroll and materials while waiting 60 to 90 days for payment.',
     amount: '80000',
     termMonths: '3',
     revenue: '120000',
@@ -155,8 +155,8 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   },
   {
     id: 'growth',
-    label: 'A hiring or growth push',
-    description: 'A business hires a sales team or opens a new channel, and expects the new revenue to build over a year.',
+    label: 'Growth push',
+    description: 'A business hires a sales team and expects new revenue over a year.',
     amount: '75000',
     termMonths: '12',
     revenue: '150000',
@@ -164,8 +164,8 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
   },
   {
     id: 'acquisition',
-    label: 'Buying a business or location',
-    description: 'An owner buys a competitor or a second location, and counts the revenue it brings over the next two years.',
+    label: 'Acquisition',
+    description: 'An owner buys a competitor or second location and counts its revenue.',
     amount: '250000',
     termMonths: '24',
     revenue: '600000',
