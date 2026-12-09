@@ -10,7 +10,7 @@ import { FactoringCalculator } from './factoring-calculator'
 import { PayoffCalculator } from './payoff-calculator'
 
 const TOOLS: Record<string, (props: { prefill?: CalculatorPrefill }) => React.JSX.Element> = {
-  'will-the-money-pay-for-itself': PayoffCalculator,
+  'alternative-funding-roi-calculator': PayoffCalculator,
   'factor-rate-to-apr': FactorRateCalculator,
   'total-cost-of-a-loan': LoanCostCalculator,
   'compare-offers': CompareOffersCalculator,

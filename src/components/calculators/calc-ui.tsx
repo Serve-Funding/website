@@ -6,8 +6,8 @@ import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { COLORS } from '@/lib/colors'
 import { trackEvent } from '@/lib/tracking'
-import { discoverHref, formatMoney, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
-import { EXAMPLES_DISCLAIMER, RANGES, rangeNote, type RangeKey, type RangeNote } from '@/data/calculator-ranges'
+import { discoverHref, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
+import { RANGES, rangeNote, type RangeKey, type RangeNote } from '@/data/calculator-ranges'
 
 /** Fires `calculator_used` once per page load, on the first input change. Carries the slug only. */
 export function useCalculatorUsage(slug: string) {
@@ -205,33 +205,41 @@ export function FrequencyField({ name, value, onChange }: { name: string; value:
 
 interface ExampleChipsProps {
   examples: ReadonlyArray<{ label: string; onSelect: () => void }>
+  /** Small inline label before the chips, for example "Example:". */
   title?: string
   /** Label of the chip that is currently loaded, if any. */
   activeLabel?: string
 }
 
-/** "Start from an example" chips: each loads a whole realistic scenario. */
-export function ExampleChips({ examples, title = 'Start from an example', activeLabel }: ExampleChipsProps) {
+/** A row of chips: each loads a whole realistic scenario. */
+export function ExampleChips({ examples, title, activeLabel }: ExampleChipsProps) {
   return (
-    <div>
-      <p className="mb-2 text-xs font-semibold text-gray-600">{title}</p>
-      <div className="flex flex-wrap gap-2">
-        {examples.map(e => (
-          <button
-            key={e.label}
-            type="button"
-            onClick={e.onSelect}
-            aria-pressed={activeLabel === undefined ? undefined : activeLabel === e.label}
-            className={`rounded-md border px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d] ${
-              activeLabel === e.label ? 'border-[#65773d] bg-[#eef1e3]' : 'border-gray-300 bg-white'
-            }`}
-          >
-            {e.label}
-          </button>
-        ))}
-      </div>
-      <p className="mt-2 text-xs text-gray-600">{EXAMPLES_DISCLAIMER}</p>
+    <div className="flex flex-wrap items-center gap-2">
+      {title && <span className="text-xs font-semibold text-gray-600">{title}</span>}
+      {examples.map(e => (
+        <button
+          key={e.label}
+          type="button"
+          onClick={e.onSelect}
+          aria-pressed={activeLabel === undefined ? undefined : activeLabel === e.label}
+          className={`rounded-md border px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d] ${
+            activeLabel === e.label ? 'border-[#65773d] bg-[#eef1e3]' : 'border-gray-300 bg-white'
+          }`}
+        >
+          {e.label}
+        </button>
+      ))}
     </div>
+  )
+}
+
+/** A labelled group of inputs inside a tool card: a short plain title over a flat bordered box. */
+export function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section aria-label={title} className="rounded-xl border border-gray-200 p-4">
+      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#323b1e]">{title}</h3>
+      <div className="space-y-4">{children}</div>
+    </section>
   )
 }
 
@@ -242,14 +250,6 @@ export function Stat({ label, value, sub, strong }: { label: string; value: Reac
       <dd className={`mt-1 font-bold text-[#323b1e] ${strong ? 'text-3xl' : 'text-2xl'}`}>{value}</dd>
       {sub && <dd className="mt-0.5 text-sm text-gray-600">{sub}</dd>}
     </div>
-  )
-}
-
-export function Summary({ children }: { children: ReactNode }) {
-  return (
-    <p className="rounded-xl border-l-4 px-4 py-3 text-base leading-relaxed text-gray-800" style={{ borderColor: COLORS.tertiary, backgroundColor: COLORS.background }}>
-      {children}
-    </p>
   )
 }
 
@@ -290,11 +290,11 @@ export function CostBar({ received, cost, receivedLabel }: { received: number; c
   )
 }
 
-/** A short, honest strip under the results for someone holding a real offer. No fees, no promises. */
+/** A short strip under the results for someone holding a real offer. No fees, no promises. */
 export function OfferInHand({ slug }: { slug: string }) {
   return (
     <div className="rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700">
-      <span className="font-semibold text-[#323b1e]">Offer in hand?</span> Numbers look off, or too good? Send us the offer and we will tell you what we see.{' '}
+      <span className="font-semibold text-[#323b1e]">Offer in hand?</span> Send it over and we will tell you what we see.{' '}
       <Link
         href={discoverHref(slug, null)}
         onClick={() => trackEvent('calculator_cta_click', { slug, placement: 'offer_in_hand' })}
@@ -306,33 +306,12 @@ export function OfferInHand({ slug }: { slug: string }) {
   )
 }
 
-/** Profit and cost as two flat bars on one shared scale, so the comparison reads at a glance. */
-export function ProfitCostBars({ profit, cost, scale, label }: { profit: number; cost: number; scale: number; label: string }) {
-  const width = (v: number) => `${scale > 0 ? Math.max(0, Math.min(100, (v / scale) * 100)) : 0}%`
-  return (
-    <div role="img" aria-label={label} className="space-y-1.5">
-      {[
-        { name: 'Expected profit', value: profit, color: COLORS.primary },
-        { name: 'Cost of the money', value: cost, color: COLORS.tertiary },
-      ].map(b => (
-        <div key={b.name} className="flex items-center gap-3 text-xs text-gray-700">
-          <span className="w-28 shrink-0">{b.name}</span>
-          <div className="h-3 flex-1 rounded-sm" style={{ backgroundColor: COLORS.gray }}>
-            <div className="h-3 rounded-sm" style={{ width: width(b.value), backgroundColor: b.color }} />
-          </div>
-          <span className="w-20 shrink-0 text-right font-semibold tabular-nums text-gray-800">{formatMoney(b.value)}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 /** The one call to action on a tool page. The Discover link carries the amount bucket when there is one. */
 export function CalculatorCta({
   slug,
   amount,
-  title = 'Weighing an offer and want a second set of eyes?',
-  text = 'Tell us what you are looking at. A short conversation, no obligation.',
+  title = 'Want a second set of eyes?',
+  text = 'A short conversation, no obligation.',
 }: {
   slug: string
   amount: number | null
@@ -354,6 +333,20 @@ export function CalculatorCta({
       </Link>
     </div>
   )
+}
+
+const CHIP_TONE = {
+  room: 'bg-[#eef1e3] text-[#323b1e]',
+  tight: 'bg-amber-50 text-amber-900',
+  barely: 'bg-amber-50 text-amber-900',
+  loses: 'bg-red-50 text-red-800',
+} as const
+
+const CHIP_LABEL = { room: 'Pays for itself', tight: 'Tight', barely: 'Barely', loses: 'Loses money' } as const
+
+/** A short verdict chip: the colour backs up the words, it never carries them alone. */
+export function VerdictChip({ level }: { level: keyof typeof CHIP_TONE }) {
+  return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${CHIP_TONE[level]}`}>{CHIP_LABEL[level]}</span>
 }
 
 export { FREQUENCY_LABEL }

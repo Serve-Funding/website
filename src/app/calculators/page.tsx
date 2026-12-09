@@ -46,15 +46,13 @@ export default function CalculatorsIndexPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-3xl mx-auto text-center">
-            <Heading size="h1" className="mb-4 text-[#323b1e]">
-              What does the money really cost?
+            <Heading size="h1" className="mb-2 text-[#323b1e]">
+              Serve Funding Calculators
             </Heading>
-            <Text size="2xl" className="text-gray-700 mb-3">
+            <p className="mb-3 text-lg font-semibold text-gray-600">What does money really cost?</p>
+            <p className="text-sm leading-relaxed text-gray-700">
               {mortgageSentence()} These calculators do the same for business funding.
-            </Text>
-            <Text className="text-gray-600">
-              The point is a decision, not just a price: will the money earn more than it costs? These tools lay a funding offer out like a mortgage statement and set it against what you expect to make. They are for learning, and they do not quote any lender&apos;s or Serve Funding&apos;s pricing.
-            </Text>
+            </p>
           </FadeIn>
         </Container>
       </Section>

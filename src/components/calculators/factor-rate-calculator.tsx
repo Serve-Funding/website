@@ -5,7 +5,6 @@ import { FACTOR_DEFAULTS, FACTOR_EXAMPLES, type FactorExample } from '@/lib/calc
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import {
   checkOffer,
-  factorRateSentence,
   formatApr,
   formatCentsPerDollar,
   formatMoney,
@@ -17,7 +16,7 @@ import {
   type Frequency,
   type OfferInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'factor-rate-to-apr'
 const TABLE_TERMS = [3, 6, 12]
@@ -77,11 +76,11 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
         <div className="space-y-5">
           <ExampleChips examples={FACTOR_EXAMPLES.map(e => ({ label: e.label, onSelect: () => load(e) }))} />
           <NumberField id="fr-funding" label="Advance amount" prefix="$" value={funding} onChange={on(setFunding)} />
-          <NumberField id="fr-factor" label="Factor rate" range="factor" value={factor} onChange={on(setFactor)} hint="For example 1.35 means you repay $1.35 for every $1.00 advanced." />
+          <NumberField id="fr-factor" label="Factor rate" range="factor" value={factor} onChange={on(setFactor)} />
           <NumberField id="fr-term" label="Term in months" range="factorTerm" value={termMonths} onChange={on(setTermMonths)} />
           <FrequencyField name="fr-freq" value={freq} onChange={on(setFreq)} />
-          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} hint="Taken out of the advance before the cash reaches you." />
-          <NumberField id="fr-revenue" label="Monthly revenue (optional)" prefix="$" value={revenue} onChange={on(setRevenue)} hint="Adds what share of your revenue the payments take." />
+          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} />
+          <NumberField id="fr-revenue" label="Monthly revenue (optional)" prefix="$" value={revenue} onChange={on(setRevenue)} hint="Shows payments as a share of revenue." />
         </div>
 
         <div aria-live="polite" className="space-y-4">
@@ -89,19 +88,18 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
             <Notice>{problem}</Notice>
           ) : (
             <>
-              <Summary>{factorRateSentence(result)}</Summary>
               <dl className="grid gap-3 sm:grid-cols-2">
                 <Stat label="Cash you receive" value={formatMoney(result.net)} />
                 <Stat label="Total you repay" value={formatMoney(result.payback)} />
                 <Stat label="Cost of the money" value={formatMoney(result.cost)} sub={`${formatCentsPerDollar(result.centsPerDollar)} per dollar received`} />
-                <Stat label="Estimated APR" value={formatApr(result.apr)} sub="Yearly rate on the money you hold" />
+                <Stat label="Estimated APR" value={formatApr(result.apr)} />
                 <Stat
                   label={`${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`}
                   value={formatMoneyCents(result.payment)}
                   sub={`${result.payments.toLocaleString('en-US')} payments`}
                 />
                 {result.pctOfRevenue !== null && (
-                  <Stat label="Payments as share of revenue" value={formatPct(result.pctOfRevenue, 1)} sub="Of your monthly revenue" />
+                  <Stat label="Share of monthly revenue" value={formatPct(result.pctOfRevenue, 1)} />
                 )}
               </dl>
               <OfferInHand slug={SLUG} />
@@ -112,9 +110,9 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
 
       {table && (
         <div className="mt-10">
-          <h3 className="mb-1 text-xl font-semibold text-[#323b1e]">Same factor rate, very different yearly rates</h3>
+          <h3 className="mb-1 text-xl font-semibold text-[#323b1e]">Same factor, different yearly rates</h3>
           <p className="mb-3 text-sm text-gray-600">
-            Estimated APR for the same advance and a {parseNumber(factor).toFixed(2)} factor. Only the timing changes.
+            Estimated APR at a {parseNumber(factor).toFixed(2)} factor. Only the timing changes.
           </p>
           <div className="overflow-x-auto rounded-xl border border-gray-200">
             <table className="w-full text-left text-sm">

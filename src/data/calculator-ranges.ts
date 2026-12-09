@@ -29,8 +29,8 @@ export const RANGES = {
     max: 1.5,
     warnBelow: 1.1,
     warnAbove: 1.6,
-    low: { message: 'A factor below 1.10 is unusual. Check it is not quoted per month or on a much longer term.' },
-    high: { message: 'A factor above 1.60 is unusual. Check the figure, and look at the yearly rate before you decide.' },
+    low: { message: 'A factor below 1.10 is unusual. Check it is not a monthly or longer-term figure.' },
+    high: { message: 'A factor above 1.60 is unusual. Check the figure and the yearly rate.' },
   },
   factorTerm: {
     caption: 'Typical: 3 to 18 months',
@@ -38,25 +38,25 @@ export const RANGES = {
     max: 18,
     warnBelow: 2,
     warnAbove: 24,
-    low: { message: 'A term under 2 months is very short for this kind of product. Check you entered months, not weeks.' },
-    high: { message: 'A term over 24 months is rare for a factor-rate product. Check you entered months, not days.' },
+    low: { message: 'Under 2 months is very short. Check you entered months, not weeks.' },
+    high: { message: 'Over 24 months is rare for a factor-rate product. Check months, not days.' },
   },
   fee: {
-    caption: 'Typical: 0% to 6%',
+    caption: 'Typical: 0%–6%',
     min: 0,
     max: 6,
     warnAbove: 10,
-    high: { message: 'An upfront fee above 10% is unusual. Check it is a percent of the amount, not a dollar figure.' },
+    high: { message: 'A fee above 10% is unusual. Check it is a percent, not dollars.' },
   },
   loanApr: {
-    caption: 'Typical: 6% to 30% a year',
+    caption: 'Typical: 6%–30% a year',
     min: 6,
     max: 30,
     warnBelow: 6,
     warnAbove: 60,
-    low: { message: 'A yearly rate under about 6% is rare for a small-business loan. Check you entered a yearly rate, not a monthly one.' },
+    low: { message: 'A rate under 6% is rare for a small-business loan. Check it is yearly, not monthly.' },
     high: {
-      message: 'A yearly rate above 60% is unusual for a term loan. High yearly rates usually come from factor-rate products.',
+      message: 'Above 60% is unusual for a term loan. Factor-rate products run this high.',
       href: '/calculators/factor-rate-to-apr',
       linkText: 'Try the factor rate calculator',
     },
@@ -66,51 +66,49 @@ export const RANGES = {
     min: 12,
     max: 120,
     warnAbove: 120,
-    high: { message: 'Long terms like this are usually real estate. Check you entered months, not days.' },
+    high: { message: 'Terms this long are usually real estate. Check months, not days.' },
   },
   advanceRate: {
     caption: 'Typical: 75%–95%',
     min: 75,
     max: 95,
-    low: { message: 'An advance rate under 75% is lower than usual. Check it is the share you get up front, not the fee.' },
-    high: { message: 'An advance rate above 95% is unusual, since the factor holds back a reserve. Check the figure.' },
+    low: { message: 'Under 75% is lower than usual. Check it is the share you get up front.' },
+    high: { message: 'Above 95% is unusual, since the factor holds a reserve. Check the figure.' },
   },
   daysToPay: {
     caption: 'Typical: 15 to 90 days',
     min: 15,
     max: 90,
-    low: { message: 'Under 15 days is quick for a business customer. Check you entered days, not weeks.' },
-    high: { message: 'Over 90 days is unusually long for an invoice. Check you entered days, not months.' },
+    low: { message: 'Under 15 days is quick for a business customer. Check days, not weeks.' },
+    high: { message: 'Over 90 days is unusually long. Check days, not months.' },
   },
   payoffTerm: {
     caption: 'Typical: 1 to 24 months',
     min: 1,
     max: 24,
     warnAbove: 36,
-    high: { message: 'Over 36 months is long for money meant to pay for itself. Check you entered months, not days.' },
+    high: { message: 'Over 36 months is long for money meant to pay for itself. Check months, not days.' },
   },
   payoffMargin: {
-    caption: 'Typical: 5% to 40%',
+    caption: 'Typical: 5%–40%',
     min: 5,
     max: 40,
     warnBelow: 2,
     warnAbove: 60,
-    low: { message: 'A margin under 2% leaves almost nothing to repay money with. Check it is a percent of the revenue, not a dollar figure.' },
-    high: { message: 'A margin above 60% is unusual. Check it is the margin on the revenue, not the revenue itself.' },
+    low: { message: 'A margin under 2% leaves little to repay with. Check it is a percent, not dollars.' },
+    high: { message: 'A margin above 60% is unusual. Check it is a percent of revenue.' },
   },
   payoffRevenue: {
-    caption: 'Only the extra revenue this money makes possible, not your whole business.',
+    caption: 'Only the extra revenue, not your whole business.',
   },
   factoringFee: {
-    caption: 'Factors quote this per 30 days or per invoice. Check which before you compare.',
+    caption: 'Per 30 days or per invoice. Check which.',
   },
 } satisfies Record<string, FieldRange>
 
 export type RangeKey = keyof typeof RANGES
 
 export const REVENUE_SHARE_WARNING = 0.25
-
-export const EXAMPLES_DISCLAIMER = 'Bands and examples are rules of thumb for learning, not quotes.'
 
 const asRange = (key: RangeKey): FieldRange => RANGES[key]
 

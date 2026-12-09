@@ -5,7 +5,6 @@ import { FACTORING_DEFAULTS, FACTORING_EXAMPLES, type FactoringExample } from '@
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import {
   checkFactoring,
-  factoringSentence,
   formatApr,
   formatCentsPerDollar,
   formatMoney,
@@ -13,7 +12,7 @@ import {
   priceFactoring,
   type FactoringInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, ExampleChips, NumberField, Notice, OfferInHand, Stat, Summary, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'invoice-factoring-cost'
 
@@ -53,8 +52,8 @@ export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }
         <div className="space-y-5">
           <ExampleChips examples={FACTORING_EXAMPLES.map(e => ({ label: e.label, onSelect: () => load(e) }))} />
           <NumberField id="if-invoice" label="Invoice amount" prefix="$" value={invoice} onChange={on(setInvoice)} />
-          <NumberField id="if-advance" label="Advance rate" suffix="%" range="advanceRate" value={advancePct} onChange={on(setAdvancePct)} hint="The share of the invoice you receive up front." />
-          <NumberField id="if-fee" label="Fee per 30 days" suffix="%" range="factoringFee" value={feePct} onChange={on(setFeePct)} hint="Charged on the invoice for every 30 days it stays open." />
+          <NumberField id="if-advance" label="Advance rate" suffix="%" range="advanceRate" value={advancePct} onChange={on(setAdvancePct)} />
+          <NumberField id="if-fee" label="Fee per 30 days" suffix="%" range="factoringFee" value={feePct} onChange={on(setFeePct)} />
           <NumberField id="if-days" label="Days until your customer pays" range="daysToPay" value={daysOpen} onChange={on(setDaysOpen)} />
         </div>
 
@@ -63,12 +62,11 @@ export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }
             <Notice>{problem}</Notice>
           ) : (
             <>
-              <Summary>{factoringSentence(r, input.daysOpen)}</Summary>
               <dl className="grid gap-3 sm:grid-cols-2">
                 <Stat label="Advance today" value={formatMoney(r.advance)} />
                 <Stat label="Fee" value={formatMoney(r.fee)} sub={`${formatCentsPerDollar(r.centsPerDollar)} per dollar advanced`} />
-                <Stat label="Rebate when paid" value={formatMoney(r.rebate)} sub="The reserve, after the fee" />
-                <Stat label="Annualized cost" value={formatApr(r.apr)} sub="Yearly rate on the advance" />
+                <Stat label="Rebate when paid" value={formatMoney(r.rebate)} sub="The reserve" />
+                <Stat label="Annualized cost" value={formatApr(r.apr)} sub="On the advance" />
               </dl>
               <OfferInHand slug={SLUG} />
             </>
