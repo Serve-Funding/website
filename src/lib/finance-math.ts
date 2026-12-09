@@ -415,6 +415,125 @@ export function evaluatePayoff(
   }
 }
 
+/** Cost-only needs (payroll, a tax bill, a repair): no return to count, so only the cost of the money is priced. */
+export interface CostOnlyInput {
+  amount: number
+  termMonths: number
+  /** What the money protects, in dollars. Optional: zero or blank means none given. */
+  protects?: number
+}
+
+export interface CostMetrics {
+  /** Cost per dollar received. */
+  perDollar: number
+  perMonth: number
+  /** Cost as a share of what the money protects, or null when nothing was given. */
+  share: number | null
+}
+
+export function costMetrics(cost: number, received: number, months: number, protects?: number): CostMetrics | null {
+  if (!isNum(cost) || cost < 0 || !isNum(received) || received <= 0 || !isNum(months) || months <= 0) return null
+  const share = isNum(protects) && protects > 0 ? cost / protects : null
+  return { perDollar: cost / received, perMonth: cost / months, share }
+}
+
+export function checkCostOnly(p: Partial<CostOnlyInput>): string | null {
+  if (!isNum(p.amount) || p.amount <= 0 || p.amount > MAX_AMOUNT) return 'Enter the amount of money you need, greater than zero.'
+  if (!isNum(p.termMonths) || p.termMonths < 1 || p.termMonths > MAX_TERM_MONTHS) {
+    return `Enter a term between 1 and ${MAX_TERM_MONTHS} months.`
+  }
+  if (p.protects !== undefined && (!isNum(p.protects) || p.protects < 0 || p.protects > MAX_AMOUNT)) {
+    return 'Enter what this protects as zero or more.'
+  }
+  return null
+}
+
+/** The stress test that still makes sense with no return: a month's delay. */
+export function applyCostScenario(input: CostOnlyInput, scenario: PayoffScenario): CostOnlyInput | null {
+  if (checkCostOnly(input) !== null) return null
+  if (scenario !== 'late-payment') return { ...input }
+  const termMonths = input.termMonths + 1
+  return termMonths > MAX_TERM_MONTHS ? null : { ...input, termMonths }
+}
+
+export type CostChipLevel = 'lowest' | 'higher'
+
+export interface CostOnlyStructure extends CostMetrics {
+  id: string
+  label: string
+  detail: string
+  cost: number
+  chip: CostChipLevel
+}
+
+export interface CostOnlyResult {
+  scenario: PayoffScenario
+  input: CostOnlyInput
+  structures: CostOnlyStructure[]
+  offer: CostOnlyStructure | null
+  costRange: { min: number; max: number }
+  perDollarRange: { min: number; max: number }
+  perMonthRange: { min: number; max: number }
+  shareRange: { min: number; max: number } | null
+}
+
+function costOnlyFor(
+  id: string,
+  label: string,
+  detail: string,
+  input: CostOnlyInput,
+  pricing: Pick<OfferInput, 'factor' | 'apr' | 'feePct'>,
+  freq: Frequency,
+): Omit<CostOnlyStructure, 'chip'> | null {
+  const priced = priceOffer({ funding: input.amount, termMonths: input.termMonths, freq, ...pricing })
+  if (!priced) return null
+  const m = costMetrics(priced.cost, priced.net, input.termMonths, input.protects)
+  return m ? { id, label, detail, cost: priced.cost, ...m } : null
+}
+
+/** Prices the same amount and term under each reference structure (and the visitor's own offer), cost only. */
+export function evaluateCostOnly(
+  base: CostOnlyInput,
+  scenario: PayoffScenario = 'planned',
+  offer: YourOffer | null = null,
+): CostOnlyResult | null {
+  const input = applyCostScenario(base, scenario)
+  if (!input) return null
+  const rows: Array<Omit<CostOnlyStructure, 'chip'>> = []
+  for (const s of REFERENCE_STRUCTURES) {
+    const r = costOnlyFor(s.id, s.label, s.detail, input, s.factor !== undefined ? { factor: s.factor } : { apr: s.apr }, s.freq)
+    if (!r) return null
+    rows.push(r)
+  }
+  const refCount = rows.length
+  if (offer) {
+    const fee = offer.feePct !== undefined ? { feePct: offer.feePct } : {}
+    const yours = costOnlyFor(
+      'offer',
+      'The offer you have',
+      offer.pricing === 'factor' ? `Factor ${offer.rate}` : `${+(offer.rate * 100).toFixed(2)}% APR, paid monthly`,
+      input,
+      offer.pricing === 'factor' ? { factor: offer.rate, ...fee } : { apr: offer.rate, ...fee },
+      offer.pricing === 'factor' ? 'daily' : 'monthly',
+    )
+    if (yours) rows.push(yours)
+  }
+  const lowest = Math.min(...rows.map(r => r.cost))
+  const all: CostOnlyStructure[] = rows.map(r => ({ ...r, chip: r.cost - lowest <= 1e-9 ? 'lowest' : 'higher' }))
+  const refs = all.slice(0, refCount)
+  const span = (xs: number[]) => ({ min: Math.min(...xs), max: Math.max(...xs) })
+  return {
+    scenario,
+    input,
+    structures: refs,
+    offer: all.length > refCount ? all[refCount] : null,
+    costRange: span(refs.map(r => r.cost)),
+    perDollarRange: span(refs.map(r => r.perDollar)),
+    perMonthRange: span(refs.map(r => r.perMonth)),
+    shareRange: refs[0].share === null ? null : span(refs.map(r => r.share as number)),
+  }
+}
+
 /** Interest-only cost of carrying a balance for `months` at a yearly rate: a revolving line, a bridge, stock on a shelf. */
 export function revolvingCost(amount: number, apr: number, months: number): number | null {
   if (!isNum(amount) || amount <= 0 || amount > MAX_AMOUNT) return null
@@ -561,6 +680,15 @@ export function formatApr(rate: number): string {
 export const formatPct = (rate: number, digits = 0) => `${(rate * 100).toFixed(digits)}%`
 
 export const formatCentsPerDollar = (x: number) => `${Math.round(x * 100)} cents`
+
+const centsText = (x: number) => (x * 100 < 10 ? String(+(x * 100).toFixed(1)) : String(Math.round(x * 100)))
+
+/** "3.2 cents", or "3.2–35 cents" across structures. */
+export function formatCentsRange(min: number, max: number): string {
+  const lo = centsText(min)
+  const hi = centsText(max)
+  return lo === hi ? `${lo} cents` : `${lo}–${hi} cents`
+}
 
 /** The plain-English summary shown under the factor-rate result. */
 export function factorRateSentence(r: OfferResult): string {

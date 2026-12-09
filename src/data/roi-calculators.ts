@@ -12,8 +12,11 @@
  */
 
 import type { Calculator } from '@/data/calculators'
+import { FEE_FIELD } from '@/data/calculator-ranges'
 import { formatMoney } from '@/lib/finance-math'
 import {
+  ASSUMPTION_METHOD,
+  FEES_METHOD,
   MODELS,
   type RoiField,
   type RoiNumberField,
@@ -35,6 +38,8 @@ export interface RoiCalculator extends Calculator {
   fields: RoiField[]
   situations: RoiSituation[]
   scenarios: RoiScenario[]
+  /** The stress options that still make sense with no return to count. */
+  costScenarios: RoiScenario[]
   profitLabel: string
   netLabel: string
   /** Two short sentences, computed from the starting numbers. */
@@ -56,23 +61,38 @@ function plainNumber(id: string, param: string, label: string, group: RoiNumberF
 }
 
 const revenueField = (label: string, extra: Partial<RoiNumberField> = {}) =>
-  money('revenue', 'revenue', label, 'numbers', { range: 'payoffRevenue', ...extra })
+  money('revenue', 'revenue', label, 'numbers', { range: 'payoffRevenue', returnOnly: true, ...extra })
 
 const marginField = (label = 'Margin on that revenue') =>
-  percent('margin', 'margin', label, 'numbers', { range: 'payoffMargin', hint: 'Revenue minus direct costs.' })
+  percent('margin', 'margin', label, 'numbers', { range: 'payoffMargin', hint: 'Revenue minus direct costs.', returnOnly: true })
+
+const feeField = (extra: Partial<RoiNumberField> = {}) =>
+  percent('fee', 'fee', FEE_FIELD.label, 'deal', { optional: true, max: 30, hint: FEE_FIELD.caption, ...extra })
 
 const LOWER_REVENUE: RoiScenario = { id: 'lower', label: 'Revenue 20% lower', scale: { revenue: 0.8 } }
 const LOWER_MARGIN: RoiScenario = { id: 'margin', label: 'Margin 5 points lower', add: { margin: -5 } }
 const PLANNED: RoiScenario = { id: 'planned', label: 'As planned' }
 
 function sit(id: string, label: string, description: string, values: Record<string, string>): RoiSituation {
-  return { id, label, description, values }
+  return { id, label, description, mode: 'return', values }
 }
 
-function define(config: Omit<RoiCalculator, 'fields'> & { fields: RoiField[] }): RoiCalculator {
+/** A must-pay need: payroll, a tax bill, a repair. Only the cost of the money is shown. */
+function costSit(id: string, label: string, description: string, values: Record<string, string>, protects = ''): RoiSituation {
+  return { id, label, description, mode: 'cost-only', protects, values }
+}
+
+function define(config: Omit<RoiCalculator, 'fields' | 'costScenarios'> & { fields: RoiField[]; costScenarios?: RoiScenario[] }): RoiCalculator {
   const start = config.situations[0].values
   const fields = config.fields.map(f => ({ ...f, default: start[f.id] ?? f.default }))
-  return { ...config, fields }
+  const blank = Object.fromEntries(fields.filter(f => f.kind === 'number').map(f => [f.id, '']))
+  return {
+    ...config,
+    fields,
+    situations: config.situations.map(s => ({ ...s, values: { ...blank, ...s.values } })),
+    costScenarios: config.costScenarios ?? [PLANNED],
+    method: [...config.method, ASSUMPTION_METHOD, FEES_METHOD],
+  }
 }
 
 const money0 = (s: string) => formatMoney(Number(s))
@@ -132,7 +152,7 @@ export const roiCalculators: RoiCalculator[] = [
       marginField(),
       plainNumber('factor', 'factor', 'Factor rate', 'deal', 1, 2.5, { range: 'factor' }),
       plainNumber('months', 'months', 'Term in months', 'deal', 1, 120, { range: 'mcaTerm' }),
-      percent('fee', 'fee', 'Upfront fee (optional)', 'deal', { range: 'fee', max: 30, optional: true }),
+      feeField({ range: 'fee' }),
     ],
     situations: [
       sit('big-order', 'A big order', 'A manufacturer buys materials for a large order before the customer pays.', {
@@ -144,11 +164,14 @@ export const roiCalculators: RoiCalculator[] = [
       sit('inventory', 'Seasonal stock', 'A retailer buys inventory ahead of its busy season.', {
         amount: '50000', revenue: '120000', margin: '30', factor: '1.30', months: '5', fee: '',
       }),
-      sit('payroll-gap', 'Payroll gap', 'A business covers payroll until a big customer finally pays.', {
-        amount: '60000', revenue: '140000', margin: '18', factor: '1.30', months: '4', fee: '',
+      costSit('payroll-gap', 'Payroll gap', 'A business covers payroll until a big customer finally pays.', {
+        amount: '60000', factor: '1.30', months: '4',
       }),
       sit('second-shift', 'A second shift', 'A key machine lets the business add a shift of work.', {
         amount: '60000', revenue: '150000', margin: '30', factor: '1.35', months: '6', fee: '',
+      }),
+      costSit('tax-bill', 'Tax bill', 'A business pays a tax bill on time to avoid penalties.', {
+        amount: '40000', factor: '1.30', months: '4',
       }),
     ],
     example: (o, d) => [
@@ -220,6 +243,7 @@ export const roiCalculators: RoiCalculator[] = [
         ],
         default: 'weekly',
       } satisfies RoiSelectField,
+      feeField(),
     ],
     situations: [
       sit('big-order', 'A big order', 'A manufacturer funds materials for a big customer order.', {
@@ -234,9 +258,13 @@ export const roiCalculators: RoiCalculator[] = [
       sit('inventory', 'Seasonal stock', 'A retailer stocks up before its season, then sells through.', {
         amount: '60000', revenue: '150000', margin: '30', factor: '1.22', months: '9', freq: 'weekly',
       }),
-      sit('payroll-gap', 'Payroll gap', 'A business covers payroll while a big customer pays late.', {
-        amount: '50000', revenue: '90000', margin: '15', factor: '1.25', months: '6', freq: 'monthly',
+      sit('slow-ramp', 'A slow ramp', 'A new product line takes months to bring in sales.', {
+        amount: '80000', revenue: '100000', margin: '15', factor: '1.30', months: '9', freq: 'weekly',
       }),
+      costSit('payroll-gap', 'Payroll gap', 'A business covers payroll while a big customer pays late.', {
+        amount: '50000', factor: '1.25', months: '6', freq: 'monthly',
+      }),
+
     ],
     example: (o, d) => [
       `A ${money0(d.amount)} financing at a ${d.factor} factor, repaid ${d.freq} over ${d.months} months and funding ${money0(d.revenue)} of revenue at ${d.margin}% margin, earns about ${formatMoney(o.profit)}.`,
@@ -289,6 +317,7 @@ export const roiCalculators: RoiCalculator[] = [
     profitLabel: 'Profit on the extra work',
     netLabel: 'Net gain after the fee',
     scenarios: [PLANNED, LOWER_REVENUE, { id: 'late', label: 'Customer pays 30 days late', add: { days: 30 } }],
+    costScenarios: [PLANNED, { id: 'late', label: 'Customer pays 30 days late', add: { days: 30 } }],
     fields: [
       money('amount', 'amount', 'Invoice amount', 'numbers'),
       revenueField('Extra revenue the cash lets you take on'),
@@ -301,8 +330,8 @@ export const roiCalculators: RoiCalculator[] = [
       sit('gc-wait', 'GC pays late', 'A contractor waits 60 to 90 days on a general contractor.', {
         amount: '80000', revenue: '90000', margin: '15', advance: '85', fee: '2', days: '75',
       }),
-      sit('payroll-gap', 'Payroll gap', 'A staffing firm meets payroll while a big customer pays.', {
-        amount: '120000', revenue: '100000', margin: '12', advance: '85', fee: '2', days: '60',
+      costSit('payroll-gap', 'Payroll gap', 'A staffing firm meets payroll while a big customer pays.', {
+        amount: '120000', advance: '85', fee: '2', days: '60',
       }),
       sit('big-customer', 'A big customer', 'A manufacturer takes a second large order from a big customer.', {
         amount: '150000', revenue: '200000', margin: '18', advance: '85', fee: '2', days: '45',
@@ -365,12 +394,14 @@ export const roiCalculators: RoiCalculator[] = [
     profitLabel: 'Expected profit',
     netLabel: 'Net gain after the interest',
     scenarios: [PLANNED, LOWER_REVENUE, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
+    costScenarios: [PLANNED, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     fields: [
       money('amount', 'amount', 'Amount you draw', 'numbers', { hint: 'The balance, not the size of the line.' }),
       revenueField('Extra revenue the line supports'),
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'ablApr', max: 300 }),
       plainNumber('months', 'months', 'Months you carry the balance', 'deal', 1, 120),
+      feeField(),
     ],
     situations: [
       sit('big-customer', 'A big customer', 'A manufacturer ramps up for a large customer before it pays.', {
@@ -387,6 +418,9 @@ export const roiCalculators: RoiCalculator[] = [
       }),
       sit('acquisition', 'Buying a competitor', 'An owner buys a competitor and carries its working capital.', {
         amount: '750000', revenue: '2500000', margin: '8', apr: '12', months: '24',
+      }),
+      costSit('payroll-gap', 'Payroll gap', 'A distributor covers payroll until a large receivable is collected.', {
+        amount: '250000', apr: '12', months: '3',
       }),
     ],
     example: (o, d) => [
@@ -440,6 +474,7 @@ export const roiCalculators: RoiCalculator[] = [
     profitLabel: 'Extra profit over the term',
     netLabel: 'Left over after price and interest',
     scenarios: [PLANNED, LOWER_REVENUE, LOWER_MARGIN],
+    costScenarios: [PLANNED, { id: 'rate', label: 'Rate 2 points higher', add: { apr: 2 } }],
     fields: [
       money('amount', 'amount', 'Equipment price', 'numbers'),
       money('down', 'down', 'Down payment (optional)', 'numbers', { optional: true, min: 0 }),
@@ -447,6 +482,7 @@ export const roiCalculators: RoiCalculator[] = [
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'equipApr', max: 100 }),
       plainNumber('months', 'months', 'Term in months', 'deal', 1, 120, { range: 'equipTerm' }),
+      feeField(),
     ],
     situations: [
       sit('second-shift', 'A second shift', 'A machine lets the shop add a second shift of work.', {
@@ -463,6 +499,9 @@ export const roiCalculators: RoiCalculator[] = [
       }),
       sit('replacement', 'A replacement', 'A worn-out machine is replaced and adds little new revenue.', {
         amount: '80000', down: '', revenue: '3000', margin: '40', apr: '10', months: '48',
+      }),
+      costSit('breakdown', 'Breakdown', 'A key machine fails and must be replaced to keep working.', {
+        amount: '90000', down: '', apr: '10', months: '48',
       }),
     ],
     example: (o, d) => [
@@ -598,6 +637,7 @@ export const roiCalculators: RoiCalculator[] = [
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'bridgeApr', max: 300 }),
       plainNumber('points', 'points', 'Points (optional)', 'deal', 0, 10, { range: 'bridgePoints', optional: true, suffix: 'pts' }),
       plainNumber('months', 'months', 'Months until the takeout', 'deal', 1, 120, { range: 'bridgeTerm' }),
+      feeField(),
     ],
     situations: [
       sit('closing', 'To a closing', 'A buyer needs a bridge until a property closing is funded.', {
@@ -672,7 +712,7 @@ export const roiCalculators: RoiCalculator[] = [
       revenueField('Revenue it brings in each year'),
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'sbaApr', max: 100, hint: 'Repaid over 10 years.' }),
-      percent('fee', 'fee', 'Fees (optional)', 'deal', { range: 'fee', max: 30, optional: true }),
+      feeField({ range: 'fee' }),
       plainNumber('wait', 'wait', 'Extra weeks to arrive (optional)', 'deal', 0, 104, { range: 'sbaWait', optional: true }),
     ],
     situations: [
@@ -740,20 +780,21 @@ export const roiCalculators: RoiCalculator[] = [
     profitLabel: 'Expected profit',
     netLabel: 'Net gain after interest and fees',
     scenarios: [PLANNED, LOWER_REVENUE, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
+    costScenarios: [PLANNED, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     fields: [
       money('amount', 'amount', 'Amount you draw', 'numbers'),
       revenueField('Revenue the draw brings in'),
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'locApr', max: 300 }),
       plainNumber('months', 'months', 'Average months drawn', 'deal', 1, 120, { range: 'locMonths' }),
-      percent('fee', 'fee', 'Draw or annual fee (optional)', 'deal', { range: 'fee', max: 30, optional: true }),
+      feeField({ range: 'fee' }),
     ],
     situations: [
       sit('inventory', 'Seasonal stock', 'A retailer draws on the line to stock up ahead of the season.', {
         amount: '80000', revenue: '160000', margin: '30', apr: '16', months: '5', fee: '',
       }),
-      sit('payroll-gap', 'Payroll gap', 'A business draws to cover payroll until a big customer pays.', {
-        amount: '60000', revenue: '90000', margin: '15', apr: '20', months: '2', fee: '',
+      costSit('payroll-gap', 'Payroll gap', 'A business draws to cover payroll until a big customer pays.', {
+        amount: '60000', apr: '20', months: '2',
       }),
       sit('draws', 'Between payments', 'A contractor draws to cover materials between project payments.', {
         amount: '50000', revenue: '75000', margin: '18', apr: '18', months: '3', fee: '1',
@@ -763,6 +804,9 @@ export const roiCalculators: RoiCalculator[] = [
       }),
       sit('lingering', 'Lingering balance', 'A balance is drawn for a slow stretch and never fully repaid.', {
         amount: '75000', revenue: '100000', margin: '15', apr: '24', months: '18', fee: '',
+      }),
+      costSit('tax-bill', 'Tax bill', 'A business draws to pay a tax bill on time.', {
+        amount: '40000', apr: '18', months: '3',
       }),
     ],
     example: (o, d) => [
@@ -822,6 +866,7 @@ export const roiCalculators: RoiCalculator[] = [
       percent('margin', 'margin', 'Margin on the sales', 'numbers', { range: 'payoffMargin', hint: 'Sales minus what the goods cost.' }),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'invApr', max: 300 }),
       plainNumber('days', 'days', 'Days to sell it all', 'deal', 1, 365, { range: 'invDays' }),
+      feeField(),
     ],
     situations: [
       sit('season', 'Seasonal stock', 'A retailer buys inventory ahead of its busy season.', {

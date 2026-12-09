@@ -11,6 +11,7 @@
 
 import { formatMoney, priceOffer } from '@/lib/finance-math'
 import { roiCalculators } from '@/data/roi-calculators'
+import { ASSUMPTION_METHOD, FEES_METHOD } from '@/lib/roi-models'
 
 export interface CalculatorFaq {
   question: string
@@ -82,6 +83,8 @@ const coreCalculators: Calculator[] = [
       'Expected profit is revenue times margin. Net gain is that profit minus the cost of the money.',
       'Costs use the same pricing math as the other calculators: an 11% APR loan paid monthly, a 1.25 factor paid weekly and a 1.35 factor paid daily. They are reference structures, not offers.',
       'Break-even margin is cost divided by revenue. Financing cost only: no taxes, other costs or alternatives.',
+      ASSUMPTION_METHOD,
+      FEES_METHOD,
     ],
     relatedSolutions: ['purchase-order-funding', 'working-capital-loans', 'equipment-leasing'],
   },

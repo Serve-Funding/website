@@ -11,13 +11,13 @@
 import { calculators, getCalculatorIds } from '../src/data/calculators'
 import { roiCalculators, roiCalculatorsForSolution, roiConfig, COST_TWIN } from '../src/data/roi-calculators'
 import { CALCULATOR_SLUGS } from '../src/lib/calculator-slugs'
-import { MODELS, ROI_SLUGS, runRoi, roiSummary, type RoiOutcome } from '../src/lib/roi-models'
+import { ASSUMPTION_LINE, ASSUMPTION_METHOD, COST_ONLY_LINE, costOnlySummary, FEES_METHOD, MODELS, ROI_SLUGS, runCostOnly, runRoi, roiSummary, type CostOnlyOutcome, type RoiOutcome } from '../src/lib/roi-models'
 import { fundingSolutions } from '../src/data/solutions'
 import { comparisons } from '../src/data/comparisons'
 import { formQuestions } from '../src/data/form-questions'
 import { parseSuggestedAnswers } from '../src/lib/discover-prefill'
 import { workedExample, offerInputFromFields } from '../src/lib/calculator-examples'
-import { RANGES, inTypicalBand, rangeNote, type RangeKey } from '../src/data/calculator-ranges'
+import { FEE_FIELD, RANGES, inTypicalBand, rangeNote, type RangeKey } from '../src/data/calculator-ranges'
 import {
   COMPARE_DEFAULTS,
   COMPARE_EXAMPLE,
@@ -37,6 +37,9 @@ import {
   annuityPayment,
   applyScenario,
   aprFromPayments,
+  checkCostOnly,
+  evaluateCostOnly,
+  formatMoney,
   breakEvenMargin,
   evaluatePayoff,
   expectedProfit,
@@ -174,7 +177,7 @@ for (const c of calculators) {
   check(`${c.id} has 3 reading bullets of 14 words or fewer`, c.howToRead.length === 3 && c.howToRead.every(b => wc(b) <= 14), c.howToRead.map(wc).join())
   check(`${c.id} has 3 FAQs in question form, answers 35 words or fewer`, c.faqs.length === 3 && c.faqs.every(q => q.question.endsWith('?') && wc(q.answer) <= 35), c.faqs.map(q => wc(q.answer)).join())
   check(`${c.id} h1 ends with Calculator and a subheader question exists`, c.h1.endsWith('Calculator') && c.subhead.endsWith('?'))
-  check(`${c.id} has 3 method bullets`, c.method.length === 3)
+  check(`${c.id} has 3 method bullets (5 on the ROI pages: the assumption and the fees)`, c.method.length === (c.group === 'roi' ? 5 : 3))
   check(`${c.id} has a short worked example`, workedExample(c.id).length > 0 && workedExample(c.id).length <= 2 && wc(workedExample(c.id).join(' ')) <= 60, String(wc(workedExample(c.id).join(' '))))
   for (const text of [...workedExample(c.id), c.answer, ...c.faqs.map(q => q.answer), ...c.method]) {
     check(`${c.id} copy has no NaN or Infinity`, !/NaN|Infinity|undefined/.test(text), text.slice(0, 60))
@@ -375,10 +378,10 @@ const EXPECTED_LEVELS: Record<string, string> = {
   growth: 'room,tight,barely',
   acquisition: 'room,tight,barely',
 }
-check('six situations with the published ids', PAYOFF_SITUATIONS.map(x => x.id).join() === PAYOFF_SITUATION_IDS.join() && PAYOFF_SITUATIONS.length === 6)
+check('eight situations with the published ids (six return, two cost-only)', PAYOFF_SITUATIONS.map(x => x.id).join() === PAYOFF_SITUATION_IDS.join() && PAYOFF_SITUATIONS.length === 8 && PAYOFF_SITUATIONS.filter(x => x.mode === 'cost-only').map(x => x.id).join() === 'payroll-gap,tax-bill')
 check('defaults are the big-order example', PAYOFF_DEFAULTS.amount === '100000' && PAYOFF_DEFAULTS.termMonths === '6' && PAYOFF_DEFAULTS.revenue === '250000' && PAYOFF_DEFAULTS.margin === '20')
 let honestCase = false
-for (const sit of PAYOFF_SITUATIONS) {
+for (const sit of PAYOFF_SITUATIONS.filter(x => x.mode === 'return')) {
   const r = evaluatePayoff({ amount: parseNumber(sit.amount), termMonths: parseNumber(sit.termMonths), revenue: parseNumber(sit.revenue), margin: parseNumber(sit.margin) / 100 })
   check(`situation prices: ${sit.id}`, r !== null)
   if (!r) continue
@@ -522,7 +525,7 @@ for (const c of roiCalculators) {
   const base = numbersOf(c, start)
   check(`${c.id} starting numbers price`, typeof base !== 'string', String(base))
   for (const sit of c.situations) {
-    const r = numbersOf(c, { ...start, ...sit.values })
+    const r = sit.mode === 'cost-only' ? runCostOnly(c.id, c.fields, { ...start, ...sit.values }, sit.protects) : numbersOf(c, { ...start, ...sit.values })
     check(`${c.id} situation prices: ${sit.id}`, typeof r !== 'string', String(r))
     check(`${c.id} situation text: ${sit.id}`, sit.label.trim().split(/\s+/).length <= 3 && wcRoi(sit.description) <= 14 && sit.description.endsWith('.') && !/typical|quote/i.test(sit.label + sit.description), sit.description)
     check(`${c.id} situation sets every field: ${sit.id}`, c.fields.every(f => f.id in sit.values))
@@ -568,7 +571,7 @@ const mcaConfig = roiConfig('merchant-cash-advance-roi-calculator')
 const mcaStart = Object.fromEntries(mcaConfig.fields.map(f => [f.id, f.default]))
 const mcaBase = runRoi('merchant-cash-advance-roi-calculator', mcaConfig.fields, mcaStart) as RoiOutcome
 check('MCA starting point: $35,000 cost, $50,000 profit, $15,000 net, tight', mcaBase.cost === 35000 && mcaBase.profit === 50000 && mcaBase.netGain === 15000 && mcaBase.verdict.level === 'tight', JSON.stringify(mcaBase))
-check('MCA summary is the published example', roiSummary(mcaConfig.summaryName, mcaBase) === 'Merchant Cash Advance ROI: $100,000 advance, 1.35 factor over 6 months, expects $250,000 revenue at 20% margin; cost $35,000; net gain $15,000', roiSummary(mcaConfig.summaryName, mcaBase))
+check('MCA summary is the published example', roiSummary(mcaConfig.summaryName, mcaBase) === 'Merchant Cash Advance ROI: $100,000 advance, 1.35 factor over 6 months, expects $250,000 revenue at 20% margin; cost $35,000; net gain $15,000; assumes no profit without the money', roiSummary(mcaConfig.summaryName, mcaBase))
 check('MCA answer sentence matches the math (a 1.35 factor costs 35 cents a dollar)', mcaConfig.answer.includes('1.35') && mcaConfig.answer.includes('35 cents') && near(mcaBase.cost / 100000, 0.35, 1e-9))
 const mcaFee = runRoi('merchant-cash-advance-roi-calculator', mcaConfig.fields, { ...mcaStart, fee: '5' }) as RoiOutcome
 check('MCA upfront fee raises the cost by the fee', near(mcaFee.cost, 40000, 1e-6))
@@ -679,6 +682,167 @@ for (const qs of hostileQs) {
 check('prefill ignores the ROI params on other tools', roiPf('factor-rate-to-apr', 'days=30&supplier=60&wait=4').roi === undefined && roiPf('merchant-cash-advance-roi-calculator', 'invoice=5&apr=10').roi === undefined)
 check('prefill from=funding works on ROI pages', parsePrefill('sba-loan-roi-calculator', new URLSearchParams('from=funding')).fromFunding)
 check('every ROI model is a function', Object.values(MODELS).every(m => typeof m === 'function'))
+
+
+// ---------------------------------------------------------------------------------------------
+// Say the assumption, cost-only mode for must-pay needs, and the fees you may not see.
+// ---------------------------------------------------------------------------------------------
+const words = (t: string) => t.trim().split(/\s+/).length
+const src = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+const payoffSrc = src('../src/components/calculators/payoff-calculator.tsx')
+const productSrc = src('../src/components/calculators/product-roi-calculator.tsx')
+const hostSrc = src('../src/components/calculators/calculator-host.tsx')
+const between = (text: string, from: string, to: string) => text.slice(text.indexOf(from), text.indexOf(to, text.indexOf(from)))
+
+// 1. The assumption line, next to Expected profit, on all 11 ROI pages; the other half and the fee bullet in How we calculate.
+check('assumption line wording', ASSUMPTION_LINE === 'Assumes you would not earn this profit without the money.' && words(ASSUMPTION_LINE) <= 14)
+check('assumption method wording', ASSUMPTION_METHOD === 'If you would earn it anyway, only the extra profit counts.')
+check('fees method wording', FEES_METHOD === 'Fees come out of the cash you receive, so they raise the real rate.')
+check('the generic tool shows the assumption on its Expected profit stat', /<Stat label="Expected profit"[^\n]*sub=\{ASSUMPTION_LINE\}/.test(payoffSrc))
+check('the per-product tool shows the assumption on its profit stat', /<Stat label=\{config\.profitLabel\}[^\n]*sub=\{ASSUMPTION_LINE\}/.test(productSrc))
+check('the host routes the generic tool and all ten products to those two components', /'alternative-funding-roi-calculator': PayoffCalculator/.test(hostSrc) && /ROI_SLUGS\.map/.test(hostSrc) && /ProductRoiCalculator/.test(hostSrc))
+const elevenRoi = calculators.filter(c => c.group === 'roi')
+check('there are 11 ROI pages, and each carries the other half and the fee bullet in How we calculate', elevenRoi.length === 11 && elevenRoi.every(c => c.method.includes(ASSUMPTION_METHOD) && c.method.includes(FEES_METHOD)))
+check('the cost tools do not get the ROI-only bullets', calculators.filter(c => c.group === 'cost').every(c => !c.method.includes(ASSUMPTION_METHOD)))
+check('no profit stat appears in the cost-only branch of either tool', (() => {
+  const a = between(payoffSrc, 'costResult ? (', ') : result && (')
+  const b = between(productSrc, "'mode' in result ? (", ') : (')
+  return a.length > 200 && b.length > 200 && ![a, b].some(t => /Expected profit|profitLabel|netLabel|Net gain|Break-even|breakEven|VerdictChip|Pays for itself|verdict|ASSUMPTION_LINE/.test(t))
+})())
+
+// 2. Fees you may not see: one fee field, one label, one caption, taken out of the cash you receive.
+check('fee label and caption', FEE_FIELD.label === 'Fees in your quote (optional)' && FEE_FIELD.caption === 'Broker or origination fees count. Check your quote.' && words(FEE_FIELD.caption) <= 8)
+check('the existing 0%–6% typical caption is unchanged', RANGES.fee.caption === 'Typical: 0%–6%')
+const FEE_PAGES = ['merchant-cash-advance-roi-calculator', 'revenue-based-financing-roi-calculator', 'asset-based-lending-roi-calculator', 'equipment-financing-roi-calculator', 'bridge-loan-roi-calculator', 'sba-loan-roi-calculator', 'business-line-of-credit-roi-calculator', 'inventory-financing-roi-calculator'] as const
+for (const slug of FEE_PAGES) {
+  const c = roiConfig(slug)
+  const fees = c.fields.filter(f => f.id === 'fee')
+  const f = fees[0]
+  check(`${slug} has exactly one fee field, labelled and captioned`, fees.length === 1 && f.kind === 'number' && f.label === FEE_FIELD.label && f.hint === FEE_FIELD.caption && f.suffix === '%' && f.param === 'fee' && f.group === 'deal' && !!f.optional, JSON.stringify(f))
+  check(`${slug} fee field adds no new numeric band`, f.kind === 'number' && (f.range === undefined || f.range === 'fee'))
+}
+check('factoring and purchase-order fees stay the per-30-days rate, not relabelled', (['invoice-factoring-roi-calculator', 'purchase-order-financing-roi-calculator'] as const).every(slug => roiConfig(slug).fields.find(f => f.id === 'fee')?.label === 'Fee per 30 days'))
+check('the generic offer-in-hand fee and the three cost tools use the one label and caption', ['payoff-calculator', 'factor-rate-calculator', 'loan-cost-calculator', 'compare-offers-calculator'].every(n => { const t = src(`../src/components/calculators/${n}.tsx`); return t.includes('label={FEE_FIELD.label}') && t.includes('FEE_FIELD.caption') && !t.includes('Upfront fee (optional)') }))
+const feeOf = (slug: (typeof FEE_PAGES)[number], fee: string, extra: Record<string, string> = {}) => {
+  const c = roiConfig(slug)
+  const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+  return runRoi(slug, c.fields, { ...start, ...extra, fee }) as RoiOutcome
+}
+const feeBase: Record<string, [number, number]> = {}
+for (const slug of FEE_PAGES) {
+  const none = feeOf(slug, '')
+  const two = feeOf(slug, '2')
+  feeBase[slug] = [none.cost, two.cost]
+  check(`${slug}: a 2% fee raises the cost`, two.cost > none.cost)
+  check(`${slug}: the fee shows up in the figures`, JSON.stringify(two.details).includes('Fees') || JSON.stringify(two.details).includes('You receive') || slug === 'sba-loan-roi-calculator', JSON.stringify(two.details))
+}
+check('revolving fee is a share of the draw, taken from the cash received (ABL, line, bridge, inventory)', near(feeBase['asset-based-lending-roi-calculator'][1] - feeBase['asset-based-lending-roi-calculator'][0], 16000, 1e-6) && near(feeBase['inventory-financing-roi-calculator'][1] - feeBase['inventory-financing-roi-calculator'][0], 1200, 1e-6) && near(feeBase['bridge-loan-roi-calculator'][1] - feeBase['bridge-loan-roi-calculator'][0], 8000, 1e-6))
+check('ABL: a 2% fee on an $800,000 draw receives $784,000', feeOf('asset-based-lending-roi-calculator', '2').details.find(d => d.label === 'You receive')?.value === '$784,000')
+const eqFeeP = priceOffer({ funding: 120000, apr: 0.09, feePct: 0.02, termMonths: 60, freq: 'monthly' })
+check('equipment: a fee comes off the financed cash, exactly as priceOffer does', !!eqFeeP && near(feeOf('equipment-financing-roi-calculator', '2').cost, eqFeeP.cost, 1e-6) && feeOf('equipment-financing-roi-calculator', '2').details.some(d => d.label === 'Fees' && d.value === '$2,400'))
+check('MCA: a 5% fee leaves $95,000 of cash and raises the cost by $5,000', (() => { const r = feeOf('merchant-cash-advance-roi-calculator', '5'); return r.details.find(d => d.label === 'You receive')?.value === '$95,000' && near(r.cost, 40000, 1e-6) })())
+check('RBF: the new fee field prices like the offer function', (() => { const r = feeOf('revenue-based-financing-roi-calculator', '3'); const p = priceOffer({ funding: 120000, factor: 1.25, feePct: 0.03, termMonths: 9, freq: 'weekly' }); return !!p && near(r.cost, p.cost, 1e-6) })())
+check('a fee above 30% is refused with a plain message', FEE_PAGES.every(slug => slug === 'sba-loan-roi-calculator' || typeof feeOf(slug, '45') === 'string'))
+
+// 3. Cost-only math: $80,000 for 3 months, protects $120,000, under each reference structure.
+const COST_BASE = { amount: 80000, termMonths: 3, protects: 120000 }
+const mBank = 0.11 / 12
+const bankPmt3 = (80000 * mBank) / (1 - Math.pow(1 + mBank, -3))
+const bankCost3 = bankPmt3 * 3 - 80000
+const cost80 = evaluateCostOnly(COST_BASE)
+check('cost-only example prices', cost80 !== null)
+if (cost80) {
+  const [bank, rbf, adv] = cost80.structures
+  check('cost-only structures in order', cost80.structures.map(x => x.id).join() === 'bank,revenue,advance')
+  check('cost-only cost: bank closed form, revenue-based $20,000, advance $28,000', near(bank.cost, bankCost3, 1e-6) && near(rbf.cost, 20000, 1e-6) && near(adv.cost, 28000, 1e-6), JSON.stringify(cost80.structures.map(x => x.cost)))
+  check('cost-only per dollar: cost over the cash received', near(bank.perDollar, bankCost3 / 80000, 1e-9) && near(rbf.perDollar, 0.25, 1e-9) && near(adv.perDollar, 0.35, 1e-9))
+  check('cost-only per month: cost over 3 months', near(bank.perMonth, bankCost3 / 3, 1e-6) && near(rbf.perMonth, 20000 / 3, 1e-6) && near(adv.perMonth, 28000 / 3, 1e-6))
+  check('cost-only share of what it protects: cost over $120,000', near(bank.share ?? -1, bankCost3 / 120000, 1e-9) && near(rbf.share ?? -1, 1 / 6, 1e-9) && near(adv.share ?? -1, 28000 / 120000, 1e-9))
+  check('cost-only chips are neutral: lowest cost and higher cost only', cost80.structures.map(x => x.chip).join() === 'lowest,higher,higher')
+  check('cost-only ranges', near(cost80.costRange.min, bankCost3, 1e-6) && near(cost80.costRange.max, 28000, 1e-6) && near(cost80.perDollarRange.max, 0.35, 1e-9) && near(cost80.perMonthRange.max, 28000 / 3, 1e-6) && near(cost80.shareRange?.max ?? -1, 28000 / 120000, 1e-9))
+  const keys = JSON.stringify(Object.keys(cost80)) + JSON.stringify(Object.keys(bank))
+  check('cost-only result carries no profit, break-even, net gain or verdict', !/profit|breakEven|netGain|verdict/i.test(keys) && !/profit|break-?even|net gain|pays for itself|verdict/i.test(JSON.stringify(cost80)), keys)
+}
+const costNoProtects = evaluateCostOnly({ amount: 80000, termMonths: 3 })
+check('cost-only without "what it protects" has no share', !!costNoProtects && costNoProtects.shareRange === null && costNoProtects.structures.every(x => x.share === null))
+check('cost-only with $0 protected has no share', evaluateCostOnly({ amount: 80000, termMonths: 3, protects: 0 })?.shareRange === null)
+const costOffer = evaluateCostOnly(COST_BASE, 'planned', { pricing: 'factor', rate: 1.3, feePct: 0.05 })
+check('cost-only offer in hand: a 5% fee cuts the cash received and counts in the cost', !!costOffer?.offer && near(costOffer.offer.cost, 28000, 1e-6) && near(costOffer.offer.perDollar, 28000 / 76000, 1e-9) && costOffer.offer.chip === 'higher')
+check('cost-only: a month longer raises the bank cost, not the factor cost, and per month divides by 4', (() => { const l = evaluateCostOnly(COST_BASE, 'late-payment'); return !!l && !!cost80 && l.input.termMonths === 4 && l.structures[0].cost > cost80.structures[0].cost && near(l.structures[2].cost, 28000, 1e-6) && near(l.structures[2].perMonth, 7000, 1e-6) })())
+check('cost-only: the revenue stress is not offered, only a delay', evaluateCostOnly(COST_BASE, 'lower-revenue')?.input.termMonths === 3 && !/Revenue 20% lower/.test(between(payoffSrc, 'const COST_SCENARIOS', 'export function')) && /Takes 1 month longer/.test(payoffSrc))
+check('cost-only invalid input returns null', [{ ...COST_BASE, amount: 0 }, { ...COST_BASE, amount: -1 }, { ...COST_BASE, termMonths: 0 }, { ...COST_BASE, termMonths: 121 }, { ...COST_BASE, protects: -5 }, { ...COST_BASE, protects: NaN }, { ...COST_BASE, amount: NaN }].every(i => evaluateCostOnly(i) === null))
+check('cost-only needs no revenue or margin: they are not inputs at all', !('revenue' in COST_BASE) && checkCostOnly(COST_BASE) === null)
+check('the cost-only line and the generic situations', COST_ONLY_LINE === 'The return is keeping people paid and the business running. Only the cost matters.' && PAYOFF_SITUATIONS.filter(x => x.mode === 'cost-only').every(x => x.revenue === '' && x.margin === '' && words(x.description) <= 14 && x.description.endsWith('.')) && PAYOFF_SITUATIONS.find(x => x.id === 'payroll-gap')?.amount === '80000' && PAYOFF_SITUATIONS.find(x => x.id === 'payroll-gap')?.termMonths === '3' && PAYOFF_SITUATIONS.find(x => x.id === 'payroll-gap')?.protects === '120000')
+check('every situation carries a mode, and only cost-only ones carry a protects value', PAYOFF_SITUATIONS.every(x => (x.mode === 'return' || x.mode === 'cost-only') && (x.mode === 'cost-only' || x.protects === '')) && roiCalculators.every(c => c.situations.every(x => (x.mode === 'return' && !x.protects) || x.mode === 'cost-only')))
+
+// Cost-only on the ten product models.
+const COST_PAGES: Record<string, string[]> = {
+  'merchant-cash-advance-roi-calculator': ['payroll-gap', 'tax-bill'],
+  'revenue-based-financing-roi-calculator': ['payroll-gap'],
+  'invoice-factoring-roi-calculator': ['payroll-gap'],
+  'asset-based-lending-roi-calculator': ['payroll-gap'],
+  'equipment-financing-roi-calculator': ['breakdown'],
+  'business-line-of-credit-roi-calculator': ['payroll-gap', 'tax-bill'],
+}
+for (const c of roiCalculators) {
+  const ids = c.situations.filter(x => x.mode === 'cost-only').map(x => x.id)
+  check(`${c.id} cost-only situations are the planned ones`, ids.join() === (COST_PAGES[c.id] ?? []).join(), ids.join())
+  check(`${c.id} cost-only stress options keep planned first and never touch revenue or margin`, c.costScenarios[0].id === 'planned' && c.costScenarios.every(x => !x.scale && Object.keys(x.add ?? {}).every(k => k !== 'revenue' && k !== 'margin')))
+  const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+  for (const sit of c.situations.filter(x => x.mode === 'cost-only')) {
+    const raw = { ...start, ...sit.values }
+    const a = runCostOnly(c.id, c.fields, raw, sit.protects)
+    const b = runCostOnly(c.id, c.fields, { ...raw, revenue: '999999', margin: '99' }, sit.protects)
+    check(`${c.id} cost-only ${sit.id}: revenue and margin change nothing`, typeof a !== 'string' && JSON.stringify(a) === JSON.stringify(b))
+    check(`${c.id} cost-only ${sit.id}: no profit, break-even, net gain or verdict anywhere`, typeof a !== 'string' && !/profit|break-?even|net gain|pays for itself|verdict|netGain/i.test(JSON.stringify(a)), JSON.stringify(a))
+    for (const sc of c.costScenarios.slice(1)) {
+      const r = runCostOnly(c.id, c.fields, raw, sit.protects, sc)
+      check(`${c.id} cost-only ${sit.id}: ${sc.id} costs at least as much`, typeof r !== 'string' && typeof a !== 'string' && r.cost >= a.cost - 1e-6)
+    }
+  }
+}
+const mcaPayroll = roiConfig('merchant-cash-advance-roi-calculator')
+const mcaPayrollRaw = { ...Object.fromEntries(mcaPayroll.fields.map(f => [f.id, f.default])), ...mcaPayroll.situations.find(x => x.id === 'payroll-gap')!.values }
+const mcaCost = runCostOnly('merchant-cash-advance-roi-calculator', mcaPayroll.fields, mcaPayrollRaw, '90000') as CostOnlyOutcome
+check('MCA payroll gap cost-only: $60,000 at 1.30 for 4 months', near(mcaCost.cost, 18000, 1e-6) && near(mcaCost.perDollar, 0.3, 1e-9) && near(mcaCost.perMonth, 4500, 1e-6) && near(mcaCost.share ?? -1, 0.2, 1e-9) && mcaCost.protects === 90000)
+check('MCA cost-only with a 5% fee: cash received falls, per dollar is over the cash received', (() => { const r = runCostOnly('merchant-cash-advance-roi-calculator', mcaPayroll.fields, { ...mcaPayrollRaw, fee: '5' }, '') as CostOnlyOutcome; return near(r.received, 57000, 1e-6) && near(r.cost, 21000, 1e-6) && near(r.perDollar, 21000 / 57000, 1e-9) && r.share === null })())
+const facPay = roiConfig('invoice-factoring-roi-calculator')
+const facPayRaw = { ...Object.fromEntries(facPay.fields.map(f => [f.id, f.default])), ...facPay.situations.find(x => x.id === 'payroll-gap')!.values }
+const facCost = runCostOnly('invoice-factoring-roi-calculator', facPay.fields, facPayRaw, '150000') as CostOnlyOutcome
+check('factoring payroll gap is cost-only: fee on the advance for the days you wait', near(facCost.cost, 4800, 1e-6) && near(facCost.received, 102000, 1e-6) && near(facCost.perDollar, 4800 / 102000, 1e-9) && near(facCost.perMonth, 2400, 1e-6) && near(facCost.share ?? -1, 0.032, 1e-9))
+check('factoring extra-work case stays a return case, both selectable', facPay.situations.filter(x => x.mode === 'return').length >= 4 && facPay.situations.some(x => x.mode === 'cost-only') && typeof runRoi('invoice-factoring-roi-calculator', facPay.fields, { ...facPayRaw, revenue: '100000', margin: '12' }) !== 'string')
+check('factoring cost-only inputs: invoice, advance, fee per 30 days, days; no extra-revenue or margin field is shown', facPay.fields.filter(f => f.kind === 'number' && !f.returnOnly).map(f => f.id).join() === 'amount,advance,fee,days' && facPay.fields.filter(f => f.kind === 'number' && f.returnOnly).map(f => f.id).join() === 'revenue,margin')
+check('factoring late stress adds a month of fee in cost-only', (() => { const r = runCostOnly('invoice-factoring-roi-calculator', facPay.fields, facPayRaw, '', facPay.costScenarios[1]) as CostOnlyOutcome; return near(r.cost, 7200, 1e-6) })())
+const eqB = roiConfig('equipment-financing-roi-calculator')
+const eqBRaw = { ...Object.fromEntries(eqB.fields.map(f => [f.id, f.default])), ...eqB.situations.find(x => x.id === 'breakdown')!.values }
+const eqBCost = runCostOnly('equipment-financing-roi-calculator', eqB.fields, eqBRaw, '') as CostOnlyOutcome
+const eqBPriced = priceOffer({ funding: 90000, apr: 0.1, termMonths: 48, freq: 'monthly' })
+check('equipment breakdown cost-only: the interest on the financed price', !!eqBPriced && near(eqBCost.cost, eqBPriced.cost, 1e-6) && near(eqBCost.perMonth, eqBPriced.cost / 48, 1e-6))
+check('cost-only reads a blank or garbled "what it protects" as none, and refuses an absurd one', (runCostOnly('merchant-cash-advance-roi-calculator', mcaPayroll.fields, mcaPayrollRaw, 'abc') as CostOnlyOutcome).protects === null && typeof runCostOnly('merchant-cash-advance-roi-calculator', mcaPayroll.fields, mcaPayrollRaw, '99999999999999') === 'string')
+check('return mode still refuses a cost-only situation with no revenue', typeof runRoi('merchant-cash-advance-roi-calculator', mcaPayroll.fields, mcaPayrollRaw) === 'string')
+check('the stress select is hidden when only one option is left (factor-rate pages)', roiConfig('merchant-cash-advance-roi-calculator').costScenarios.length === 1 && roiConfig('revenue-based-financing-roi-calculator').costScenarios.length === 1 && /scenarios\.length > 1/.test(productSrc))
+
+// 4. The cost-only context summary.
+const costSummary = (() => {
+  const r = evaluateCostOnly(COST_BASE)
+  return r ? costOnlySummary('Alternative Funding ROI', '$80,000 for 3 months, protects $120,000', `${formatMoney(r.costRange.min)}–${formatMoney(r.costRange.max)}`) : ''
+})()
+check('generic cost-only summary reads "(cost only): $80,000 for 3 months, protects $120,000; cost $X"', costSummary === `Alternative Funding ROI (cost only): $80,000 for 3 months, protects $120,000; cost ${formatMoney(bankCost3)}–$28,000`, costSummary)
+check('the generic tool builds its cost-only summary through that function', payoffSrc.includes('costOnlySummary(') && payoffSrc.includes("'Alternative Funding ROI'"))
+check('per-product cost-only summary', roiSummary(mcaPayroll.summaryName, mcaCost) === 'Merchant Cash Advance ROI (cost only): $60,000 advance, 1.3 factor for 4 months, protects $90,000; cost $18,000', roiSummary(mcaPayroll.summaryName, mcaCost))
+check('cost-only summaries carry no profit or assumption wording and fit a lead line', [costSummary, roiSummary(mcaPayroll.summaryName, mcaCost), roiSummary(facPay.summaryName, facCost)].every(t => t.length <= 300 && !/profit|net gain|assumes/i.test(t)))
+check('return summaries carry the assumption when it fits, and always fit', roiCalculators.every(c => { const start = Object.fromEntries(c.fields.map(f => [f.id, f.default])); return c.situations.filter(x => x.mode === 'return').every(x => { const r = runRoi(c.id, c.fields, { ...start, ...x.values }); return typeof r === 'string' || roiSummary(c.summaryName, r).length <= 300 }) }))
+
+// 5. Pre-fill carries the mode and `protects`.
+const gp = pf('alternative-funding-roi-calculator', 'situation=payroll-gap&amount=80000&months=3&protects=120000').values
+check('prefill payroll-gap: cost-only situation, no revenue or margin, protects applies', gp.situation === 'payroll-gap' && gp.funding === '80000' && gp.termMonths === '3' && gp.protects === '120000' && gp.revenue === undefined && gp.margin === undefined, JSON.stringify(gp))
+check('prefill situation alone loads the example protects, then the param overrides it', pf('alternative-funding-roi-calculator', 'situation=payroll-gap').values.protects === '120000' && pf('alternative-funding-roi-calculator', 'situation=payroll-gap&protects=95000').values.protects === '95000' && pf('alternative-funding-roi-calculator', 'situation=tax-bill').values.protects === undefined)
+check('prefill protects clamps to the amount bounds', pf('alternative-funding-roi-calculator', 'protects=99999999999999').values.protects === '10000000000' && pf('alternative-funding-roi-calculator', 'protects=0.4').values.protects === '1')
+check('prefill protects: zero and garbage are ignored', ['0', '-5', 'abc', '1e9', '1,000', '$5', 'Infinity', 'NaN', '12abc', '5.', '', '%3Cscript%3E', '--5', '0x10', '9'.repeat(40)].every(x => pf('alternative-funding-roi-calculator', `protects=${x}`).values.protects === undefined && roiPf('invoice-factoring-roi-calculator', `protects=${x}`).protects === undefined))
+check('prefill protects reaches the pages that have cost-only examples, and only those', ['merchant-cash-advance-roi-calculator', 'revenue-based-financing-roi-calculator', 'invoice-factoring-roi-calculator', 'asset-based-lending-roi-calculator', 'equipment-financing-roi-calculator', 'business-line-of-credit-roi-calculator'].every(x => roiPf(x, 'protects=120000').protects === '120000') && ['bridge-loan-roi-calculator', 'sba-loan-roi-calculator', 'purchase-order-financing-roi-calculator', 'inventory-financing-roi-calculator', 'factor-rate-to-apr', 'total-cost-of-a-loan', 'compare-offers', 'invoice-factoring-cost'].every(x => roiPf(x, 'protects=120000').protects === undefined))
+check('prefill situation selects a cost-only product example, and protects rides along', (() => { const v = roiPf('invoice-factoring-roi-calculator', 'situation=payroll-gap&protects=150000'); return v.situation === 'payroll-gap' && v.protects === '150000' && v.roi?.amount === '120000' && v.roi?.days === '60' })())
+check('prefill protects is a plain number string, never touching the roi field values', (() => { const v = roiPf('invoice-factoring-roi-calculator', 'protects=150000&amount=50000'); return v.protects === '150000' && !('protects' in (v.roi ?? {})) })())
+check('the tools start in cost-only mode from the prefill', /PAYOFF_SITUATIONS\.find\(s => s\.id === startSituation\)\?\.mode/.test(payoffSrc) && /config\.situations\.find\(s => s\.id === prefill\?\.values\.situation\)\?\.mode/.test(productSrc) && /prefill\?\.values\.protects/.test(productSrc) && /v\.protects/.test(payoffSrc))
 
 if (failures > 0) {
   console.error(`\n${failures} calculator check(s) failed.`)
