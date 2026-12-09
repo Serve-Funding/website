@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { FACTOR_DEFAULTS, FACTOR_EXAMPLES, type FactorExample } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
+import { buildSummary } from '@/lib/calculator-context'
 import {
   checkOffer,
   formatApr,
@@ -70,6 +71,13 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result, input.funding, input.factor, input.feePct])
 
+  const summary = result
+    ? buildSummary('Factor Rate to APR', `${formatMoney(input.funding)} advance at ${factor} factor, ${freq} over ${termMonths} months`, [
+        `repay ${formatMoney(result.payback)}`,
+        `about ${formatApr(result.apr)} APR`,
+      ])
+    : null
+
   return (
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
@@ -102,7 +110,7 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
                   <Stat label="Share of monthly revenue" value={formatPct(result.pctOfRevenue, 1)} />
                 )}
               </dl>
-              <OfferInHand slug={SLUG} />
+              <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}
         </div>
@@ -142,7 +150,7 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
         </div>
       )}
 
-      <CalculatorCta slug={SLUG} amount={result ? input.funding : null} />
+      <CalculatorCta slug={SLUG} amount={result ? input.funding : null} summary={summary} />
     </div>
   )
 }

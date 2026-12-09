@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { LOAN_DEFAULTS, LOAN_EXAMPLES, type LoanExample } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
+import { buildSummary } from '@/lib/calculator-context'
 import {
   checkOffer,
   formatApr,
@@ -47,6 +48,13 @@ export function LoanCostCalculator({ prefill }: { prefill?: CalculatorPrefill })
   const problem = checkOffer(input)
   const r = problem ? null : priceOffer(input)
 
+  const summary = r
+    ? buildSummary('Loan Cost', `${formatMoney(input.funding)} at ${apr}% over ${termMonths} months`, [
+        `repay ${formatMoney(r.payback)}`,
+        `interest ${formatMoney(r.interest)}`,
+      ])
+    : null
+
   return (
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
@@ -71,13 +79,13 @@ export function LoanCostCalculator({ prefill }: { prefill?: CalculatorPrefill })
                 {r.fee > 0 && <Stat label="Upfront fee" value={formatMoney(r.fee)} />}
                 {r.fee > 0 && <Stat label="Effective yearly rate" value={formatApr(r.apr)} sub="On the cash you receive" />}
               </dl>
-              <OfferInHand slug={SLUG} />
+              <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}
         </div>
       </div>
 
-      <CalculatorCta slug={SLUG} amount={r ? input.funding : null} />
+      <CalculatorCta slug={SLUG} amount={r ? input.funding : null} summary={summary} />
     </div>
   )
 }

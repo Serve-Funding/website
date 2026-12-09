@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useRef, type ReactNode } from 'react'
+import { useCallback, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui'
@@ -8,6 +8,36 @@ import { COLORS } from '@/lib/colors'
 import { trackEvent } from '@/lib/tracking'
 import { discoverHref, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
 import { RANGES, rangeNote, type RangeKey, type RangeNote } from '@/data/calculator-ranges'
+import { clearCalculatorContext, writeCalculatorContext } from '@/lib/calculator-context'
+
+let shareNumbers = true
+const shareListeners = new Set<() => void>()
+
+function setShareNumbers(next: boolean) {
+  shareNumbers = next
+  shareListeners.forEach(l => l())
+}
+
+function useShareNumbers(): boolean {
+  return useSyncExternalStore(
+    listener => {
+      shareListeners.add(listener)
+      return () => shareListeners.delete(listener)
+    },
+    () => shareNumbers,
+    () => true,
+  )
+}
+
+/** On the way to /discover: keep the figures for the conversation when the visitor agreed, drop any earlier ones when not. */
+function rememberNumbers(slug: string, summary: string | null | undefined) {
+  try {
+    if (shareNumbers && summary) writeCalculatorContext(window.sessionStorage, slug, summary, Date.now())
+    else clearCalculatorContext(window.sessionStorage)
+  } catch {
+    // storage can be blocked; the visitor still reaches /discover
+  }
+}
 
 /** Fires `calculator_used` once per page load, on the first input change. Carries the slug only. */
 export function useCalculatorUsage(slug: string) {
@@ -291,13 +321,16 @@ export function CostBar({ received, cost, receivedLabel }: { received: number; c
 }
 
 /** A short strip under the results for someone holding a real offer. No fees, no promises. */
-export function OfferInHand({ slug }: { slug: string }) {
+export function OfferInHand({ slug, summary }: { slug: string; summary?: string | null }) {
   return (
     <div className="rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-700">
       <span className="font-semibold text-[#323b1e]">Offer in hand?</span> Send it over and we will tell you what we see.{' '}
       <Link
         href={discoverHref(slug, null)}
-        onClick={() => trackEvent('calculator_cta_click', { slug, placement: 'offer_in_hand' })}
+        onClick={() => {
+          rememberNumbers(slug, summary)
+          trackEvent('calculator_cta_click', { slug, placement: 'offer_in_hand' })
+        }}
         className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]"
       >
         Send us the offer
@@ -310,27 +343,48 @@ export function OfferInHand({ slug }: { slug: string }) {
 export function CalculatorCta({
   slug,
   amount,
+  summary,
   title = 'Want a second set of eyes?',
   text = 'A short conversation, no obligation.',
 }: {
   slug: string
   amount: number | null
+  /** One line of figures to carry into the conversation. Nothing is offered or stored without it. */
+  summary?: string | null
   title?: string
   text?: string
 }) {
+  const share = useShareNumbers()
   return (
     <div className="mt-8 rounded-2xl p-6 text-center" style={{ backgroundColor: COLORS.background }}>
       <p className="text-lg font-semibold text-[#323b1e]">{title}</p>
       <p className="mx-auto mt-1 max-w-xl text-gray-700">{text}</p>
       <Link
         href={discoverHref(slug, amount)}
-        onClick={() => trackEvent('calculator_cta_click', { slug })}
+        onClick={() => {
+          rememberNumbers(slug, summary)
+          trackEvent('calculator_cta_click', { slug })
+        }}
         className="mt-4 inline-block"
       >
         <Button variant="default" size="lg">
           Talk it through
         </Button>
       </Link>
+      {summary && (
+        <div className="mt-3">
+          <p className="text-sm text-gray-700">We will share these numbers so you do not repeat them.</p>
+          <label className="mt-1 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-[#323b1e]">
+            <input
+              type="checkbox"
+              checked={share}
+              onChange={e => setShareNumbers(e.target.checked)}
+              className="h-4 w-4 accent-[#65773d]"
+            />
+            Share my numbers with Serve
+          </label>
+        </div>
+      )}
     </div>
   )
 }
