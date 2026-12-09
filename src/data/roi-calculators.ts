@@ -12,7 +12,7 @@
  */
 
 import type { Calculator } from '@/data/calculators'
-import { FEE_FIELD } from '@/data/calculator-ranges'
+import { FACTORING_TYPICAL, FEE_FIELD } from '@/data/calculator-ranges'
 import { formatMoney } from '@/lib/finance-math'
 import {
   ASSUMPTION_METHOD,
@@ -84,7 +84,12 @@ function costSit(id: string, label: string, description: string, values: Record<
 
 function define(config: Omit<RoiCalculator, 'fields' | 'costScenarios'> & { fields: RoiField[]; costScenarios?: RoiScenario[] }): RoiCalculator {
   const start = config.situations[0].values
-  const fields = config.fields.map(f => ({ ...f, default: start[f.id] ?? f.default }))
+  const firstReturn = config.situations.find(s => s.mode === 'return')?.values ?? {}
+  const fields = config.fields.map(f => {
+    const own = start[f.id]
+    const fallback = f.kind === 'number' && f.returnOnly && !own ? firstReturn[f.id] : undefined
+    return { ...f, default: own || fallback || f.default }
+  })
   const blank = Object.fromEntries(fields.filter(f => f.kind === 'number').map(f => [f.id, '']))
   return {
     ...config,
@@ -93,6 +98,12 @@ function define(config: Omit<RoiCalculator, 'fields' | 'costScenarios'> & { fiel
     costScenarios: config.costScenarios ?? [PLANNED],
     method: [...config.method, ASSUMPTION_METHOD, FEES_METHOD],
   }
+}
+
+/** The starting values plus the first return situation: what the worked example and the return-mode checks run on. */
+export function exampleValues(c: RoiCalculator): Record<string, string> {
+  const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+  return { ...start, ...(c.situations.find(s => s.mode === 'return')?.values ?? {}) }
 }
 
 const money0 = (s: string) => formatMoney(Number(s))
@@ -155,23 +166,23 @@ export const roiCalculators: RoiCalculator[] = [
       feeField({ range: 'fee' }),
     ],
     situations: [
-      sit('big-order', 'A big order', 'A manufacturer buys materials for a large order before the customer pays.', {
-        amount: '100000', revenue: '250000', margin: '20', factor: '1.35', months: '6', fee: '',
-      }),
-      sit('gc-wait', 'GC pays late', 'A contractor covers payroll while a general contractor takes 60 to 90 days.', {
-        amount: '70000', revenue: '110000', margin: '15', factor: '1.30', months: '3', fee: '',
-      }),
-      sit('inventory', 'Seasonal stock', 'A retailer buys inventory ahead of its busy season.', {
-        amount: '50000', revenue: '120000', margin: '30', factor: '1.30', months: '5', fee: '',
+      costSit('refinance', 'Refinance advances', 'A business replaces several short-term advances with one new financing.', {
+        amount: '300000', factor: '1.30', months: '6',
       }),
       costSit('payroll-gap', 'Payroll gap', 'A business covers payroll until a big customer finally pays.', {
         amount: '60000', factor: '1.30', months: '4',
-      }),
-      sit('second-shift', 'A second shift', 'A key machine lets the business add a shift of work.', {
-        amount: '60000', revenue: '150000', margin: '30', factor: '1.35', months: '6', fee: '',
-      }),
-      costSit('tax-bill', 'Tax bill', 'A business pays a tax bill on time to avoid penalties.', {
+      }, '60000'),
+      costSit('tax-bill', 'Tax bill', 'An owner pays a tax bill with a short deadline.', {
         amount: '40000', factor: '1.30', months: '4',
+      }, '40000'),
+      costSit('repair', 'Repair or breakdown', 'A broken machine or vehicle must be fixed to keep working.', {
+        amount: '35000', factor: '1.30', months: '4',
+      }, '35000'),
+      sit('inventory', 'Seasonal stock', 'A retailer buys inventory ahead of its busy season.', {
+        amount: '50000', revenue: '90000', margin: '20', factor: '1.30', months: '5', fee: '',
+      }),
+      sit('big-order', 'A big order', 'A manufacturer buys materials for a large order before the customer pays.', {
+        amount: '100000', revenue: '250000', margin: '20', factor: '1.35', months: '6', fee: '',
       }),
     ],
     example: (o, d) => [
@@ -246,25 +257,24 @@ export const roiCalculators: RoiCalculator[] = [
       feeField(),
     ],
     situations: [
-      sit('big-order', 'A big order', 'A manufacturer funds materials for a big customer order.', {
-        amount: '120000', revenue: '250000', margin: '20', factor: '1.25', months: '9', freq: 'weekly',
+      sit('growth', 'Growth push', 'A business hires staff or opens a second location to grow sales.', {
+        amount: '300000', revenue: '600000', margin: '20', factor: '1.28', months: '15', freq: 'weekly',
       }),
-      sit('sales-team', 'A sales team', 'A business hires two reps and expects new sales over a year.', {
-        amount: '75000', revenue: '150000', margin: '25', factor: '1.25', months: '12', freq: 'monthly',
+      costSit('refinance', 'Replace costlier debt', 'A business replaces short-term advances or a maturing loan with one payment.', {
+        amount: '300000', factor: '1.28', months: '15', freq: 'weekly',
       }),
-      sit('second-location', 'Second location', 'An owner opens a second location and counts its revenue.', {
-        amount: '150000', revenue: '400000', margin: '15', factor: '1.30', months: '18', freq: 'weekly',
+      costSit('bridge', 'Bridge to event', 'A business bridges to a closing, sale, funding round or contract payment.', {
+        amount: '400000', factor: '1.25', months: '6', freq: 'weekly',
       }),
       sit('inventory', 'Seasonal stock', 'A retailer stocks up before its season, then sells through.', {
-        amount: '60000', revenue: '150000', margin: '30', factor: '1.22', months: '9', freq: 'weekly',
+        amount: '150000', revenue: '200000', margin: '20', factor: '1.22', months: '9', freq: 'weekly',
       }),
-      sit('slow-ramp', 'A slow ramp', 'A new product line takes months to bring in sales.', {
-        amount: '80000', revenue: '100000', margin: '15', factor: '1.30', months: '9', freq: 'weekly',
-      }),
+      costSit('tax-bill', 'Tax bill', 'An owner pays a tax bill with a short deadline.', {
+        amount: '100000', factor: '1.25', months: '12', freq: 'weekly',
+      }, '100000'),
       costSit('payroll-gap', 'Payroll gap', 'A business covers payroll while a big customer pays late.', {
-        amount: '50000', factor: '1.25', months: '6', freq: 'monthly',
-      }),
-
+        amount: '60000', factor: '1.25', months: '6', freq: 'monthly',
+      }, '60000'),
     ],
     example: (o, d) => [
       `A ${money0(d.amount)} financing at a ${d.factor} factor, repaid ${d.freq} over ${d.months} months and funding ${money0(d.revenue)} of revenue at ${d.margin}% margin, earns about ${formatMoney(o.profit)}.`,
@@ -283,6 +293,7 @@ export const roiCalculators: RoiCalculator[] = [
     name: 'Invoice Factoring ROI Calculator',
     blurb: 'The fee against the work the early cash lets you take on.',
     answer: 'Factoring pays off when profit on the extra work early cash lets you take on exceeds the fee, which grows the longer your customer waits.',
+    typical: FACTORING_TYPICAL,
     howToRead: [
       'Fee: what the factor keeps, based on days until your customer pays.',
       'Cash today: the advance you get before the customer pays.',
@@ -327,21 +338,24 @@ export const roiCalculators: RoiCalculator[] = [
       plainNumber('days', 'days', 'Days until your customer pays', 'deal', 1, 365, { range: 'daysToPay' }),
     ],
     situations: [
-      sit('gc-wait', 'GC pays late', 'A contractor waits 60 to 90 days on a general contractor.', {
-        amount: '80000', revenue: '90000', margin: '15', advance: '85', fee: '2', days: '75',
+      costSit('slow-payer', 'Slow-paying customers', 'A manufacturer or contractor waits 60 to 90 days on late-paying customers.', {
+        amount: '40000', advance: '85', fee: '1.5', days: '60',
+      }, '40000'),
+      costSit('payroll-gap', 'Payroll gap', 'A staffing firm covers $120K of payroll while a big customer pays.', {
+        amount: '141176', advance: '85', fee: '1.5', days: '60',
+      }, '120000'),
+      sit('big-customer', 'A big customer', 'A distributor takes a big order on thin margins and waits for payment.', {
+        amount: '150000', revenue: '100000', margin: '4', advance: '85', fee: '1.5', days: '45',
       }),
-      costSit('payroll-gap', 'Payroll gap', 'A staffing firm meets payroll while a big customer pays.', {
-        amount: '120000', advance: '85', fee: '2', days: '60',
-      }),
-      sit('big-customer', 'A big customer', 'A manufacturer takes a second large order from a big customer.', {
-        amount: '150000', revenue: '200000', margin: '18', advance: '85', fee: '2', days: '45',
-      }),
-      sit('government', 'Government work', 'A contractor covers costs while an agency takes 60 days to pay.', {
-        amount: '200000', revenue: '150000', margin: '10', advance: '90', fee: '1.5', days: '60',
-      }),
-      sit('slow-payer', 'A slow payer', 'A thin-margin job with a customer who pays in 90 days.', {
-        amount: '50000', revenue: '30000', margin: '10', advance: '80', fee: '3', days: '90',
-      }),
+      costSit('gc-wait', 'Pay applications', 'A contractor covers costs while a general contractor pays in 60 to 90 days.', {
+        amount: '80000', advance: '85', fee: '2', days: '75',
+      }, '80000'),
+      costSit('government', 'Government work', 'A contractor covers costs while an agency takes 60 days to pay.', {
+        amount: '200000', advance: '90', fee: '1.25', days: '60',
+      }, '200000'),
+      costSit('insurance', 'Reimbursement delay', 'A clinic waits 45 to 90 days for insurers to pay.', {
+        amount: '50000', advance: '70', fee: '2', days: '60',
+      }, '50000'),
     ],
     example: (o, d) => [
       `A ${money0(d.amount)} invoice with an ${d.advance}% advance and a ${d.fee}% fee per 30 days, paid in ${d.days} days, frees cash for ${money0(d.revenue)} of extra work at ${d.margin}% margin: about ${formatMoney(o.profit)} of profit.`,
@@ -396,7 +410,7 @@ export const roiCalculators: RoiCalculator[] = [
     scenarios: [PLANNED, LOWER_REVENUE, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     costScenarios: [PLANNED, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     fields: [
-      money('amount', 'amount', 'Amount you draw', 'numbers', { hint: 'The balance, not the size of the line.' }),
+      money('amount', 'amount', 'Amount you draw', 'numbers', { hint: 'Lines usually start around $2MM; some lenders go lower.' }),
       revenueField('Extra revenue the line supports'),
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'ablApr', max: 300 }),
@@ -404,23 +418,23 @@ export const roiCalculators: RoiCalculator[] = [
       feeField(),
     ],
     situations: [
-      sit('big-customer', 'A big customer', 'A manufacturer ramps up for a large customer before it pays.', {
-        amount: '800000', revenue: '2400000', margin: '10', apr: '11', months: '12',
+      sit('growing-distributor', 'Growing fast', 'A distributor carries more receivables as its sales grow.', {
+        amount: '1500000', revenue: '3000000', margin: '8', apr: '12', months: '12',
+      }),
+      costSit('bank-exit', 'Bank pulls line', 'A bank shrinks its line and the owner needs a replacement.', {
+        amount: '2000000', apr: '12', months: '12',
+      }),
+      costSit('graduation', 'Move from factoring', 'A company moves from factoring or advances to an asset-based line.', {
+        amount: '1500000', apr: '11', months: '12',
       }),
       sit('inventory', 'Seasonal stock', 'A retailer funds inventory ahead of its busy season.', {
-        amount: '400000', revenue: '1000000', margin: '15', apr: '13', months: '6',
-      }),
-      sit('growing-distributor', 'Growing fast', 'A distributor carries more receivables as its sales grow.', {
-        amount: '600000', revenue: '1500000', margin: '8', apr: '12', months: '12',
-      }),
-      sit('draws', 'Between draws', 'A contractor floats costs between payments on a long job.', {
-        amount: '300000', revenue: '500000', margin: '12', apr: '14', months: '4',
+        amount: '1000000', revenue: '2500000', margin: '15', apr: '13', months: '6',
       }),
       sit('acquisition', 'Buying a competitor', 'An owner buys a competitor and carries its working capital.', {
-        amount: '750000', revenue: '2500000', margin: '8', apr: '12', months: '24',
+        amount: '2000000', revenue: '5000000', margin: '8', apr: '12', months: '24',
       }),
-      costSit('payroll-gap', 'Payroll gap', 'A distributor covers payroll until a large receivable is collected.', {
-        amount: '250000', apr: '12', months: '3',
+      sit('contract-facility', 'Large contract', 'A contractor funds a multi-year contract against its receivables.', {
+        amount: '3000000', revenue: '6000000', margin: '10', apr: '12', months: '12',
       }),
     ],
     example: (o, d) => [
@@ -486,22 +500,22 @@ export const roiCalculators: RoiCalculator[] = [
     ],
     situations: [
       sit('second-shift', 'A second shift', 'A machine lets the shop add a second shift of work.', {
-        amount: '120000', down: '', revenue: '10000', margin: '35', apr: '9', months: '60',
+        amount: '340000', down: '', revenue: '30000', margin: '35', apr: '9', months: '60',
       }),
-      sit('second-crew', 'A second crew', 'A contractor buys an excavator to run a second crew.', {
-        amount: '150000', down: '', revenue: '12000', margin: '30', apr: '8.5', months: '60',
+      costSit('replacement', 'A replacement', 'A worn-out machine is replaced to keep the business working.', {
+        amount: '80000', down: '', apr: '10', months: '48',
       }),
       sit('new-service', 'A new service', 'A clinic buys imaging equipment and adds a service line.', {
         amount: '200000', down: '', revenue: '14000', margin: '40', apr: '8', months: '72',
       }),
-      sit('used-machine', 'A used machine', 'A shop buys used equipment at a higher rate.', {
-        amount: '60000', down: '', revenue: '4000', margin: '35', apr: '16', months: '36',
+      sit('fleet', 'A bigger fleet', 'A contractor buys trucks to take on more jobs.', {
+        amount: '250000', down: '', revenue: '18000', margin: '30', apr: '9', months: '60',
       }),
-      sit('replacement', 'A replacement', 'A worn-out machine is replaced and adds little new revenue.', {
-        amount: '80000', down: '', revenue: '3000', margin: '40', apr: '10', months: '48',
+      sit('year-end', 'Year-end purchase', 'An owner buys needed equipment before year-end for the tax deduction.', {
+        amount: '150000', down: '', revenue: '5000', margin: '35', apr: '9', months: '60',
       }),
-      costSit('breakdown', 'Breakdown', 'A key machine fails and must be replaced to keep working.', {
-        amount: '90000', down: '', apr: '10', months: '48',
+      costSit('sale-leaseback', 'Sale-leaseback', 'An owner sells owned equipment and leases it back to free cash.', {
+        amount: '150000', down: '', apr: '11', months: '48',
       }),
     ],
     example: (o, d) => [
@@ -564,19 +578,22 @@ export const roiCalculators: RoiCalculator[] = [
     ],
     situations: [
       sit('big-order', 'A big order', 'A manufacturer has a purchase order from a big customer.', {
-        amount: '200000', supplier: '70', other: '', fee: '2.5', days: '75',
+        amount: '500000', supplier: '70', other: '', fee: '2.5', days: '75',
       }),
       sit('retail-chain', 'A chain order', 'An importer fills a retail chain order ahead of the season.', {
-        amount: '150000', supplier: '65', other: '5000', fee: '2.5', days: '90',
+        amount: '500000', supplier: '65', other: '5000', fee: '2.5', days: '90',
+      }),
+      sit('overseas-supplier', 'Overseas supplier', 'An importer prepays overseas growers and waits for its buyer.', {
+        amount: '1000000', supplier: '70', other: '', fee: '2.5', days: '90',
       }),
       sit('government', 'Government work', 'A supplier funds goods for a government contract awaiting payment.', {
         amount: '300000', supplier: '80', other: '', fee: '2', days: '90',
       }),
-      sit('repeat-buyer', 'A repeat buyer', 'A distributor fills a rush order for a steady customer.', {
-        amount: '90000', supplier: '60', other: '', fee: '2.5', days: '60',
+      sit('repeat-buyer', 'A repeat buyer', 'A distributor fills a rush order for a steady buyer on thin margin.', {
+        amount: '250000', supplier: '92', other: '', fee: '2.5', days: '90',
       }),
-      sit('thin-margin', 'A thin margin', 'A thin-margin order with a customer who pays in 120 days.', {
-        amount: '100000', supplier: '88', other: '', fee: '3', days: '120',
+      costSit('hold-price', 'Hold the price', 'A supplier wants payment up front to hold price and terms.', {
+        amount: '150000', supplier: '70', other: '', fee: '2.5', days: '45',
       }),
     ],
     example: (o, d) => [
@@ -640,20 +657,23 @@ export const roiCalculators: RoiCalculator[] = [
       feeField(),
     ],
     situations: [
-      sit('closing', 'To a closing', 'A buyer needs a bridge until a property closing is funded.', {
-        amount: '400000', revenue: '700000', margin: '15', apr: '15', points: '2', months: '4',
+      costSit('closing', 'To a closing', 'A buyer needs a bridge until a property closing is funded.', {
+        amount: '1000000', apr: '13', points: '2', months: '6',
       }),
-      sit('sale', 'To a sale', 'An owner bridges the gap until a business sale closes.', {
-        amount: '600000', revenue: '900000', margin: '10', apr: '13', points: '1.5', months: '9',
+      costSit('sale', 'To a sale', 'An owner bridges the gap until a business sale closes.', {
+        amount: '600000', apr: '13', points: '1.5', months: '9',
       }),
-      sit('acquisition', 'An acquisition', 'A buyer closes a competitor before long-term financing arrives.', {
-        amount: '1000000', revenue: '2500000', margin: '8', apr: '14', points: '2', months: '6',
+      costSit('refinance', 'Until a refinance', 'A bridge carries a business until a bank loan refinances it.', {
+        amount: '500000', apr: '14', points: '2', months: '8',
       }),
       sit('mobilization', 'Contract start-up', 'A contractor funds mobilization costs before government payments begin.', {
         amount: '300000', revenue: '600000', margin: '12', apr: '12', points: '1', months: '5',
       }),
-      sit('refinance', 'Until a refinance', 'A bridge carries a business until a bank loan refinances it.', {
-        amount: '250000', revenue: '300000', margin: '10', apr: '16', points: '2', months: '8',
+      sit('acquisition', 'An acquisition', 'A buyer closes a competitor before long-term financing arrives.', {
+        amount: '1000000', revenue: '1500000', margin: '5', apr: '14', points: '2', months: '6',
+      }),
+      costSit('appraisal-gap', 'An appraisal gap', 'A low appraisal leaves a gap behind the main loan.', {
+        amount: '300000', apr: '15', points: '2', months: '4',
       }),
     ],
     example: (o, d) => [
@@ -717,13 +737,19 @@ export const roiCalculators: RoiCalculator[] = [
     ],
     situations: [
       sit('competitor', 'Buying a competitor', 'An owner buys a competitor and takes over its customers.', {
-        amount: '800000', revenue: '1200000', margin: '12', apr: '11.5', fee: '', wait: '10',
+        amount: '1250000', revenue: '1800000', margin: '12', apr: '11.5', fee: '', wait: '10',
       }),
       sit('second-location', 'Second location', 'An owner opens a second location and counts its yearly revenue.', {
-        amount: '400000', revenue: '500000', margin: '15', apr: '10.5', fee: '', wait: '8',
+        amount: '600000', revenue: '700000', margin: '15', apr: '10.5', fee: '', wait: '8',
       }),
-      sit('expansion', 'Slow-building growth', 'A business hires to grow, but new revenue builds slowly.', {
-        amount: '300000', revenue: '150000', margin: '10', apr: '10', fee: '', wait: '6',
+      costSit('buy-building', 'Buy the building', 'An owner buys the premises instead of paying rent.', {
+        amount: '1000000', apr: '9.5', fee: '', wait: '12',
+      }),
+      costSit('refinance', 'Refinance costly debt', 'An owner replaces short-term advances with a long SBA loan.', {
+        amount: '600000', apr: '10', fee: '', wait: '12',
+      }),
+      sit('equipment', 'Long-life equipment', 'A business buys equipment that lasts ten years.', {
+        amount: '500000', revenue: '100000', margin: '15', apr: '10', fee: '', wait: '10',
       }),
       sit('contract', 'A contract', 'A contract will not wait, and the SBA loan takes 10 extra weeks.', {
         amount: '200000', revenue: '600000', margin: '20', apr: '9', fee: '', wait: '10',
@@ -782,7 +808,7 @@ export const roiCalculators: RoiCalculator[] = [
     scenarios: [PLANNED, LOWER_REVENUE, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     costScenarios: [PLANNED, { id: 'longer', label: 'Balance stays 3 months longer', add: { months: 3 } }],
     fields: [
-      money('amount', 'amount', 'Amount you draw', 'numbers'),
+      money('amount', 'amount', 'Amount you draw', 'numbers', { hint: 'The average balance, not the size of the line.' }),
       revenueField('Revenue the draw brings in'),
       marginField(),
       percent('apr', 'apr', 'Yearly rate (APR)', 'deal', { range: 'locApr', max: 300 }),
@@ -791,23 +817,23 @@ export const roiCalculators: RoiCalculator[] = [
     ],
     situations: [
       sit('inventory', 'Seasonal stock', 'A retailer draws on the line to stock up ahead of the season.', {
-        amount: '80000', revenue: '160000', margin: '30', apr: '16', months: '5', fee: '',
+        amount: '100000', revenue: '200000', margin: '30', apr: '16', months: '5', fee: '',
       }),
       costSit('payroll-gap', 'Payroll gap', 'A business draws to cover payroll until a big customer pays.', {
-        amount: '60000', apr: '20', months: '2',
+        amount: '100000', apr: '18', months: '2', fee: '',
+      }, '100000'),
+      costSit('refinance', 'Refinance advances', 'A business replaces advances or a maturing bank line with a new line.', {
+        amount: '150000', apr: '18', months: '12', fee: '',
       }),
-      sit('draws', 'Between payments', 'A contractor draws to cover materials between project payments.', {
-        amount: '50000', revenue: '75000', margin: '18', apr: '18', months: '3', fee: '1',
+      costSit('draws', 'Between payments', 'A contractor keeps a balance drawn for materials between project payments.', {
+        amount: '120000', apr: '18', months: '36', fee: '',
       }),
       sit('big-order', 'A big order', 'A manufacturer draws to buy materials for a big order.', {
-        amount: '100000', revenue: '220000', margin: '15', apr: '18', months: '4', fee: '',
+        amount: '120000', revenue: '200000', margin: '6', apr: '18', months: '6', fee: '',
       }),
-      sit('lingering', 'Lingering balance', 'A balance is drawn for a slow stretch and never fully repaid.', {
-        amount: '75000', revenue: '100000', margin: '15', apr: '24', months: '18', fee: '',
-      }),
-      costSit('tax-bill', 'Tax bill', 'A business draws to pay a tax bill on time.', {
-        amount: '40000', apr: '18', months: '3',
-      }),
+      costSit('unexpected-bill', 'An unexpected bill', 'An owner draws to pay a tax bill or an urgent repair.', {
+        amount: '50000', apr: '18', months: '3', fee: '',
+      }, '50000'),
     ],
     example: (o, d) => [
       `Drawing ${money0(d.amount)} at ${d.apr}% for ${d.months} months to fund ${money0(d.revenue)} of revenue at ${d.margin}% margin earns about ${formatMoney(o.profit)}.`,
@@ -870,7 +896,7 @@ export const roiCalculators: RoiCalculator[] = [
     ],
     situations: [
       sit('season', 'Seasonal stock', 'A retailer buys inventory ahead of its busy season.', {
-        amount: '60000', revenue: '100000', margin: '40', apr: '18', days: '90',
+        amount: '300000', revenue: '500000', margin: '30', apr: '18', days: '90',
       }),
       sit('restock', 'Restocking best sellers', 'An online brand restocks its best sellers before a promotion.', {
         amount: '80000', revenue: '150000', margin: '35', apr: '20', days: '75',
@@ -878,8 +904,14 @@ export const roiCalculators: RoiCalculator[] = [
       sit('price-break', 'Volume discount', 'A distributor buys more to earn a supplier price break.', {
         amount: '150000', revenue: '195000', margin: '22', apr: '15', days: '120',
       }),
+      sit('retailer', 'A retailer shelf', 'A brand fills a big-box order that pays in 60 to 90 days.', {
+        amount: '300000', revenue: '450000', margin: '25', apr: '18', days: '120',
+      }),
       sit('slow-seller', 'Stock that sits', 'Seasonal stock that sells slowly, with the loan running meanwhile.', {
         amount: '100000', revenue: '125000', margin: '20', apr: '30', days: '300',
+      }),
+      costSit('supplier-terms', 'Keep supplier terms', 'An owner pays a supplier early to keep terms or a discount.', {
+        amount: '100000', apr: '18', days: '30',
       }),
     ],
     example: (o, d) => [

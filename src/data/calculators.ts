@@ -9,6 +9,7 @@
  * Copy budgets (scripts/verify-calculators.ts): answer <= 30 words, how-to-read items <= 14, FAQ answers <= 45.
  */
 
+import { FACTORING_TYPICAL } from '@/data/calculator-ranges'
 import { formatMoney, priceOffer } from '@/lib/finance-math'
 import { roiCalculators } from '@/data/roi-calculators'
 import { ASSUMPTION_METHOD, FEES_METHOD } from '@/lib/roi-models'
@@ -33,6 +34,8 @@ export interface Calculator {
   blurb: string
   /** One answer sentence, 25 words or fewer. */
   answer: string
+  /** Optional one-line "Typical: ..." under the answer. Built from src/data/calculator-ranges.ts. */
+  typical?: string
   howToRead: string[]
   faqs: CalculatorFaq[]
   method: string[]
@@ -217,7 +220,8 @@ const coreCalculators: Calculator[] = [
     subhead: 'What does invoice factoring really cost per year?',
     name: 'Invoice Factoring Cost Calculator',
     blurb: 'See the advance, fee, rebate and yearly cost.',
-    answer: 'A 2% fee per 30 days on a $40,000 invoice is $800 a month, and it grows the longer your customer takes to pay.',
+    answer: 'A 1.5% fee per 30 days on a $40,000 invoice is $600 a month, and it grows the longer your customer takes to pay.',
+    typical: FACTORING_TYPICAL,
     howToRead: [
       'Advance: the invoice times the advance rate, paid today.',
       'Rebate: what is left after the advance and the fee.',
