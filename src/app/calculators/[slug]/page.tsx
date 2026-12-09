@@ -5,8 +5,9 @@ import { Section, Container, Heading, FadeIn } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getFAQPageSchema, getWebPageSchema } from '@/lib/schema-generators'
-import { lastUpdated } from '@/data/last-updated.generated'
+import { routeLastModified } from '@/data/last-updated.generated'
 import { getCalculator, getCalculatorIds } from '@/data/calculators'
+import { COST_TWIN } from '@/data/roi-calculators'
 import { fundingSolutions } from '@/data/solutions'
 import { FAQSection } from '@/components/FAQSection'
 import { RelatedSolutions } from '@/components/RelatedSolutions'
@@ -56,7 +57,9 @@ export default async function CalculatorPage({ params }: Props) {
 
   const url = `https://servefunding.com/calculators/${c.id}`
   const example = workedExample(c.id)
-  const dateModified = lastUpdated('src/data/calculators.ts')
+  const dateModified = routeLastModified('/calculators/[slug]').toISOString().slice(0, 10)
+  const twinId = COST_TWIN[c.id]
+  const twin = twinId ? getCalculator(twinId) : undefined
 
   const appSchema = {
     '@context': 'https://schema.org',
@@ -69,6 +72,8 @@ export default async function CalculatorPage({ params }: Props) {
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
+    dateModified,
+    inLanguage: 'en-US',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     publisher: { '@type': 'Organization', '@id': 'https://servefunding.com' },
   }
@@ -138,6 +143,14 @@ export default async function CalculatorPage({ params }: Props) {
               </ul>
             </details>
             <p className="mt-3 text-sm text-gray-600">Estimates for learning. Not an offer or advice.</p>
+            {twin && (
+              <p className="mt-1 text-sm text-gray-600">
+                Just the yearly cost?{' '}
+                <Link href={`/calculators/${twin.id}`} className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]">
+                  {twin.name}
+                </Link>
+              </p>
+            )}
           </div>
         </Container>
       </Section>

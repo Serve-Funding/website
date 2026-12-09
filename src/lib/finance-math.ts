@@ -415,6 +415,63 @@ export function evaluatePayoff(
   }
 }
 
+/** Interest-only cost of carrying a balance for `months` at a yearly rate: a revolving line, a bridge, stock on a shelf. */
+export function revolvingCost(amount: number, apr: number, months: number): number | null {
+  if (!isNum(amount) || amount <= 0 || amount > MAX_AMOUNT) return null
+  if (!isNum(apr) || apr < 0 || apr > MAX_APR) return null
+  if (!isNum(months) || months <= 0 || months > MAX_TERM_MONTHS) return null
+  return amount * apr * (months / 12)
+}
+
+export interface PurchaseOrderInput {
+  /** What your customer will pay for the order. */
+  poValue: number
+  /** The supplier's price as a decimal share of the order (0.7 = 70%). The lender pays this. */
+  supplierPct: number
+  feePctPer30: number
+  /** Days from funding the supplier to being paid. */
+  days: number
+  /** Your other costs on the order, in dollars. */
+  other?: number
+}
+
+export interface PurchaseOrderResult {
+  funded: number
+  fee: number
+  /** The order less the supplier's price and your other costs, before the fee. */
+  profit: number
+  netGain: number
+}
+
+export function checkPurchaseOrder(p: Partial<PurchaseOrderInput>): string | null {
+  if (!isNum(p.poValue) || p.poValue <= 0 || p.poValue > MAX_AMOUNT) return 'Enter the value of the purchase order, greater than zero.'
+  if (!isNum(p.supplierPct) || p.supplierPct <= 0 || p.supplierPct >= 1) return 'Enter the supplier cost as a share of the order, between 1% and 99%.'
+  if (!isNum(p.feePctPer30) || p.feePctPer30 < 0 || p.feePctPer30 > 0.2) return 'Enter a fee between 0% and 20% per 30 days.'
+  if (!isNum(p.days) || p.days < 1 || p.days > 365) return 'Enter between 1 and 365 days until you are paid.'
+  if (p.other !== undefined && (!isNum(p.other) || p.other < 0 || p.other > MAX_AMOUNT)) return 'Enter your other costs as zero or more.'
+  return null
+}
+
+export function pricePurchaseOrder(p: PurchaseOrderInput): PurchaseOrderResult | null {
+  if (checkPurchaseOrder(p) !== null) return null
+  const funded = p.poValue * p.supplierPct
+  const fee = funded * p.feePctPer30 * (p.days / 30)
+  const profit = p.poValue - funded - (p.other ?? 0)
+  return { funded, fee, profit, netGain: profit - fee }
+}
+
+/** Profit given up while money arrives `weeks` late: the plan's profit spread evenly over `horizonWeeks`. */
+export function costOfWaiting(profit: number, horizonWeeks: number, weeks: number): number | null {
+  if (!isNum(profit) || profit < 0 || !isNum(horizonWeeks) || horizonWeeks <= 0 || !isNum(weeks) || weeks < 0) return null
+  return (profit / horizonWeeks) * weeks
+}
+
+/** Months until `monthlyProfit` has repaid `outlay`. Null when there is no profit to repay it with. */
+export function paybackMonths(outlay: number, monthlyProfit: number): number | null {
+  if (!isNum(outlay) || outlay < 0 || !isNum(monthlyProfit) || monthlyProfit <= 0) return null
+  return outlay / monthlyProfit
+}
+
 export const MORTGAGE = { principal: 500000, apr: 0.05, years: 30 } as const
 
 /** The opening example on the hub and the loan tool, computed so the figures cannot drift from the math. */
