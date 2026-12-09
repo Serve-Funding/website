@@ -17,6 +17,7 @@ import {
   type Frequency,
   type OfferInput,
 } from '@/lib/finance-math'
+import { FEE_FIELD } from '@/data/calculator-ranges'
 import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'factor-rate-to-apr'
@@ -87,7 +88,7 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
           <NumberField id="fr-factor" label="Factor rate" range="factor" value={factor} onChange={on(setFactor)} />
           <NumberField id="fr-term" label="Term in months" range="factorTerm" value={termMonths} onChange={on(setTermMonths)} />
           <FrequencyField name="fr-freq" value={freq} onChange={on(setFreq)} />
-          <NumberField id="fr-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} />
+          <NumberField id="fr-fee" label={FEE_FIELD.label} suffix="%" range="fee" hint={FEE_FIELD.caption} value={feePct} onChange={on(setFeePct)} />
           <NumberField id="fr-revenue" label="Monthly revenue (optional)" prefix="$" value={revenue} onChange={on(setRevenue)} hint="Shows payments as a share of revenue." />
         </div>
 
