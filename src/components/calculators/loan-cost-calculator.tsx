@@ -13,6 +13,7 @@ import {
   priceOffer,
   type OfferInput,
 } from '@/lib/finance-math'
+import { FEE_FIELD } from '@/data/calculator-ranges'
 import { CalculatorCta, CostBar, ExampleChips, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'total-cost-of-a-loan'
@@ -63,7 +64,7 @@ export function LoanCostCalculator({ prefill }: { prefill?: CalculatorPrefill })
           <NumberField id="lc-funding" label="Loan amount" prefix="$" value={funding} onChange={on(setFunding)} />
           <NumberField id="lc-apr" label="Yearly interest rate (APR)" suffix="%" range="loanApr" value={apr} onChange={on(setApr)} />
           <NumberField id="lc-term" label="Term in months" range="loanTerm" value={termMonths} onChange={on(setTermMonths)} />
-          <NumberField id="lc-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={feePct} onChange={on(setFeePct)} />
+          <NumberField id="lc-fee" label={FEE_FIELD.label} suffix="%" range="fee" hint={FEE_FIELD.caption} value={feePct} onChange={on(setFeePct)} />
         </div>
 
         <div aria-live="polite" className="space-y-4">

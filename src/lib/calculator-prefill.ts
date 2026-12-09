@@ -6,12 +6,14 @@
  *   factor-rate-to-apr            amount, factor, months, freq (daily|weekly|monthly), fee (percent), revenue
  *   total-cost-of-a-loan          amount, apr (percent), months, fee (percent)
  *   invoice-factoring-cost        invoice, advance (percent), fee (percent per 30 days), days
- *   alternative-funding-roi-calculator  amount, months, revenue, margin (percent),
- *                                  situation (big-order|inventory|equipment|slow-payers|growth|acquisition)
+ *   alternative-funding-roi-calculator  amount, months, revenue, margin (percent), protects (dollars),
+ *                                  situation (big-order|inventory|equipment|slow-payers|growth|acquisition|
+ *                                  payroll-gap|tax-bill; the last two are cost-only: no revenue or margin)
  *   compare-offers                revenue only
  *   <product>-roi-calculator      situation (that product's example), plus the product's own params, listed per
  *                                 field in src/data/roi-calculators.ts: amount, months, revenue, margin, factor, fee,
- *                                 freq (weekly|monthly), advance, days, apr, down, supplier, other, points, wait.
+ *                                 freq (weekly|monthly), advance, days, apr, down, supplier, other, points, wait,
+ *                                 and, on pages that have cost-only examples, protects (dollars).
  *                                 Equipment revenue is per month; SBA revenue is per year.
  *   any tool                      from=funding shows a neutral "example numbers from a funding story" note
  *
@@ -38,6 +40,8 @@ export interface PrefillValues {
   feePctPer30?: string
   daysOpen?: string
   margin?: string
+  /** Cost-only runs: dollars the money protects. */
+  protects?: string
   situation?: string
   /** Per-product ROI calculators: field id to the value typed into it. */
   roi?: Record<string, string>
@@ -86,6 +90,7 @@ const NUMBERS: Record<string, NumberSpec[]> = {
     { param: 'months', field: 'termMonths', ...MONTHS },
     { param: 'revenue', field: 'revenue', ...AMOUNT },
     { param: 'margin', field: 'margin', min: 0, max: L.maxMarginPct, allowZero: true },
+    { param: 'protects', field: 'protects', ...AMOUNT },
   ],
   'compare-offers': [{ param: 'revenue', field: 'revenue', ...AMOUNT }],
 }
@@ -114,8 +119,9 @@ export function parsePrefill(slug: string, params: ParamSource): CalculatorPrefi
       values.situation = situation
       values.funding = example.amount
       values.termMonths = example.termMonths
-      values.revenue = example.revenue
-      values.margin = example.margin
+      if (example.revenue) values.revenue = example.revenue
+      if (example.margin) values.margin = example.margin
+      if (example.protects) values.protects = example.protects
     }
   }
 
@@ -139,6 +145,11 @@ export function parsePrefill(slug: string, params: ParamSource): CalculatorPrefi
       if (v !== undefined) roiValues[f.id] = v
     }
     if (Object.keys(roiValues).length > 0) values.roi = roiValues
+    if (roi.situations.some(s => s.mode === 'cost-only')) {
+      const protects = readNumber(params.get('protects'), AMOUNT)
+      if (protects !== undefined) values.protects = protects
+      else if (example?.protects) values.protects = example.protects
+    }
   }
 
   for (const spec of NUMBERS[slug] ?? []) {

@@ -4,10 +4,15 @@ import { useState } from 'react'
 import { PAYOFF_DEFAULTS, PAYOFF_SITUATIONS, type PayoffSituation } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import { buildSummary } from '@/lib/calculator-context'
+import { FEE_FIELD } from '@/data/calculator-ranges'
+import { ASSUMPTION_LINE, COST_ONLY_LINE, costOnlySummary } from '@/lib/roi-models'
 import {
+  checkCostOnly,
   checkOffer,
   checkPayoff,
+  evaluateCostOnly,
   evaluatePayoff,
+  formatCentsRange,
   formatMoney,
   formatPct,
   parseNumber,
@@ -17,6 +22,7 @@ import {
 } from '@/lib/finance-math'
 import {
   CalculatorCta,
+  CostChip,
   ExampleChips,
   Group,
   NumberField,
@@ -35,6 +41,11 @@ const SCENARIOS: ReadonlyArray<{ value: PayoffScenario; label: string }> = [
   { value: 'planned', label: 'As planned' },
   { value: 'lower-revenue', label: 'Revenue 20% lower' },
   { value: 'late-payment', label: 'Customer pays 30 days late' },
+]
+
+const COST_SCENARIOS: ReadonlyArray<{ value: PayoffScenario; label: string }> = [
+  { value: 'planned', label: 'As planned' },
+  { value: 'late-payment', label: 'Takes 1 month longer' },
 ]
 
 const signed = (n: number) => (n < 0 ? `-${formatMoney(-n)}` : formatMoney(n))
@@ -57,6 +68,8 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const startSituation = v.situation ?? (Object.keys(v).length === 0 ? 'big-order' : null)
 
   const [situation, setSituation] = useState<string | null>(startSituation)
+  const [mode, setMode] = useState<PayoffSituation['mode']>(PAYOFF_SITUATIONS.find(s => s.id === startSituation)?.mode ?? 'return')
+  const [protects, setProtects] = useState(v.protects ?? '')
   const [amount, setAmount] = useState(v.funding ?? PAYOFF_DEFAULTS.amount)
   const [termMonths, setTermMonths] = useState(v.termMonths ?? PAYOFF_DEFAULTS.termMonths)
   const [revenue, setRevenue] = useState(v.revenue ?? PAYOFF_DEFAULTS.revenue)
@@ -75,6 +88,8 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const load = (s: PayoffSituation) => {
     touch()
     setSituation(s.id)
+    setMode(s.mode)
+    setProtects(s.protects)
     setAmount(s.amount)
     setTermMonths(s.termMonths)
     setRevenue(s.revenue)
@@ -89,7 +104,9 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
     revenue: parseNumber(revenue),
     margin: parseNumber(margin) / 100,
   }
-  const problem = checkPayoff(input)
+  const costOnly = mode === 'cost-only'
+  const costInput = { amount: input.amount, termMonths: input.termMonths, protects: protects.trim() === '' ? 0 : parseNumber(protects) }
+  const problem = costOnly ? checkCostOnly(costInput) : checkPayoff(input)
 
   let offer: YourOffer | null = null
   let offerProblem: string | null = null
@@ -107,11 +124,21 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
     if (!offerProblem) offer = { pricing: offerPricing, rate: offerPricing === 'factor' ? rate : rate / 100, feePct }
   }
 
-  const result = problem ? null : evaluatePayoff(input, scenario, offer)
+  const result = problem || costOnly ? null : evaluatePayoff(input, scenario, offer)
+  const costResult = problem || !costOnly ? null : evaluateCostOnly(costInput, scenario, offer)
   const rows = result ? [...result.structures, ...(result.offer ? [result.offer] : [])] : []
+  const costRows = costResult ? [...costResult.structures, ...(costResult.offer ? [costResult.offer] : [])] : []
   const gains = result ? result.structures.map(s => s.netGain) : []
+  const shown = result ?? costResult
+  const costText = costResult ? moneyRange(costResult.costRange.min, costResult.costRange.max, formatMoney) : ''
 
-  const summary = result
+  const summary = costResult
+    ? costOnlySummary(
+        'Alternative Funding ROI',
+        `${formatMoney(input.amount)} for ${input.termMonths} months${costInput.protects > 0 ? `, protects ${formatMoney(costInput.protects)}` : ''}`,
+        costText,
+      )
+    : result
     ? buildSummary('Alternative Funding ROI', `${formatMoney(input.amount)} needed for ${input.termMonths} months, expects ${formatMoney(input.revenue)} revenue at ${parseNumber(margin)}% margin`, [
         `cost ${moneyRange(result.costRange.min, result.costRange.max, formatMoney)}`,
         `net gain ${moneyRange(Math.min(...gains), Math.max(...gains), signed)}`,
@@ -132,23 +159,36 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
               {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>
             <NumberField id="pf-amount" label="Money you need" prefix="$" value={amount} onChange={on(setAmount)} />
-            <NumberField
-              id="pf-revenue"
-              label="Revenue this money brings in"
-              prefix="$"
-              range="payoffRevenue"
-              value={revenue}
-              onChange={on(setRevenue)}
-            />
-            <NumberField
-              id="pf-margin"
-              label="Margin on that revenue"
-              suffix="%"
-              range="payoffMargin"
-              value={margin}
-              onChange={on(setMargin)}
-              hint="Revenue minus direct costs."
-            />
+            {costOnly ? (
+              <NumberField
+                id="pf-protects"
+                label="What this protects"
+                prefix="$"
+                value={protects}
+                onChange={on(setProtects)}
+                hint="Optional. The payroll, tax bill or contract at risk."
+              />
+            ) : (
+              <>
+                <NumberField
+                  id="pf-revenue"
+                  label="Revenue this money brings in"
+                  prefix="$"
+                  range="payoffRevenue"
+                  value={revenue}
+                  onChange={on(setRevenue)}
+                />
+                <NumberField
+                  id="pf-margin"
+                  label="Margin on that revenue"
+                  suffix="%"
+                  range="payoffMargin"
+                  value={margin}
+                  onChange={on(setMargin)}
+                  hint="Revenue minus direct costs."
+                />
+              </>
+            )}
           </Group>
 
           <Group title="The deal">
@@ -178,7 +218,7 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
                   value={offerRate}
                   onChange={on(setOfferRate)}
                 />
-                <NumberField id="pf-offer-fee" label="Upfront fee (optional)" suffix="%" range="fee" value={offerFee} onChange={on(setOfferFee)} />
+                <NumberField id="pf-offer-fee" label={FEE_FIELD.label} suffix="%" range="fee" hint={FEE_FIELD.caption} value={offerFee} onChange={on(setOfferFee)} />
                 {offerProblem && <Notice>{offerProblem}</Notice>}
               </div>
             </details>
@@ -191,19 +231,69 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
               id="pf-scenario"
               label="What if it goes wrong?"
               value={scenario}
-              options={SCENARIOS}
+              options={costOnly ? COST_SCENARIOS : SCENARIOS}
               onChange={s => {
                 touch()
                 setScenario(s)
               }}
             />
           </div>
-          {!result ? (
+          {!shown ? (
             <Notice>{problem ?? 'These numbers cannot be priced. Check the term and the amount.'}</Notice>
-          ) : (
+          ) : costResult ? (
             <>
               <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label="Expected profit" value={formatMoney(result.profit)} />
+                <Stat label="Cost of the money" value={costText} />
+                <Stat label="Per dollar" value={formatCentsRange(costResult.perDollarRange.min, costResult.perDollarRange.max)} />
+                <Stat label="Per month" value={moneyRange(costResult.perMonthRange.min, costResult.perMonthRange.max, formatMoney)} />
+                {costResult.shareRange && (
+                  <Stat
+                    label="Cost as a share of what it protects"
+                    value={pctRange(costResult.shareRange.min, costResult.shareRange.max)}
+                  />
+                )}
+              </dl>
+
+              <div className="overflow-hidden rounded-xl border border-gray-200">
+                <table className="w-full text-left text-sm">
+                  <caption className="sr-only">Cost by funding structure</caption>
+                  <thead className="bg-gray-50 text-xs text-gray-600">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 font-semibold">Structure</th>
+                      <th scope="col" className="px-2 py-2 text-right font-semibold">Cost</th>
+                      <th scope="col" className="hidden px-3 py-2 font-semibold sm:table-cell"><span className="sr-only">Comparison</span></th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200">
+                    {costRows.map(r => (
+                      <tr key={r.id}>
+                        <th scope="row" className="px-3 py-2.5 font-semibold text-[#323b1e]">
+                          {r.label}
+                          <span className="block text-xs font-normal text-gray-600">{r.detail}</span>
+                          <span className="mt-1.5 block sm:hidden">
+                            <CostChip level={r.chip} />
+                          </span>
+                        </th>
+                        <td className="px-2 py-2.5 text-right font-semibold tabular-nums text-[#323b1e]">{formatMoney(r.cost)}</td>
+                        <td className="hidden px-3 py-2.5 sm:table-cell">
+                          <CostChip level={r.chip} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="text-sm text-gray-800">{COST_ONLY_LINE}</p>
+              {scenario === 'late-payment' && (
+                <Notice>Factor-rate cost is set up front, so a late payout strains cash flow instead. The bank loan costs more.</Notice>
+              )}
+              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
+            </>
+          ) : result && (
+            <>
+              <dl className="grid gap-3 sm:grid-cols-2">
+                <Stat label="Expected profit" value={formatMoney(result.profit)} sub={ASSUMPTION_LINE} />
                 <Stat label="Net gain after the cost of the money" value={moneyRange(Math.min(...gains), Math.max(...gains), signed)} />
               </dl>
 
@@ -256,8 +346,8 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
         </div>
       </div>
 
-      <div className="mt-6">{result && <OfferInHand slug={SLUG} summary={summary} />}</div>
-      <CalculatorCta slug={SLUG} amount={result ? input.amount : null} summary={summary} />
+      <div className="mt-6">{shown && <OfferInHand slug={SLUG} summary={summary} />}</div>
+      <CalculatorCta slug={SLUG} amount={shown ? input.amount : null} summary={summary} />
     </div>
   )
 }

@@ -403,4 +403,11 @@ export function VerdictChip({ level }: { level: keyof typeof CHIP_TONE }) {
   return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${CHIP_TONE[level]}`}>{CHIP_LABEL[level]}</span>
 }
 
+const COST_CHIP_LABEL = { lowest: 'Lowest cost', higher: 'Higher cost' } as const
+
+/** Neutral by design: with no return to weigh, a lower cost is not a verdict. */
+export function CostChip({ level }: { level: keyof typeof COST_CHIP_LABEL }) {
+  return <span className="inline-block whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-800">{COST_CHIP_LABEL[level]}</span>
+}
+
 export { FREQUENCY_LABEL }

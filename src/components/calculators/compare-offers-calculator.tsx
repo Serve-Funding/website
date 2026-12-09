@@ -20,6 +20,7 @@ import {
   priceOffer,
   type OfferResult,
 } from '@/lib/finance-math'
+import { FEE_FIELD } from '@/data/calculator-ranges'
 import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Segmented, Stat, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'compare-offers'
@@ -114,7 +115,7 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
                 <NumberField id={`${id}-funding`} label="Amount" prefix="$" value={o.funding} onChange={funding => update(i, { funding })} />
                 <NumberField id={`${id}-term`} label="Term in months" range={o.pricing === 'factor' ? 'factorTerm' : 'loanTerm'} value={o.termMonths} onChange={termMonths => update(i, { termMonths })} />
                 <FrequencyField name={`${id}-freq`} value={o.freq} onChange={freq => update(i, { freq })} />
-                <NumberField id={`${id}-fee`} label="Upfront fee (optional)" suffix="%" range="fee" value={o.feePct} onChange={feePct => update(i, { feePct })} />
+                <NumberField id={`${id}-fee`} label={FEE_FIELD.label} suffix="%" range="fee" hint={i === 0 ? FEE_FIELD.caption : undefined} value={o.feePct} onChange={feePct => update(i, { feePct })} />
               </div>
 
               <div aria-live="polite" className="mt-5 space-y-3 border-t border-gray-200 pt-5">

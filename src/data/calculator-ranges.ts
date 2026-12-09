@@ -247,3 +247,9 @@ export function rangeNote(key: RangeKey, value: number): RangeNote | null {
   if (above !== undefined && r.high && value > above) return r.high
   return null
 }
+
+/** The one fee field on every tool that prices an offer: a percent of the funded amount, taken out of the cash you receive. */
+export const FEE_FIELD = {
+  label: 'Fees in your quote (optional)',
+  caption: 'Broker or origination fees count. Check your quote.',
+} as const

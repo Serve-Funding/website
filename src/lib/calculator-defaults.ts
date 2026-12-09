@@ -98,7 +98,7 @@ export const COMPARE_EXAMPLE: { revenue: string; offers: CompareOfferDefaults[] 
   ],
 }
 
-export const PAYOFF_SITUATION_IDS = ['big-order', 'inventory', 'equipment', 'slow-payers', 'growth', 'acquisition'] as const
+export const PAYOFF_SITUATION_IDS = ['big-order', 'inventory', 'equipment', 'slow-payers', 'growth', 'acquisition', 'payroll-gap', 'tax-bill'] as const
 export type PayoffSituationId = (typeof PAYOFF_SITUATION_IDS)[number]
 
 export interface PayoffSituation {
@@ -106,11 +106,15 @@ export interface PayoffSituation {
   label: string
   /** One line, 14 words or fewer. */
   description: string
+  /** 'cost-only' is a must-pay need: only the cost of the money is shown, so revenue and margin are blank. */
+  mode: 'return' | 'cost-only'
   amount: string
   termMonths: string
   revenue: string
   /** Percent. */
   margin: string
+  /** Cost-only: what the money protects, in dollars. Blank for none. */
+  protects: string
 }
 
 /** Situation chips. Each loads an editable example, never a quote. */
@@ -120,56 +124,90 @@ export const PAYOFF_SITUATIONS: readonly PayoffSituation[] = [
     label: 'A big order',
     description:
       'A manufacturer buys materials to build a large customer order before payment.',
+    mode: 'return',
     amount: '100000',
     termMonths: '6',
     revenue: '250000',
     margin: '20',
+    protects: '',
   },
   {
     id: 'inventory',
     label: 'Seasonal inventory',
     description: 'A retailer buys inventory ahead of its busy season and sells through it.',
+    mode: 'return',
     amount: '60000',
     termMonths: '6',
     revenue: '150000',
     margin: '35',
+    protects: '',
   },
   {
     id: 'equipment',
     label: 'Equipment',
     description: 'A business buys a machine that lets it take on more work.',
+    mode: 'return',
     amount: '120000',
     termMonths: '24',
     revenue: '200000',
     margin: '30',
+    protects: '',
   },
   {
     id: 'slow-payers',
     label: 'Slow payers',
     description:
       'A contractor covers payroll and materials while waiting 60 to 90 days for payment.',
+    mode: 'return',
     amount: '80000',
     termMonths: '3',
     revenue: '120000',
     margin: '15',
+    protects: '',
   },
   {
     id: 'growth',
     label: 'Growth push',
     description: 'A business hires a sales team and expects new revenue over a year.',
+    mode: 'return',
     amount: '75000',
     termMonths: '12',
     revenue: '150000',
     margin: '20',
+    protects: '',
   },
   {
     id: 'acquisition',
     label: 'Acquisition',
     description: 'An owner buys a competitor or second location and counts its revenue.',
+    mode: 'return',
     amount: '250000',
     termMonths: '24',
     revenue: '600000',
     margin: '15',
+    protects: '',
+  },
+  {
+    id: 'payroll-gap',
+    label: 'Payroll gap',
+    description: 'A business covers payroll until a big customer pays.',
+    mode: 'cost-only',
+    amount: '80000',
+    termMonths: '3',
+    revenue: '',
+    margin: '',
+    protects: '120000',
+  },
+  {
+    id: 'tax-bill',
+    label: 'Tax bill',
+    description: 'A business pays a tax bill on time to avoid penalties.',
+    mode: 'cost-only',
+    amount: '60000',
+    termMonths: '6',
+    revenue: '',
+    margin: '',
+    protects: '',
   },
 ]
 

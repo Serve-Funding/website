@@ -3,8 +3,8 @@
 import { Fragment, useState } from 'react'
 import { roiConfig } from '@/data/roi-calculators'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
-import { formatMoney } from '@/lib/finance-math'
-import { roiSummary, runRoi, type RoiSlug } from '@/lib/roi-models'
+import { formatCentsRange, formatMoney, formatPct } from '@/lib/finance-math'
+import { ASSUMPTION_LINE, COST_ONLY_LINE, roiSummary, runCostOnly, runRoi, type RoiSlug } from '@/lib/roi-models'
 import { CalculatorCta, ExampleChips, Group, NumberField, Notice, OfferInHand, SelectField, Stat, VerdictChip, useCalculatorUsage } from './calc-ui'
 
 const signed = (n: number) => (n < 0 ? `-${formatMoney(-n)}` : formatMoney(n))
@@ -20,8 +20,12 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
     prefill?.values.situation ?? (fromUrl ? null : config.situations[0].id),
   )
   const [scenarioId, setScenarioId] = useState(config.scenarios[0].id)
+  const [mode, setMode] = useState(config.situations.find(s => s.id === prefill?.values.situation)?.mode ?? 'return')
+  const [protects, setProtects] = useState(prefill?.values.protects ?? '')
 
-  const scenario = config.scenarios.find(s => s.id === scenarioId) ?? config.scenarios[0]
+  const costOnly = mode === 'cost-only'
+  const scenarios = costOnly ? config.costScenarios : config.scenarios
+  const scenario = scenarios.find(s => s.id === scenarioId) ?? scenarios[0]
   const active = config.situations.find(s => s.id === situation)
 
   const setField = (id: string) => (value: string) => {
@@ -34,12 +38,15 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
     if (!s) return
     touch()
     setSituation(s.id)
+    setMode(s.mode)
+    setProtects(s.protects ?? '')
     setRaw({ ...defaults, ...s.values })
     setScenarioId(config.scenarios[0].id)
   }
 
-  const result = runRoi(slug, config.fields, raw, scenario)
-  const planned = scenario.id === config.scenarios[0].id ? result : runRoi(slug, config.fields, raw)
+  const result = costOnly ? runCostOnly(slug, config.fields, raw, protects, scenario) : runRoi(slug, config.fields, raw, scenario)
+  const planned =
+    scenario.id === scenarios[0].id ? result : costOnly ? runCostOnly(slug, config.fields, raw, protects) : runRoi(slug, config.fields, raw)
   const summary = typeof planned === 'string' ? null : roiSummary(config.summaryName, planned)
   const amount = Number(raw.amount?.replace(/[^0-9.]/g, ''))
 
@@ -80,30 +87,67 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
               />
               {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>
-            {config.fields.filter(f => f.group === 'numbers').map(renderField)}
+            {config.fields.filter(f => f.group === 'numbers' && !(costOnly && f.kind === 'number' && f.returnOnly)).map(renderField)}
+            {costOnly && (
+              <NumberField
+                id="roi-protects"
+                label="What this protects"
+                prefix="$"
+                hint="Optional. The payroll, tax bill or contract at risk."
+                value={protects}
+                onChange={value => {
+                  touch()
+                  setProtects(value)
+                }}
+              />
+            )}
           </Group>
           <Group title="The deal">{config.fields.filter(f => f.group === 'deal').map(renderField)}</Group>
         </div>
 
         <div aria-live="polite" className="space-y-4">
-          <div className="max-w-xs">
-            <SelectField
-              id="roi-scenario"
-              label="What if it goes wrong?"
-              value={scenario.id}
-              options={config.scenarios.map(s => ({ value: s.id, label: s.label }))}
-              onChange={id => {
-                touch()
-                setScenarioId(id)
-              }}
-            />
-          </div>
+          {scenarios.length > 1 && (
+            <div className="max-w-xs">
+              <SelectField
+                id="roi-scenario"
+                label="What if it goes wrong?"
+                value={scenario.id}
+                options={scenarios.map(s => ({ value: s.id, label: s.label }))}
+                onChange={id => {
+                  touch()
+                  setScenarioId(id)
+                }}
+              />
+            </div>
+          )}
           {typeof result === 'string' ? (
             <Notice>{result}</Notice>
+          ) : 'mode' in result ? (
+            <>
+              <dl className="grid gap-3 sm:grid-cols-2">
+                <Stat label="Cost of the money" value={formatMoney(result.cost)} />
+                <Stat label="Per dollar" value={formatCentsRange(result.perDollar, result.perDollar)} />
+                <Stat label="Per month" value={formatMoney(result.perMonth)} />
+                {result.share !== null && <Stat label="Cost as a share of what it protects" value={formatPct(result.share, 1)} />}
+              </dl>
+              <div className="rounded-xl border border-gray-200 p-4">
+                <h3 className="text-sm font-semibold text-[#323b1e]">Breakdown</h3>
+                <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-sm">
+                  {result.details.map(d => (
+                    <Fragment key={d.label}>
+                      <dt className="text-gray-600">{d.label}</dt>
+                      <dd className="text-right font-semibold tabular-nums text-[#323b1e]">{d.value}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              </div>
+              <p className="text-sm text-gray-800">{COST_ONLY_LINE}</p>
+              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
+            </>
           ) : (
             <>
               <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label={config.profitLabel} value={formatMoney(result.profit)} />
+                <Stat label={config.profitLabel} value={formatMoney(result.profit)} sub={ASSUMPTION_LINE} />
                 <Stat
                   label={config.netLabel}
                   value={<span className={result.netGain < 0 ? 'text-red-800' : undefined}>{signed(result.netGain)}</span>}
