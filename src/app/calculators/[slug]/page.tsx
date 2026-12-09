@@ -90,25 +90,23 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Section className="pt-5! pb-2! bg-gradient-to-b from-gray-50 to-white">
         <Container>
-          <FadeIn className="max-w-5xl mx-auto">
-            <Heading size="h1" className="mb-1! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
+          <FadeIn className="max-w-6xl mx-auto">
+            <Heading size="h1" className="mb-3! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
               {c.h1}
             </Heading>
-            <p className="mb-3 text-base font-semibold text-gray-600">{c.subhead}</p>
             <p
               className="speakable border-l-4 py-1 pl-5 text-base leading-relaxed text-gray-800"
               style={{ borderColor: COLORS.tertiary }}
             >
               {c.answer}
             </p>
-            {c.typical && <p className="mt-2 pl-6 text-sm text-gray-600">{c.typical}</p>}
           </FadeIn>
         </Container>
       </Section>
 
       <Section className="py-3! bg-white">
         <Container>
-          <div className="relative z-10 mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white p-5 md:p-7">
+          <div className="relative z-10 mx-auto max-w-6xl rounded-2xl border border-gray-200 bg-white p-5 md:p-7">
             <CalculatorHost slug={c.id} />
           </div>
         </Container>
@@ -116,7 +114,7 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Section className="py-5! bg-white">
         <Container>
-          <div className="mx-auto max-w-5xl">
+          <div className="mx-auto max-w-6xl">
             <div className="grid gap-8 md:grid-cols-2">
               <div>
                 <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">How to read the result</h2>

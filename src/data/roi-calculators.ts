@@ -12,7 +12,7 @@
  */
 
 import type { Calculator } from '@/data/calculators'
-import { FACTORING_TYPICAL, FEE_FIELD } from '@/data/calculator-ranges'
+import { FEE_FIELD } from '@/data/calculator-ranges'
 import { formatMoney } from '@/lib/finance-math'
 import {
   ASSUMPTION_METHOD,
@@ -293,7 +293,6 @@ export const roiCalculators: RoiCalculator[] = [
     name: 'Invoice Factoring ROI Calculator',
     blurb: 'The fee against the work the early cash lets you take on.',
     answer: 'Factoring pays off when profit on the extra work early cash lets you take on exceeds the fee, which grows the longer your customer waits.',
-    typical: FACTORING_TYPICAL,
     howToRead: [
       'Fee: what the factor keeps, based on days until your customer pays.',
       'Cash today: the advance you get before the customer pays.',

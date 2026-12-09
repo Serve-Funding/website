@@ -5,7 +5,7 @@ import { PAYOFF_DEFAULTS, PAYOFF_SITUATIONS, type PayoffSituation } from '@/lib/
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import { buildSummary } from '@/lib/calculator-context'
 import { FEE_FIELD } from '@/data/calculator-ranges'
-import { ASSUMPTION_LINE, COST_ONLY_LINE, costOnlySummary } from '@/lib/roi-models'
+import { ASSUMPTION_LINE, COST_ONLY_LINE, SITUATION_GROUP, costOnlySummary } from '@/lib/roi-models'
 import {
   checkCostOnly,
   checkOffer,
@@ -152,9 +152,8 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
           <Group title="Your numbers">
             <div>
               <ExampleChips
-                title="Example:"
                 activeLabel={active?.label}
-                examples={PAYOFF_SITUATIONS.map(s => ({ label: s.label, onSelect: () => load(s) }))}
+                examples={PAYOFF_SITUATIONS.map(s => ({ label: s.label, onSelect: () => load(s), group: SITUATION_GROUP[s.mode] }))}
               />
               {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>
