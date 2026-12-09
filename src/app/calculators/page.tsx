@@ -7,6 +7,8 @@ import { getWebPageSchema } from '@/lib/schema-generators'
 import { lastUpdated } from '@/data/last-updated.generated'
 import { calculators } from '@/data/calculators'
 import { mortgageSentence } from '@/lib/finance-math'
+import { PAYOFF_SITUATIONS } from '@/lib/calculator-defaults'
+import { SITUATION_GROUP } from '@/lib/roi-models'
 
 export const metadata: Metadata = {
   title: 'Business Funding Cost Calculators | Serve Funding',
@@ -36,6 +38,9 @@ const GROUPS = [
   { id: 'cost', title: 'Cost calculators', blurb: 'What does the money cost? Rates, totals and side-by-side offers.' },
 ] as const
 
+const SITUATION_PAGE = '/calculators/alternative-funding-roi-calculator'
+const MODES = ['return', 'cost-only'] as const
+
 export default function CalculatorsIndexPage() {
   return (
     <>
@@ -54,9 +59,8 @@ export default function CalculatorsIndexPage() {
             <Heading size="h1" className="mb-2 text-[#323b1e]">
               Serve Funding Calculators
             </Heading>
-            <p className="mb-3 text-lg font-semibold text-gray-600">What does money really cost?</p>
             <p className="text-sm leading-relaxed text-gray-700">
-              {mortgageSentence()} These calculators do the same for business funding.
+              Common reasons business owners need money, and what each one costs. {mortgageSentence()} These calculators do the same for business funding.
             </p>
           </FadeIn>
         </Container>
@@ -64,12 +68,34 @@ export default function CalculatorsIndexPage() {
 
       <Section className="py-12 bg-white">
         <Container>
-          <div className="mx-auto max-w-4xl space-y-12">
+          <div className="mx-auto max-w-4xl space-y-10">
+            <div>
+              <h2 className="mb-1 text-2xl font-semibold text-olive-900">Start with your situation</h2>
+              <p className="mb-5 text-sm text-gray-700">Why do you need the money? We fill in typical numbers.</p>
+              <div className="space-y-3">
+                {MODES.map(mode => (
+                  <div key={mode} className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-gray-600">{SITUATION_GROUP[mode]}</span>
+                    {PAYOFF_SITUATIONS.filter(s => s.mode === mode).map(s => (
+                      <Link
+                        key={s.id}
+                        href={`${SITUATION_PAGE}?situation=${s.id}`}
+                        className="relative z-10 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3]"
+                      >
+                        {s.label}
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h2 className="mb-1 text-2xl font-semibold text-olive-900">Or start with an offer you have</h2>
+              <p className="text-sm text-gray-700">Pick the kind of funding you were offered.</p>
+            </div>
             {GROUPS.map(group => (
               <div key={group.id}>
-                <Heading size="h2" className="mb-1 text-olive-900">
-                  {group.title}
-                </Heading>
+                <h2 className="mb-1 text-2xl font-semibold text-olive-900">{group.title}</h2>
                 <p className="mb-5 text-sm text-gray-700">{group.blurb}</p>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {calculators

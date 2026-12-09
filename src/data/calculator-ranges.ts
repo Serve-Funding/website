@@ -2,6 +2,7 @@
  * The ONE source of typical ranges for the calculator inputs: the caption under each field, the
  * band a value is compared against, and the plain-English note shown when it falls outside.
  * Rules of thumb for learning, not quotes. A note never blocks a result.
+ * A caption shows a range only where our own offers support one. Where only meetings say it, one number; where nothing does, none.
  */
 
 export interface RangeNote {
@@ -78,7 +79,7 @@ export const RANGES = {
     high: { message: 'Few factors advance more than 92%. Check the figure.' },
   },
   daysToPay: {
-    caption: 'Typical: 30 to 90 days',
+    caption: 'Typical: about 60 days',
     min: 30,
     max: 90,
     low: { message: 'Under 30 days is quick for a business customer. Check days, not weeks.' },
@@ -104,7 +105,7 @@ export const RANGES = {
     caption: 'Only the extra revenue, not your whole business.',
   },
   factoringFee: {
-    caption: 'Percent of the invoice per 30 days. Check your quote.',
+    caption: 'About 1.5% per 30 days. Check your quote.',
     min: 1,
     max: 3,
     warnBelow: 0.5,
@@ -113,7 +114,7 @@ export const RANGES = {
     high: { message: 'Above 5% per 30 days is unusual. Check the figure is per 30 days.' },
   },
   mcaTerm: {
-    caption: 'Typical: 3 to 12 months',
+    caption: 'Check your contract.',
     min: 3,
     max: 12,
     warnBelow: 2,
@@ -143,7 +144,7 @@ export const RANGES = {
     caption: 'From funding the supplier to being paid.',
   },
   ablApr: {
-    caption: 'Typical: 8%–18% a year',
+    caption: 'Usually prime plus about 1.5%.',
     min: 8,
     max: 18,
     warnBelow: 4,
@@ -152,7 +153,7 @@ export const RANGES = {
     high: { message: 'Above 30% is unusual for an asset-based line. Check it is yearly.' },
   },
   equipApr: {
-    caption: 'Typical: 7%–20% a year',
+    caption: 'Used or weaker-credit equipment costs more.',
     min: 7,
     max: 20,
     warnBelow: 3,
@@ -207,7 +208,7 @@ export const RANGES = {
     caption: 'Versus faster money. Blank for none.',
   },
   locApr: {
-    caption: 'Typical: 10%–35% a year',
+    caption: 'Often mid-teens. Bank lines run lower.',
     min: 10,
     max: 35,
     warnBelow: 5,
@@ -261,6 +262,3 @@ export const FEE_FIELD = {
   label: 'Fees in your quote (optional)',
   caption: 'Broker or origination fees count. Check your quote.',
 } as const
-
-/** The one line under the factoring answer: built from the bands above so the page and the fields cannot disagree. */
-export const FACTORING_TYPICAL = `Typical: ${RANGES.advanceRate.min}%–${RANGES.advanceRate.max}% advance, ${RANGES.factoringFee.min}%–${RANGES.factoringFee.max}% per 30 days, paid in ${RANGES.daysToPay.min}–${RANGES.daysToPay.max} days.`

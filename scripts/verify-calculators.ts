@@ -17,7 +17,7 @@ import { comparisons } from '../src/data/comparisons'
 import { formQuestions } from '../src/data/form-questions'
 import { parseSuggestedAnswers } from '../src/lib/discover-prefill'
 import { workedExample, offerInputFromFields } from '../src/lib/calculator-examples'
-import { FACTORING_TYPICAL, FEE_FIELD, RANGES, inTypicalBand, rangeNote, type RangeKey } from '../src/data/calculator-ranges'
+import { FEE_FIELD, RANGES, inTypicalBand, rangeNote, type RangeKey } from '../src/data/calculator-ranges'
 import {
   COMPARE_DEFAULTS,
   COMPARE_EXAMPLE,
@@ -209,16 +209,16 @@ for (const key of Object.keys(RANGES) as RangeKey[]) {
   if (r.warnBelow !== undefined && r.min !== undefined) check(`range ${key} warnBelow <= min`, r.warnBelow <= r.min)
   if (r.warnAbove !== undefined && r.max !== undefined) check(`range ${key} warnAbove >= max`, r.warnAbove >= r.max)
 }
-check('factoring fee: one basis, percent of the invoice per 30 days, typical 1%–3%', RANGES.factoringFee.caption === 'Percent of the invoice per 30 days. Check your quote.' && RANGES.factoringFee.min === 1 && RANGES.factoringFee.max === 3)
+check('factoring fee: one basis, percent of the invoice per 30 days, one stated number, band 1%–3% kept for the note', RANGES.factoringFee.caption === 'About 1.5% per 30 days. Check your quote.' && RANGES.factoringFee.min === 1 && RANGES.factoringFee.max === 3)
 check('calibrated bands: factor 1.20–1.50, revenue-based term 10–24, bridge points 1–4, equipment term 36–84, advance 80%–90% (note above 92%), days 30–90',
   RANGES.factor.min === 1.2 && RANGES.factor.max === 1.5 && RANGES.rbfTerm.min === 10 && RANGES.rbfTerm.max === 24 && RANGES.bridgePoints.min === 1 && RANGES.bridgePoints.max === 4 &&
   RANGES.equipTerm.min === 36 && RANGES.equipTerm.max === 84 && RANGES.advanceRate.min === 80 && RANGES.advanceRate.max === 90 && RANGES.advanceRate.warnAbove === 92 &&
   RANGES.daysToPay.min === 30 && RANGES.daysToPay.max === 90 && RANGES.poFee.min === 2 && RANGES.poFee.max === 3)
 check('advance note: quiet at 92%, fires above, and says so plainly', rangeNote('advanceRate', 92) === null && rangeNote('advanceRate', 93)?.message.startsWith('Few factors advance more than 92%') === true && rangeNote('advanceRate', 70) === null && rangeNote('advanceRate', 60) !== null)
-check('factoring typical line is built from the bands and shown on both factoring pages',
-  FACTORING_TYPICAL === 'Typical: 80%–90% advance, 1%–3% per 30 days, paid in 30–90 days.' && words(FACTORING_TYPICAL) <= 14 &&
-  ['invoice-factoring-roi-calculator', 'invoice-factoring-cost'].every(id => getCalculator(id)?.typical === FACTORING_TYPICAL) && calculators.filter(c => c.typical).length === 2 &&
-  /c\.typical && </.test(readFileSync(new URL('../src/app/calculators/[slug]/page.tsx', import.meta.url), 'utf8')))
+check('meeting-only figures show one number, not a range',
+  RANGES.daysToPay.caption === 'Typical: about 60 days' && RANGES.ablApr.caption === 'Usually prime plus about 1.5%.' && !/\d\s*(to|–)\s*\d/.test(RANGES.factoringFee.caption + RANGES.daysToPay.caption))
+const slugPage = readFileSync(new URL('../src/app/calculators/[slug]/page.tsx', import.meta.url), 'utf8')
+check('a calculator page opens with the heading and the answer, nothing more', !slugPage.includes('c.subhead') && !slugPage.includes('c.typical'))
 
 const inBand = (name: string, key: RangeKey, raw: string) => {
   if (raw.trim() === '') return

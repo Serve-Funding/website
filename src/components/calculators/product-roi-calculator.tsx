@@ -4,7 +4,7 @@ import { Fragment, useState } from 'react'
 import { roiConfig } from '@/data/roi-calculators'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import { formatCentsRange, formatMoney, formatPct } from '@/lib/finance-math'
-import { ASSUMPTION_LINE, COST_ONLY_LINE, roiSummary, runCostOnly, runRoi, type RoiSlug } from '@/lib/roi-models'
+import { ASSUMPTION_LINE, COST_ONLY_LINE, SITUATION_GROUP, roiSummary, runCostOnly, runRoi, type RoiSlug } from '@/lib/roi-models'
 import { CalculatorCta, ExampleChips, Group, NumberField, Notice, OfferInHand, SelectField, Stat, VerdictChip, useCalculatorUsage } from './calc-ui'
 
 const signed = (n: number) => (n < 0 ? `-${formatMoney(-n)}` : formatMoney(n))
@@ -27,6 +27,7 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
   const scenarios = costOnly ? config.costScenarios : config.scenarios
   const scenario = scenarios.find(s => s.id === scenarioId) ?? scenarios[0]
   const active = config.situations.find(s => s.id === situation)
+  const bothKinds = new Set(config.situations.map(s => s.mode)).size > 1
 
   const setField = (id: string) => (value: string) => {
     touch()
@@ -83,7 +84,7 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
               <ExampleChips
                 title="Example:"
                 activeLabel={active?.label}
-                examples={config.situations.map(s => ({ label: s.label, onSelect: () => load(s.id) }))}
+                examples={config.situations.map(s => ({ label: s.label, onSelect: () => load(s.id), group: bothKinds ? SITUATION_GROUP[s.mode] : undefined }))}
               />
               {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>

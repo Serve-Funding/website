@@ -234,30 +234,37 @@ export function FrequencyField({ name, value, onChange }: { name: string; value:
 }
 
 interface ExampleChipsProps {
-  examples: ReadonlyArray<{ label: string; onSelect: () => void }>
+  examples: ReadonlyArray<{ label: string; onSelect: () => void; group?: string }>
   /** Small inline label before the chips, for example "Example:". */
   title?: string
   /** Label of the chip that is currently loaded, if any. */
   activeLabel?: string
 }
 
-/** A row of chips: each loads a whole realistic scenario. */
+/** Chips: each loads a whole realistic scenario. Examples that carry a `group` sit in one labelled row per group. */
 export function ExampleChips({ examples, title, activeLabel }: ExampleChipsProps) {
+  const groups = [...new Set(examples.map(e => e.group ?? ''))]
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {title && <span className="text-xs font-semibold text-gray-600">{title}</span>}
-      {examples.map(e => (
-        <button
-          key={e.label}
-          type="button"
-          onClick={e.onSelect}
-          aria-pressed={activeLabel === undefined ? undefined : activeLabel === e.label}
-          className={`rounded-md border px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d] ${
-            activeLabel === e.label ? 'border-[#65773d] bg-[#eef1e3]' : 'border-gray-300 bg-white'
-          }`}
-        >
-          {e.label}
-        </button>
+    <div className="space-y-2">
+      {groups.map(group => (
+        <div key={group} className="flex flex-wrap items-center gap-2">
+          {(group || title) && <span className="text-xs font-semibold text-gray-600">{group || title}</span>}
+          {examples
+            .filter(e => (e.group ?? '') === group)
+            .map(e => (
+              <button
+                key={e.label}
+                type="button"
+                onClick={e.onSelect}
+                aria-pressed={activeLabel === undefined ? undefined : activeLabel === e.label}
+                className={`rounded-md border px-3 py-1.5 text-sm font-medium text-[#323b1e] transition-colors hover:border-[#65773d] hover:bg-[#eef1e3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#65773d] ${
+                  activeLabel === e.label ? 'border-[#65773d] bg-[#eef1e3]' : 'border-gray-300 bg-white'
+                }`}
+              >
+                {e.label}
+              </button>
+            ))}
+        </div>
       ))}
     </div>
   )
