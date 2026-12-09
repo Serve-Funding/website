@@ -93,7 +93,7 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
                 id="roi-protects"
                 label="What this protects"
                 prefix="$"
-                hint="Optional. The payroll, tax bill or contract at risk."
+                hint="Optional. What it protects: payroll, a closing, a contract."
                 value={protects}
                 onChange={value => {
                   touch()

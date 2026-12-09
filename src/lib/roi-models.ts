@@ -82,7 +82,7 @@ export interface RoiSituation {
 export const ASSUMPTION_LINE = 'Assumes you would not earn this profit without the money.'
 export const ASSUMPTION_METHOD = 'If you would earn it anyway, only the extra profit counts.'
 export const FEES_METHOD = 'Fees come out of the cash you receive, so they raise the real rate.'
-export const COST_ONLY_LINE = 'The return is keeping people paid and the business running. Only the cost matters.'
+export const COST_ONLY_LINE = 'This need has no profit to calculate. Only the cost matters.'
 const SUMMARY_ASSUMPTION = 'assumes no profit without the money'
 
 export interface RoiDetail {
