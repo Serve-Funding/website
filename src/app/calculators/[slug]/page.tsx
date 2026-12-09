@@ -101,6 +101,7 @@ export default async function CalculatorPage({ params }: Props) {
             >
               {c.answer}
             </p>
+            {c.typical && <p className="mt-2 pl-6 text-sm text-gray-600">{c.typical}</p>}
           </FadeIn>
         </Container>
       </Section>

@@ -20,8 +20,8 @@ export const LOAN_DEFAULTS = {
 export const FACTORING_DEFAULTS = {
   invoice: '40000',
   advancePct: '85',
-  feePctPer30: '2',
-  daysOpen: '45',
+  feePctPer30: '1.5',
+  daysOpen: '60',
 }
 
 export interface CompareOfferDefaults {
@@ -85,7 +85,7 @@ export const FACTORING_EXAMPLES: FactoringExample[] = [30, 60, 90].map(days => (
   label: `Example: customer pays in ${days} days`,
   invoice: '40000',
   advancePct: '85',
-  feePctPer30: '2',
+  feePctPer30: '1.5',
   daysOpen: String(days),
 }))
 

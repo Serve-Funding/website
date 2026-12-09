@@ -166,7 +166,7 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
                 prefix="$"
                 value={protects}
                 onChange={on(setProtects)}
-                hint="Optional. The payroll, tax bill or contract at risk."
+                hint="Optional. What it protects: payroll, a closing, a contract."
               />
             ) : (
               <>

@@ -16,12 +16,12 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
   const fromUrl = prefill?.values.roi
 
   const [raw, setRaw] = useState<Record<string, string>>({ ...defaults, ...fromUrl })
-  const [situation, setSituation] = useState<string | null>(
-    prefill?.values.situation ?? (fromUrl ? null : config.situations[0].id),
-  )
+  const startId = prefill?.values.situation ?? (fromUrl ? null : config.situations[0].id)
+  const start = config.situations.find(s => s.id === startId)
+  const [situation, setSituation] = useState<string | null>(startId)
   const [scenarioId, setScenarioId] = useState(config.scenarios[0].id)
-  const [mode, setMode] = useState(config.situations.find(s => s.id === prefill?.values.situation)?.mode ?? 'return')
-  const [protects, setProtects] = useState(prefill?.values.protects ?? '')
+  const [mode, setMode] = useState(start?.mode ?? 'return')
+  const [protects, setProtects] = useState(prefill?.values.protects ?? start?.protects ?? '')
 
   const costOnly = mode === 'cost-only'
   const scenarios = costOnly ? config.costScenarios : config.scenarios
@@ -93,7 +93,7 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
                 id="roi-protects"
                 label="What this protects"
                 prefix="$"
-                hint="Optional. The payroll, tax bill or contract at risk."
+                hint="Optional. What it protects: payroll, a closing, a contract."
                 value={protects}
                 onChange={value => {
                   touch()

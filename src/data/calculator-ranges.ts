@@ -24,8 +24,8 @@ export interface FieldRange {
 
 export const RANGES = {
   factor: {
-    caption: 'Typical: 1.15 to 1.50',
-    min: 1.15,
+    caption: 'Typical: 1.20 to 1.50',
+    min: 1.2,
     max: 1.5,
     warnBelow: 1.1,
     warnAbove: 1.6,
@@ -69,17 +69,19 @@ export const RANGES = {
     high: { message: 'Terms this long are usually real estate. Check months, not days.' },
   },
   advanceRate: {
-    caption: 'Typical: 75%–95%',
-    min: 75,
-    max: 95,
-    low: { message: 'Under 75% is lower than usual. Check it is the share you get up front.' },
-    high: { message: 'Above 95% is unusual, since the factor holds a reserve. Check the figure.' },
+    caption: 'Typical: 80%–90%',
+    min: 80,
+    max: 90,
+    warnBelow: 65,
+    warnAbove: 92,
+    low: { message: 'Under 65% is lower than usual. Check it is the share you get up front.' },
+    high: { message: 'Few factors advance more than 92%. Check the figure.' },
   },
   daysToPay: {
-    caption: 'Typical: 15 to 90 days',
-    min: 15,
+    caption: 'Typical: 30 to 90 days',
+    min: 30,
     max: 90,
-    low: { message: 'Under 15 days is quick for a business customer. Check days, not weeks.' },
+    low: { message: 'Under 30 days is quick for a business customer. Check days, not weeks.' },
     high: { message: 'Over 90 days is unusually long. Check days, not months.' },
   },
   payoffTerm: {
@@ -102,7 +104,13 @@ export const RANGES = {
     caption: 'Only the extra revenue, not your whole business.',
   },
   factoringFee: {
-    caption: 'Per 30 days or per invoice. Check which.',
+    caption: 'Percent of the invoice per 30 days. Check your quote.',
+    min: 1,
+    max: 3,
+    warnBelow: 0.5,
+    warnAbove: 5,
+    low: { message: 'Under 0.5% per 30 days is rare. Check whether your quote is per invoice.' },
+    high: { message: 'Above 5% per 30 days is unusual. Check the figure is per 30 days.' },
   },
   mcaTerm: {
     caption: 'Typical: 3 to 12 months',
@@ -114,13 +122,13 @@ export const RANGES = {
     high: { message: 'Over 18 months is long for a cash advance. Check months, not days.' },
   },
   rbfTerm: {
-    caption: 'Typical: 6 to 18 months',
-    min: 6,
-    max: 18,
-    warnBelow: 3,
-    warnAbove: 24,
-    low: { message: 'Under 3 months is very short for this product. Check months, not weeks.' },
-    high: { message: 'Over 24 months is long for revenue-based financing. Check months, not days.' },
+    caption: 'Typical: 10 to 24 months',
+    min: 10,
+    max: 24,
+    warnBelow: 6,
+    warnAbove: 36,
+    low: { message: 'Under 6 months is very short for this product. Check months, not weeks.' },
+    high: { message: 'Over 36 months is long for revenue-based financing. Check months, not days.' },
   },
   poFee: {
     caption: 'Typical: 2%–3% per 30 days',
@@ -153,8 +161,8 @@ export const RANGES = {
     high: { message: 'Above 35% is unusual for equipment. Check it is yearly, not a factor rate.' },
   },
   equipTerm: {
-    caption: 'Typical: 12 to 84 months',
-    min: 12,
+    caption: 'Typical: 36 to 84 months',
+    min: 36,
     max: 84,
     warnBelow: 6,
     warnAbove: 96,
@@ -171,9 +179,9 @@ export const RANGES = {
     high: { message: 'Above 30% is unusual for a bridge. Check it is yearly.' },
   },
   bridgePoints: {
-    caption: 'Typical: 0 to 3 points',
-    min: 0,
-    max: 3,
+    caption: 'Typical: 1 to 4 points',
+    min: 1,
+    max: 4,
     warnAbove: 5,
     high: { message: 'More than 5 points is unusual. A point is 1% of the amount, paid up front.' },
   },
@@ -253,3 +261,6 @@ export const FEE_FIELD = {
   label: 'Fees in your quote (optional)',
   caption: 'Broker or origination fees count. Check your quote.',
 } as const
+
+/** The one line under the factoring answer: built from the bands above so the page and the fields cannot disagree. */
+export const FACTORING_TYPICAL = `Typical: ${RANGES.advanceRate.min}%–${RANGES.advanceRate.max}% advance, ${RANGES.factoringFee.min}%–${RANGES.factoringFee.max}% per 30 days, paid in ${RANGES.daysToPay.min}–${RANGES.daysToPay.max} days.`
