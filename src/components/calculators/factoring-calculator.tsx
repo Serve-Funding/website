@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { FACTORING_DEFAULTS, FACTORING_EXAMPLES, type FactoringExample } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
+import { buildSummary } from '@/lib/calculator-context'
 import {
   checkFactoring,
   formatApr,
@@ -46,6 +47,13 @@ export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }
   const problem = checkFactoring(input)
   const r = problem ? null : priceFactoring(input)
 
+  const summary = r
+    ? buildSummary('Invoice Factoring Cost', `${formatMoney(input.invoice)} invoice, ${advancePct}% advance, ${feePct}% per 30 days, paid in ${daysOpen} days`, [
+        `fee ${formatMoney(r.fee)}`,
+        `about ${formatApr(r.apr)} a year`,
+      ])
+    : null
+
   return (
     <div>
       <div className="grid gap-8 lg:grid-cols-2">
@@ -68,13 +76,13 @@ export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }
                 <Stat label="Rebate when paid" value={formatMoney(r.rebate)} sub="The reserve" />
                 <Stat label="Annualized cost" value={formatApr(r.apr)} sub="On the advance" />
               </dl>
-              <OfferInHand slug={SLUG} />
+              <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}
         </div>
       </div>
 
-      <CalculatorCta slug={SLUG} amount={r ? r.advance : null} />
+      <CalculatorCta slug={SLUG} amount={r ? r.advance : null} summary={summary} />
     </div>
   )
 }

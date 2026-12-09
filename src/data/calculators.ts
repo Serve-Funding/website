@@ -10,6 +10,7 @@
  */
 
 import { formatMoney, priceOffer } from '@/lib/finance-math'
+import { roiCalculators } from '@/data/roi-calculators'
 
 export interface CalculatorFaq {
   question: string
@@ -18,6 +19,8 @@ export interface CalculatorFaq {
 
 export interface Calculator {
   id: string
+  /** Which hub group it belongs to. */
+  group: 'roi' | 'cost'
   title: string
   excerpt: string
   /** "<Name> Calculator". */
@@ -41,12 +44,13 @@ const LOAN_ANSWER = BUSINESS_LOAN
   ? `A ${formatMoney(BUSINESS_LOAN.funding)} loan at 9% over four years repays about ${hundreds(BUSINESS_LOAN.payback)}, so about ${hundreds(BUSINESS_LOAN.cost)} is the cost.`
   : ''
 
-export const calculators: Calculator[] = [
+const coreCalculators: Calculator[] = [
   {
     id: 'alternative-funding-roi-calculator',
+    group: 'roi',
     title: 'Alternative Funding ROI Calculator',
     excerpt:
-      'Will a loan or cash advance pay for itself? Set what the money costs against the profit it earns and see the break-even margin you need.',
+      'Have a loan or cash advance offer? Set what it costs against the profit it should earn and see the break-even margin you need.',
     h1: 'Alternative Funding ROI Calculator',
     subhead: 'Will the money pay for itself?',
     name: 'Alternative Funding ROI Calculator',
@@ -59,14 +63,14 @@ export const calculators: Calculator[] = [
     ],
     faqs: [
       {
+        question: 'How do I calculate the ROI of business funding?',
+        answer:
+          'Multiply the revenue the money brings in by your margin to get profit, then subtract what the money costs. A positive result means it paid for itself.',
+      },
+      {
         question: 'Which margin should I use?',
         answer:
           'The margin on the revenue this money makes possible: revenue minus the direct cost of delivering it. Leave out overhead you pay either way. If unsure, use the lower figure.',
-      },
-      {
-        question: 'What does break-even margin mean?',
-        answer:
-          'It is the cost of the money divided by the revenue it unlocks. Below it, the money costs more than it earns. Near it, a small slip erases the gain.',
       },
       {
         question: 'If it pays for itself, should I take it?',
@@ -83,9 +87,10 @@ export const calculators: Calculator[] = [
   },
   {
     id: 'factor-rate-to-apr',
+    group: 'cost',
     title: 'Factor Rate to APR Calculator',
     excerpt:
-      'Convert a factor rate to an estimated APR. See the cash you receive, the total you repay and the cost in cents per dollar for a merchant cash advance.',
+      'Holding a factor-rate offer? Convert the factor rate to an estimated APR and see the cash you receive, the total you repay and the cost per dollar.',
     h1: 'Factor Rate to APR Calculator',
     subhead: 'What does a factor rate really cost per year?',
     name: 'Factor Rate to APR Calculator',
@@ -108,9 +113,9 @@ export const calculators: Calculator[] = [
           'The factor fixes the cost in dollars, but APR depends on how long you hold the money. Repay faster or in daily pieces and the same cost is a larger yearly rate.',
       },
       {
-        question: 'What do upfront fees do to the cost?',
+        question: 'How do I convert a factor rate to APR?',
         answer:
-          'You receive less cash but still repay on the full amount, so cents per dollar and APR both go up.',
+          'Split the total repayment into equal payments, find the rate that makes them worth the cash you received today, then scale it to a year. This calculator does that for you.',
       },
     ],
     method: [
@@ -122,9 +127,10 @@ export const calculators: Calculator[] = [
   },
   {
     id: 'total-cost-of-a-loan',
+    group: 'cost',
     title: 'Loan Cost Calculator: Total Cost of a Business Loan',
     excerpt:
-      'See what a business loan really costs: the payment, the total you repay and the interest, shown the way a mortgage statement would show it.',
+      'Comparing a business loan offer? See the payment, the total you repay and the interest, laid out the way a mortgage statement would show it.',
     h1: 'Loan Cost Calculator',
     subhead: 'How much does a business loan really cost in total?',
     name: 'Loan Cost Calculator',
@@ -160,9 +166,10 @@ export const calculators: Calculator[] = [
   },
   {
     id: 'compare-offers',
+    group: 'cost',
     title: 'Funding Offer Comparison Calculator',
     excerpt:
-      'Compare up to three funding offers side by side, whether priced as a factor rate or an APR, on cash received, total cost, yearly rate and payments.',
+      'Two or three funding offers in hand? Compare them side by side on cash received, total cost, yearly rate and payments, factor rate or APR.',
     h1: 'Offer Comparison Calculator',
     subhead: 'Which funding offer is actually cheaper?',
     name: 'Offer Comparison Calculator',
@@ -199,9 +206,10 @@ export const calculators: Calculator[] = [
   },
   {
     id: 'invoice-factoring-cost',
+    group: 'cost',
     title: 'Invoice Factoring Cost Calculator',
     excerpt:
-      'Work out what invoice factoring costs: the advance you get today, the fee, the rebate when your customer pays, and the annualized cost of the money.',
+      'Got an invoice factoring quote? Work out the advance you get today, the fee, the rebate when your customer pays and the yearly cost of the money.',
     h1: 'Invoice Factoring Cost Calculator',
     subhead: 'What does invoice factoring really cost per year?',
     name: 'Invoice Factoring Cost Calculator',
@@ -237,6 +245,8 @@ export const calculators: Calculator[] = [
     relatedSolutions: ['asset-based-lending', 'purchase-order-funding', 'working-capital-loans'],
   },
 ]
+
+export const calculators: Calculator[] = [coreCalculators[0], ...roiCalculators, ...coreCalculators.slice(1)]
 
 export function getCalculator(id: string): Calculator | undefined {
   return calculators.find(c => c.id === id)

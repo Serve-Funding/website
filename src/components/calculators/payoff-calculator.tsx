@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { PAYOFF_DEFAULTS, PAYOFF_SITUATIONS, type PayoffSituation } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
+import { buildSummary } from '@/lib/calculator-context'
 import {
   checkOffer,
   checkPayoff,
@@ -109,6 +110,13 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
   const result = problem ? null : evaluatePayoff(input, scenario, offer)
   const rows = result ? [...result.structures, ...(result.offer ? [result.offer] : [])] : []
   const gains = result ? result.structures.map(s => s.netGain) : []
+
+  const summary = result
+    ? buildSummary('Alternative Funding ROI', `${formatMoney(input.amount)} needed for ${input.termMonths} months, expects ${formatMoney(input.revenue)} revenue at ${parseNumber(margin)}% margin`, [
+        `cost ${moneyRange(result.costRange.min, result.costRange.max, formatMoney)}`,
+        `net gain ${moneyRange(Math.min(...gains), Math.max(...gains), signed)}`,
+      ])
+    : null
 
   return (
     <div>
@@ -248,8 +256,8 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
         </div>
       </div>
 
-      <div className="mt-6">{result && <OfferInHand slug={SLUG} />}</div>
-      <CalculatorCta slug={SLUG} amount={result ? input.amount : null} />
+      <div className="mt-6">{result && <OfferInHand slug={SLUG} summary={summary} />}</div>
+      <CalculatorCta slug={SLUG} amount={result ? input.amount : null} summary={summary} />
     </div>
   )
 }

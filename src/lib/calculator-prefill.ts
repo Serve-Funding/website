@@ -9,6 +9,10 @@
  *   alternative-funding-roi-calculator  amount, months, revenue, margin (percent),
  *                                  situation (big-order|inventory|equipment|slow-payers|growth|acquisition)
  *   compare-offers                revenue only
+ *   <product>-roi-calculator      situation (that product's example), plus the product's own params, listed per
+ *                                 field in src/data/roi-calculators.ts: amount, months, revenue, margin, factor, fee,
+ *                                 freq (weekly|monthly), advance, days, apr, down, supplier, other, points, wait.
+ *                                 Equipment revenue is per month; SBA revenue is per year.
  *   any tool                      from=funding shows a neutral "example numbers from a funding story" note
  *
  * Rules: unknown params are ignored; a value that is not a plain non-negative number is ignored; a number is
@@ -19,6 +23,7 @@
 
 import { FIELD_LIMITS as L, type Frequency } from '@/lib/finance-math'
 import { PAYOFF_SITUATIONS, PAYOFF_SITUATION_IDS, type PayoffSituationId } from '@/lib/calculator-defaults'
+import { getRoiCalculator } from '@/data/roi-calculators'
 
 export interface PrefillValues {
   funding?: string
@@ -33,7 +38,9 @@ export interface PrefillValues {
   feePctPer30?: string
   daysOpen?: string
   margin?: string
-  situation?: PayoffSituationId
+  situation?: string
+  /** Per-product ROI calculators: field id to the value typed into it. */
+  roi?: Record<string, string>
 }
 
 export interface CalculatorPrefill {
@@ -41,7 +48,7 @@ export interface CalculatorPrefill {
   values: PrefillValues
 }
 
-type NumericField = Exclude<keyof PrefillValues, 'freq' | 'situation'>
+type NumericField = Exclude<keyof PrefillValues, 'freq' | 'situation' | 'roi'>
 
 interface NumberSpec {
   param: string
@@ -88,7 +95,7 @@ const PLAIN_NUMBER = /^\d{1,15}(?:\.\d{1,6})?$/
 
 type ParamSource = { get(name: string): string | null }
 
-function readNumber(raw: string | null, spec: NumberSpec): string | undefined {
+function readNumber(raw: string | null, spec: Pick<NumberSpec, 'min' | 'max' | 'allowZero'>): string | undefined {
   if (raw === null || !PLAIN_NUMBER.test(raw)) return undefined
   const n = Number(raw)
   if (!Number.isFinite(n) || n < 0 || (n === 0 && !spec.allowZero)) return undefined
@@ -110,6 +117,28 @@ export function parsePrefill(slug: string, params: ParamSource): CalculatorPrefi
       values.revenue = example.revenue
       values.margin = example.margin
     }
+  }
+
+  const roi = getRoiCalculator(slug)
+  if (roi) {
+    const roiValues: Record<string, string> = {}
+    const id = params.get('situation')
+    const example = roi.situations.find(s => s.id === id)
+    if (example) {
+      values.situation = example.id
+      Object.assign(roiValues, example.values)
+    }
+    for (const f of roi.fields) {
+      const raw = params.get(f.param)
+      if (f.kind === 'select') {
+        const option = f.options.find(o => o.value === raw)
+        if (option) roiValues[f.id] = option.value
+        continue
+      }
+      const v = readNumber(raw, { min: f.min, max: f.max, allowZero: f.optional || f.min === 0 })
+      if (v !== undefined) roiValues[f.id] = v
+    }
+    if (Object.keys(roiValues).length > 0) values.roi = roiValues
   }
 
   for (const spec of NUMBERS[slug] ?? []) {

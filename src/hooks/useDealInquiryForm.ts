@@ -5,8 +5,18 @@ import { useFormSubmit, FormSubmitData } from './useFormSubmit'
 import { formQuestions } from '@/data/form-questions'
 import { trackEvent, trackFormSubmission, trackHubSpotNativeForm } from '@/lib/tracking'
 import { currentFirstTouchFields } from '@/lib/attribution'
+import { portalCalculatorFields, type PortalCalculatorFields } from '@/lib/calculator-context'
 import { checkTriageRules, triageRules, type TriageAction } from '@/lib/triage-rules'
 
+
+// The figures from a calculator the visitor chose to share. Never throws: blocked storage means no fields.
+function calculatorFields(): PortalCalculatorFields {
+  try {
+    return portalCalculatorFields(window.sessionStorage, Date.now())
+  } catch {
+    return {}
+  }
+}
 
 // Calendly URLs - split by person and owner vs partner role
 export const CALENDLY_URLS = {
@@ -230,6 +240,7 @@ export function useDealInquiryForm(
       phone,
       company,
       ...extra,
+      ...calculatorFields(),
       ...currentFirstTouchFields(),
       submittedAt: new Date().toISOString(),
     }

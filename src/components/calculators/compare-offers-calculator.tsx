@@ -5,6 +5,7 @@ import { Button } from '@/components/ui'
 import { COMPARE_DEFAULTS, COMPARE_EXAMPLE, type CompareOfferDefaults } from '@/lib/calculator-defaults'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import { offerInputFromFields } from '@/lib/calculator-examples'
+import { buildSummary } from '@/lib/calculator-context'
 import { REVENUE_SHARE_WARNING as REVENUE_WARNING } from '@/data/calculator-ranges'
 import {
   checkOffer,
@@ -44,6 +45,18 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
   })
   const badges = offerBadges(checked.map(c => c.result))
   const biggest = Math.max(0, ...checked.map(c => (c.result ? c.result.funding : 0)))
+  const priced = checked.flatMap((c, i) => (c.result ? [{ o: offers[i], r: c.result }] : []))
+  const summary =
+    priced.length > 0
+      ? buildSummary(
+          'Offer Comparison',
+          `${priced.length} offer${priced.length === 1 ? '' : 's'}`,
+          priced.map(
+            ({ o, r }, i) =>
+              `${String.fromCharCode(65 + i)}: ${formatMoney(r.funding)} at ${o.pricing === 'factor' ? `${o.rate} factor` : `${o.rate}% APR`} over ${o.termMonths} months, cost ${formatMoney(r.cost)}, about ${formatApr(r.apr)} a year`,
+          ),
+        )
+      : null
 
   return (
     <div>
@@ -174,10 +187,10 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
       )}
 
       <div className="mt-6">
-        <OfferInHand slug={SLUG} />
+        <OfferInHand slug={SLUG} summary={summary} />
       </div>
 
-      <CalculatorCta slug={SLUG} amount={biggest > 0 ? biggest : null} />
+      <CalculatorCta slug={SLUG} amount={biggest > 0 ? biggest : null} summary={summary} />
     </div>
   )
 }

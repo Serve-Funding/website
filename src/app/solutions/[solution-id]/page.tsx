@@ -1,4 +1,5 @@
 import { fundingSolutions } from '@/data/solutions'
+import { roiCalculatorsForSolution } from '@/data/roi-calculators'
 import { comparisons } from '@/data/comparisons'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { solutionSpecificFAQs } from '@/data/faq-data'
@@ -263,6 +264,24 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
               schemaName={getTitleAsString(solution.title)}
             />
           )
+        })()}
+
+        {/* One small link per ROI calculator that belongs to this product. */}
+        {(() => {
+          const roi = roiCalculatorsForSolution(solution.id)
+          return roi.length > 0 ? (
+            <Section className="py-4!">
+              <Container>
+                <p className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-1 text-center text-sm text-gray-600">
+                  {roi.map(c => (
+                    <Link key={c.id} href={`/calculators/${c.id}`} className="font-semibold text-olive-green hover:underline">
+                      Calculate the ROI of {c.product} →
+                    </Link>
+                  ))}
+                </p>
+              </Container>
+            </Section>
+          ) : null
         })()}
 
         {/* CTA Button Section */}

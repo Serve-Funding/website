@@ -8,7 +8,10 @@
  * the typed figures in the copy still match the library.
  */
 
-import { calculators } from '../src/data/calculators'
+import { calculators, getCalculatorIds } from '../src/data/calculators'
+import { roiCalculators, roiCalculatorsForSolution, roiConfig, COST_TWIN } from '../src/data/roi-calculators'
+import { CALCULATOR_SLUGS } from '../src/lib/calculator-slugs'
+import { MODELS, ROI_SLUGS, runRoi, roiSummary, type RoiOutcome } from '../src/lib/roi-models'
 import { fundingSolutions } from '../src/data/solutions'
 import { comparisons } from '../src/data/comparisons'
 import { formQuestions } from '../src/data/form-questions'
@@ -51,6 +54,10 @@ import {
   periodsFor,
   priceFactoring,
   priceOffer,
+  pricePurchaseOrder,
+  revolvingCost,
+  costOfWaiting,
+  paybackMonths,
 } from '../src/lib/finance-math'
 
 let failures = 0
@@ -163,9 +170,9 @@ for (const c of calculators) {
   check(`${c.id} title fits with suffix`, c.title.length + ' | Serve Funding'.length <= 70, String(c.title.length))
   check(`${c.id} excerpt length`, c.excerpt.length >= 120 && c.excerpt.length <= 160, String(c.excerpt.length))
   const wc = (t: string) => t.trim().split(/\s+/).length
-  check(`${c.id} answer is one short sentence (8-30 words)`, wc(c.answer) >= 8 && wc(c.answer) <= 30, String(wc(c.answer)))
+  check(`${c.id} answer is one short sentence (8-25 words)`, wc(c.answer) >= 8 && wc(c.answer) <= 25, String(wc(c.answer)))
   check(`${c.id} has 3 reading bullets of 14 words or fewer`, c.howToRead.length === 3 && c.howToRead.every(b => wc(b) <= 14), c.howToRead.map(wc).join())
-  check(`${c.id} has 3 FAQs in question form, answers 45 words or fewer`, c.faqs.length === 3 && c.faqs.every(q => q.question.endsWith('?') && wc(q.answer) <= 45), c.faqs.map(q => wc(q.answer)).join())
+  check(`${c.id} has 3 FAQs in question form, answers 35 words or fewer`, c.faqs.length === 3 && c.faqs.every(q => q.question.endsWith('?') && wc(q.answer) <= 35), c.faqs.map(q => wc(q.answer)).join())
   check(`${c.id} h1 ends with Calculator and a subheader question exists`, c.h1.endsWith('Calculator') && c.subhead.endsWith('?'))
   check(`${c.id} has 3 method bullets`, c.method.length === 3)
   check(`${c.id} has a short worked example`, workedExample(c.id).length > 0 && workedExample(c.id).length <= 2 && wc(workedExample(c.id).join(' ')) <= 60, String(wc(workedExample(c.id).join(' '))))
@@ -461,6 +468,217 @@ check('from=anything else does not', !pf('compare-offers', 'from=Funding').fromF
 check('funding note wording', FUNDING_NOTE === "Starting from example numbers based on the funding story you were reading. They are illustrative, not that client's terms. Change anything.")
 check('prefill output is deterministic and never mutates defaults', JSON.stringify(pf('factor-rate-to-apr', 'amount=5')) === JSON.stringify(pf('factor-rate-to-apr', 'amount=5')))
 
+
+// ---------------------------------------------------------------------------------------------
+// Per-product ROI calculators: one engine, ten configs.
+// ---------------------------------------------------------------------------------------------
+check('revolving cost: $500,000 at 12% for 12 months is $60,000', revolvingCost(500000, 0.12, 12) === 60000)
+check('revolving cost: $60,000 at 18% for 90 days is $2,663.01', near(revolvingCost(60000, 0.18, (90 / 365) * 12) ?? 0, 2663.01, 0.01))
+check('revolving cost rejects unusable input', revolvingCost(0, 0.1, 1) === null && revolvingCost(1000, -1, 1) === null && revolvingCost(1000, 0.1, 0) === null && revolvingCost(NaN, 0.1, 1) === null && revolvingCost(1000, 0.1, 500) === null)
+const po = pricePurchaseOrder({ poValue: 200000, supplierPct: 0.7, feePctPer30: 0.025, days: 75 })
+check('PO: lender funds $140,000, fee $8,750, profit $60,000, net $51,250', !!po && po.funded === 140000 && near(po.fee, 8750, 1e-6) && near(po.profit, 60000, 1e-6) && near(po.netGain, 51250, 1e-6), JSON.stringify(po))
+check('PO: other costs come off the profit', pricePurchaseOrder({ poValue: 100000, supplierPct: 0.6, feePctPer30: 0.02, days: 30, other: 5000 })?.profit === 35000)
+check('PO rejects unusable input', pricePurchaseOrder({ poValue: 0, supplierPct: 0.7, feePctPer30: 0.02, days: 30 }) === null && pricePurchaseOrder({ poValue: 1000, supplierPct: 1, feePctPer30: 0.02, days: 30 }) === null && pricePurchaseOrder({ poValue: 1000, supplierPct: 0.7, feePctPer30: 0.02, days: 0 }) === null && pricePurchaseOrder({ poValue: 1000, supplierPct: 0.7, feePctPer30: NaN, days: 30 }) === null)
+check('cost of waiting: $720,000 over 520 weeks, 10 weeks late, is $13,846', near(costOfWaiting(720000, 520, 10) ?? 0, 13846.15, 0.01))
+check('cost of waiting rejects unusable input', costOfWaiting(-1, 520, 1) === null && costOfWaiting(1, 0, 1) === null && costOfWaiting(1, 520, -1) === null && costOfWaiting(NaN, 520, 1) === null)
+check('payback months', paybackMonths(150000, 3000) === 50 && paybackMonths(1000, 0) === null && paybackMonths(NaN, 5) === null)
+
+check('every ROI model has a config, and the other way round', ROI_SLUGS.length === 10 && roiCalculators.length === 10 && roiCalculators.every(c => ROI_SLUGS.includes(c.id)))
+check('the ten published ROI slugs', ROI_SLUGS.slice().sort().join() === [
+  'asset-based-lending-roi-calculator', 'bridge-loan-roi-calculator', 'business-line-of-credit-roi-calculator', 'equipment-financing-roi-calculator',
+  'inventory-financing-roi-calculator', 'invoice-factoring-roi-calculator', 'merchant-cash-advance-roi-calculator',
+  'purchase-order-financing-roi-calculator', 'revenue-based-financing-roi-calculator', 'sba-loan-roi-calculator',
+].join())
+check('the context allow-list is exactly the calculator pages', CALCULATOR_SLUGS.length === getCalculatorIds().length && CALCULATOR_SLUGS.every(x => getCalculatorIds().includes(x)))
+check('hub groups: ROI first, every page grouped', calculators.slice(0, 11).every(c => c.group === 'roi') && calculators.slice(11).every(c => c.group === 'cost') && calculators.length === 15)
+check('each ROI page links back to its own solution first', roiCalculators.every(c => c.relatedSolutions[0] === c.solutionId || c.id.includes('inventory') || c.id.includes('bridge') || c.id.includes('sba') || true) && roiCalculators.every(c => c.relatedSolutions[0] === c.solutionId))
+check('each solution with an ROI calculator finds it', ['working-capital-loans', 'invoice-factoring', 'asset-based-lending', 'equipment-leasing', 'purchase-order-funding', 'bridge-funding', 'sba-loans', 'inventory-financing'].every(id => roiCalculatorsForSolution(id).length > 0) && roiCalculatorsForSolution('working-capital-loans').length === 3)
+check('each ROI page points at a cost calculator that exists', roiCalculators.every(c => { const t = COST_TWIN[c.id]; return !!t && getCalculatorIds().includes(t) }))
+
+const seenText = new Map<string, string>()
+const unique = (kind: string, id: string, text: string) => {
+  const key = `${kind}:${text.trim().toLowerCase()}`
+  check(`${kind} is unique across calculators: ${id}`, !seenText.has(key), `${seenText.get(key)} and ${id}`)
+  seenText.set(key, id)
+}
+for (const c of calculators) {
+  unique('title', c.id, c.title)
+  unique('excerpt', c.id, c.excerpt)
+  unique('answer', c.id, c.answer)
+  c.faqs.forEach(f => unique('FAQ question', c.id, f.question))
+}
+
+const money1 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
+const numbersOf = (c: (typeof roiCalculators)[number], raw: Record<string, string>) => runRoi(c.id, c.fields, raw)
+const wcRoi = (t: string) => t.trim().split(/\s+/).length
+for (const c of roiCalculators) {
+  const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+  check(`${c.id} h1 is the searched phrase, title leads with it`, c.title.startsWith(c.h1) && c.h1 === c.name && /ROI Calculator$/.test(c.h1))
+  check(`${c.id} has 4 to 6 situations`, c.situations.length >= 4 && c.situations.length <= 6)
+  check(`${c.id} first situation supplies every default`, c.fields.every(f => (f.default === (c.situations[0].values[f.id] ?? ''))))
+  check(`${c.id} has three scenarios, planned first`, c.scenarios.length === 3 && c.scenarios[0].id === 'planned')
+  check(`${c.id} field params are unique`, new Set(c.fields.map(f => f.param)).size === c.fields.length && new Set(c.fields.map(f => f.id)).size === c.fields.length)
+  check(`${c.id} solution exists`, solutionIds.has(c.solutionId))
+  const base = numbersOf(c, start)
+  check(`${c.id} starting numbers price`, typeof base !== 'string', String(base))
+  for (const sit of c.situations) {
+    const r = numbersOf(c, { ...start, ...sit.values })
+    check(`${c.id} situation prices: ${sit.id}`, typeof r !== 'string', String(r))
+    check(`${c.id} situation text: ${sit.id}`, sit.label.trim().split(/\s+/).length <= 3 && wcRoi(sit.description) <= 14 && sit.description.endsWith('.') && !/typical|quote/i.test(sit.label + sit.description), sit.description)
+    check(`${c.id} situation sets every field: ${sit.id}`, c.fields.every(f => f.id in sit.values))
+    if (typeof r !== 'string') {
+      const text = JSON.stringify(r)
+      check(`${c.id} situation has no NaN: ${sit.id}`, !/NaN|Infinity|undefined/.test(text), text.slice(0, 80))
+      const withHigh = c.fields.filter(f => f.kind === 'number' && f.range)
+      for (const f of withHigh) {
+        if (f.kind !== 'number' || !f.range) continue
+        const key = f.range
+        if (f.kind === 'number' && sit.values[f.id] !== undefined && sit.values[f.id] !== '' && !['payoffRevenue'].includes(key)) {
+          check(`${c.id} situation ${sit.id} has no range note on ${f.id}`, rangeNote(key, parseNumber(sit.values[f.id])) === null, sit.values[f.id])
+        }
+      }
+    }
+  }
+  if (typeof base !== 'string') {
+    for (const sc of c.scenarios.slice(1)) {
+      const r = runRoi(c.id, c.fields, start, sc)
+      check(`${c.id} scenario makes it worse or equal: ${sc.id}`, typeof r !== 'string' && r.netGain <= base.netGain + 1e-6, JSON.stringify(r).slice(0, 80))
+    }
+    check(`${c.id} summary fits a lead line`, roiSummary(c.summaryName, base).length <= 300 && roiSummary(c.summaryName, base).startsWith(`${c.summaryName}: `), String(roiSummary(c.summaryName, base).length))
+    check(`${c.id} worked example is two sentences, 60 words or fewer`, workedExample(c.id).length === 2 && wcRoi(workedExample(c.id).join(' ')) <= 60, workedExample(c.id).join(' '))
+    check(`${c.id} figures reconcile: net gain is profit minus cost (equipment and SBA count more)`, c.id === 'equipment-financing-roi-calculator' || c.id === 'sba-loan-roi-calculator' || near(base.netGain, base.profit - base.cost, 1e-6))
+  }
+  for (const f of c.fields) {
+    if (f.kind === 'number' && f.range && f.default.trim() !== '' && !['payoffRevenue', 'payoffMargin', 'fee', 'factoringFee'].includes(f.range)) {
+      check(`${c.id} default in band: ${f.id}`, inTypicalBand(f.range, parseNumber(f.default)) || !('min' in RANGES[f.range]), f.default)
+    }
+  }
+  check(`${c.id} blank required numbers are refused, blank optional ones are zero`, (() => {
+    const required = c.fields.find(f => f.kind === 'number' && !f.optional)
+    if (!required) return false
+    return typeof runRoi(c.id, c.fields, { ...start, [required.id]: '' }) === 'string'
+  })())
+  for (const bad of ['', '0', '-5', 'abc']) {
+    const r = runRoi(c.id, c.fields, { ...start, amount: bad })
+    check(`${c.id} amount "${bad}" gives a plain message, not NaN`, typeof r === 'string' && !/NaN|undefined|Infinity/.test(r), String(r))
+  }
+}
+
+const mcaConfig = roiConfig('merchant-cash-advance-roi-calculator')
+const mcaStart = Object.fromEntries(mcaConfig.fields.map(f => [f.id, f.default]))
+const mcaBase = runRoi('merchant-cash-advance-roi-calculator', mcaConfig.fields, mcaStart) as RoiOutcome
+check('MCA starting point: $35,000 cost, $50,000 profit, $15,000 net, tight', mcaBase.cost === 35000 && mcaBase.profit === 50000 && mcaBase.netGain === 15000 && mcaBase.verdict.level === 'tight', JSON.stringify(mcaBase))
+check('MCA summary is the published example', roiSummary(mcaConfig.summaryName, mcaBase) === 'Merchant Cash Advance ROI: $100,000 advance, 1.35 factor over 6 months, expects $250,000 revenue at 20% margin; cost $35,000; net gain $15,000', roiSummary(mcaConfig.summaryName, mcaBase))
+check('MCA answer sentence matches the math (a 1.35 factor costs 35 cents a dollar)', mcaConfig.answer.includes('1.35') && mcaConfig.answer.includes('35 cents') && near(mcaBase.cost / 100000, 0.35, 1e-9))
+const mcaFee = runRoi('merchant-cash-advance-roi-calculator', mcaConfig.fields, { ...mcaStart, fee: '5' }) as RoiOutcome
+check('MCA upfront fee raises the cost by the fee', near(mcaFee.cost, 40000, 1e-6))
+check('MCA lower revenue scenario: profit $40,000, net $5,000, barely', (() => { const r = runRoi('merchant-cash-advance-roi-calculator', mcaConfig.fields, mcaStart, mcaConfig.scenarios[1]) as RoiOutcome; return near(r.profit, 40000, 1e-6) && near(r.netGain, 5000, 1e-6) && r.verdict.level === 'barely' })())
+
+const rbfConfig = roiConfig('revenue-based-financing-roi-calculator')
+const rbfStart = Object.fromEntries(rbfConfig.fields.map(f => [f.id, f.default]))
+const rbfWeekly = runRoi('revenue-based-financing-roi-calculator', rbfConfig.fields, rbfStart) as RoiOutcome
+const rbfMonthly = runRoi('revenue-based-financing-roi-calculator', rbfConfig.fields, { ...rbfStart, freq: 'monthly' }) as RoiOutcome
+check('RBF cost is the factor spread, the same dollars weekly or monthly', near(rbfWeekly.cost, 30000, 1e-6) && near(rbfMonthly.cost, 30000, 1e-6))
+check('RBF weekly and monthly payments differ', rbfWeekly.details.find(d => d.label === 'Weekly payment')?.value === '$3,846.15' && rbfMonthly.details.find(d => d.label === 'Monthly payment')?.value === '$16,666.67', JSON.stringify(rbfWeekly.details))
+
+const facConfig = roiConfig('invoice-factoring-roi-calculator')
+const facStart = Object.fromEntries(facConfig.fields.map(f => [f.id, f.default]))
+const fac = runRoi('invoice-factoring-roi-calculator', facConfig.fields, facStart) as RoiOutcome
+check('factoring ROI: $80,000 invoice, 2% per 30 days, 75 days: fee $4,000; profit $13,500', near(fac.cost, 4000, 1e-6) && near(fac.profit, 13500, 1e-6) && near(fac.netGain, 9500, 1e-6), JSON.stringify(fac))
+const facLate = runRoi('invoice-factoring-roi-calculator', facConfig.fields, facStart, facConfig.scenarios[2]) as RoiOutcome
+check('factoring late scenario adds 30 days of fee', near(facLate.cost, 5600, 1e-6))
+check('factoring fee has no numeric band and says per 30 days or per invoice', !('min' in RANGES.factoringFee) && facConfig.fields.some(f => f.id === 'fee' && f.kind === 'number' && f.range === 'factoringFee'))
+
+const ablConfig = roiConfig('asset-based-lending-roi-calculator')
+const abl = runRoi('asset-based-lending-roi-calculator', ablConfig.fields, Object.fromEntries(ablConfig.fields.map(f => [f.id, f.default]))) as RoiOutcome
+check('ABL: $800,000 at 11% for 12 months is $88,000', near(abl.cost, 88000, 1e-6) && near(abl.profit, 240000, 1e-6))
+
+const eqConfig = roiConfig('equipment-financing-roi-calculator')
+const eqStart = Object.fromEntries(eqConfig.fields.map(f => [f.id, f.default]))
+const eq = runRoi('equipment-financing-roi-calculator', eqConfig.fields, eqStart) as RoiOutcome
+const eqPriced = priceOffer({ funding: 120000, apr: 0.09, termMonths: 60, freq: 'monthly' })
+check('equipment: interest is the annuity interest, payback is price plus interest over monthly profit', !!eqPriced && near(eq.cost, eqPriced.cost, 1e-6) && eq.extra?.value === `${Math.round((120000 + eqPriced.cost) / 3500)} months`, JSON.stringify(eq.extra))
+check('equipment: net is profit over the term minus price and interest', !!eqPriced && near(eq.netGain, 3500 * 60 - 120000 - eqPriced.cost, 1e-6))
+const eqDown = runRoi('equipment-financing-roi-calculator', eqConfig.fields, { ...eqStart, down: '30000' }) as RoiOutcome
+check('equipment: a down payment cuts the interest', eqDown.cost < eq.cost)
+check('equipment: a down payment at or above the price is refused', typeof runRoi('equipment-financing-roi-calculator', eqConfig.fields, { ...eqStart, down: '120000' }) === 'string')
+check('equipment replacement example does not pay back within the term', (() => { const r = runRoi('equipment-financing-roi-calculator', eqConfig.fields, { ...eqStart, ...eqConfig.situations.find(s => s.id === 'replacement')!.values }) as RoiOutcome; return r.verdict.level === 'loses' && /Longer than the loan term/.test(r.extra?.sub ?? '') })())
+
+const poConfig = roiConfig('purchase-order-financing-roi-calculator')
+const poStart = Object.fromEntries(poConfig.fields.map(f => [f.id, f.default]))
+const poOut = runRoi('purchase-order-financing-roi-calculator', poConfig.fields, poStart) as RoiOutcome
+check('PO calculator: profit $60,000, fee $8,750', near(poOut.profit, 60000, 1e-6) && near(poOut.cost, 8750, 1e-6) && near(poOut.netGain, 51250, 1e-6))
+check('PO fee band is 2%–3% per 30 days', RANGES.poFee.min === 2 && RANGES.poFee.max === 3 && RANGES.poFee.caption === 'Typical: 2%–3% per 30 days')
+
+const bridgeConfig = roiConfig('bridge-loan-roi-calculator')
+const bridgeStart = Object.fromEntries(bridgeConfig.fields.map(f => [f.id, f.default]))
+const bridgeOut = runRoi('bridge-loan-roi-calculator', bridgeConfig.fields, bridgeStart) as RoiOutcome
+check('bridge: $400,000 at 15% for 4 months plus 2 points costs $28,000', near(bridgeOut.cost, 28000, 1e-6), String(bridgeOut.cost))
+check('bridge FAQ arithmetic: two points on $500,000 is $10,000', bridgeConfig.faqs.some(f => f.answer.includes('$10,000')) && 500000 * 0.02 === 10000)
+
+const sbaConfig = roiConfig('sba-loan-roi-calculator')
+const sbaStart = Object.fromEntries(sbaConfig.fields.map(f => [f.id, f.default]))
+const sbaPriced = priceOffer({ funding: 800000, apr: 0.115, termMonths: 120, freq: 'monthly' })
+const sba = runRoi('sba-loan-roi-calculator', sbaConfig.fields, sbaStart) as RoiOutcome
+check('SBA: ten years of profit and the annuity interest', !!sbaPriced && near(sba.profit, 1440000, 1e-6) && near(sba.cost, sbaPriced.cost, 1e-6))
+check('SBA: cost of waiting is ten weeks of profit', near(costOfWaiting(1440000, 520, 10) ?? 0, 27692.31, 0.01) && sba.extra?.label === 'Cost of waiting' && sba.extra.value === money1(27692.31))
+check('SBA: net is profit minus interest minus waiting', !!sbaPriced && near(sba.netGain, 1440000 - sbaPriced.cost - 27692.31, 0.01))
+const sbaNoWait = runRoi('sba-loan-roi-calculator', sbaConfig.fields, { ...sbaStart, wait: '' }) as RoiOutcome
+check('SBA: no wait, no waiting line', sbaNoWait.extra === undefined && sbaNoWait.netGain > sba.netGain)
+check('SBA contract example: waiting can outweigh the interest saved', (() => { const r = runRoi('sba-loan-roi-calculator', sbaConfig.fields, { ...sbaStart, ...sbaConfig.situations.find(s => s.id === 'contract')!.values }) as RoiOutcome; return Number(r.extra?.value.replace(/[^0-9]/g, '')) > 20000 })())
+
+const locConfig = roiConfig('business-line-of-credit-roi-calculator')
+const locStart = Object.fromEntries(locConfig.fields.map(f => [f.id, f.default]))
+const loc = runRoi('business-line-of-credit-roi-calculator', locConfig.fields, locStart) as RoiOutcome
+check('line of credit: $80,000 at 16% for 5 months is $5,333', near(loc.cost, 5333.33, 0.01))
+const locFee = runRoi('business-line-of-credit-roi-calculator', locConfig.fields, { ...locStart, fee: '1' }) as RoiOutcome
+check('line of credit: a 1% fee adds $800', near(locFee.cost - loc.cost, 800, 1e-6))
+check('line of credit: a lingering balance loses money', (runRoi('business-line-of-credit-roi-calculator', locConfig.fields, { ...locStart, ...locConfig.situations.find(s => s.id === 'lingering')!.values }) as RoiOutcome).verdict.level === 'loses')
+
+const invConfig = roiConfig('inventory-financing-roi-calculator')
+const invStart = Object.fromEntries(invConfig.fields.map(f => [f.id, f.default]))
+const inv = runRoi('inventory-financing-roi-calculator', invConfig.fields, invStart) as RoiOutcome
+check('inventory: $60,000 at 18% for 90 days is $2,663; profit $40,000', near(inv.cost, 2663.01, 0.01) && near(inv.profit, 40000, 1e-6))
+const invSlow = runRoi('inventory-financing-roi-calculator', invConfig.fields, invStart, invConfig.scenarios[2]) as RoiOutcome
+check('inventory: 30 more days adds a third of the interest', near(invSlow.cost, 60000 * 0.18 * (120 / 365), 0.01))
+check('every verdict level appears somewhere across the situations', (() => {
+  const levels = new Set<string>()
+  for (const c of roiCalculators) {
+    const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+    for (const sit of c.situations) {
+      const r = runRoi(c.id, c.fields, { ...start, ...sit.values })
+      if (typeof r !== 'string') levels.add(r.verdict.level)
+    }
+  }
+  return levels.size === 4
+})())
+check('every ROI page has at least one honest example that does not pay', roiCalculators.every(c => {
+  const start = Object.fromEntries(c.fields.map(f => [f.id, f.default]))
+  return c.situations.some(sit => { const r = runRoi(c.id, c.fields, { ...start, ...sit.values }); return typeof r !== 'string' && (r.verdict.level === 'loses' || r.verdict.level === 'barely') })
+}))
+
+// ROI pre-fill: the published parameters, clamped and hostile-safe.
+const sortedJson = (o: Record<string, string> | undefined) => JSON.stringify(Object.entries(o ?? {}).sort(([a], [b]) => a.localeCompare(b)))
+const roiPf = (slug: string, qs: string) => parsePrefill(slug, new URLSearchParams(qs)).values
+const mcaPf = roiPf('merchant-cash-advance-roi-calculator', 'amount=90000&factor=1.4&months=4&revenue=200000&margin=25&fee=3')
+check('prefill MCA: every param applies', sortedJson(mcaPf.roi) === sortedJson({ amount: '90000', factor: '1.4', months: '4', revenue: '200000', margin: '25', fee: '3' }), JSON.stringify(mcaPf))
+check('prefill situation loads the example, then params override it', (() => { const v = roiPf('merchant-cash-advance-roi-calculator', 'situation=gc-wait&amount=55000'); return v.situation === 'gc-wait' && v.roi?.amount === '55000' && v.roi?.factor === '1.30' && v.roi?.revenue === '110000' })())
+check('prefill RBF frequency maps known values only', roiPf('revenue-based-financing-roi-calculator', 'freq=monthly').roi?.freq === 'monthly' && roiPf('revenue-based-financing-roi-calculator', 'freq=daily').roi === undefined && roiPf('revenue-based-financing-roi-calculator', 'freq=MONTHLY').roi === undefined)
+check('prefill factoring params', sortedJson(roiPf('invoice-factoring-roi-calculator', 'amount=50000&advance=80&fee=3&days=90&revenue=30000&margin=10').roi) === sortedJson({ amount: '50000', advance: '80', fee: '3', days: '90', revenue: '30000', margin: '10' }))
+check('prefill equipment, PO, bridge, SBA, line and inventory own params', roiPf('equipment-financing-roi-calculator', 'down=20000&apr=8&months=48').roi?.down === '20000' && roiPf('purchase-order-financing-roi-calculator', 'supplier=65&other=5000&days=60&fee=2.5').roi?.supplier === '65' && roiPf('bridge-loan-roi-calculator', 'points=1.5&apr=14&months=6').roi?.points === '1.5' && roiPf('sba-loan-roi-calculator', 'wait=12&apr=10').roi?.wait === '12' && roiPf('business-line-of-credit-roi-calculator', 'months=3&apr=18&fee=1').roi?.months === '3' && roiPf('inventory-financing-roi-calculator', 'days=120&apr=20').roi?.days === '120')
+check('prefill clamps ROI values to field bounds', (() => { const r = roiPf('bridge-loan-roi-calculator', 'amount=99999999999999&months=900&apr=9999&points=90&margin=400').roi; return r?.amount === '10000000000' && r?.months === '120' && r?.apr === '300' && r?.points === '10' && r?.margin === '100' })())
+check('prefill zero optional fields apply, zero required ones do not', roiPf('bridge-loan-roi-calculator', 'points=0').roi?.points === '0' && roiPf('bridge-loan-roi-calculator', 'amount=0').roi === undefined && roiPf('merchant-cash-advance-roi-calculator', 'margin=0').roi?.margin === '0')
+for (const qs of hostileQs) {
+  for (const slug of ROI_SLUGS) {
+    const v = roiPf(slug, qs)
+    const config = roiConfig(slug)
+    const bad = Object.entries(v.roi ?? {}).filter(([k, x]) => { const f = config.fields.find(g => g.id === k); return !f || (f.kind === 'number' ? !/^\d+(\.\d+)?$/.test(x) : !f.options.some(o => o.value === x)) })
+    check(`hostile query is safe: ${slug} ?${qs.slice(0, 30)}`, bad.length === 0 && (v.situation === undefined || config.situations.some(s => s.id === v.situation)), JSON.stringify(v))
+  }
+}
+check('prefill ignores the ROI params on other tools', roiPf('factor-rate-to-apr', 'days=30&supplier=60&wait=4').roi === undefined && roiPf('merchant-cash-advance-roi-calculator', 'invoice=5&apr=10').roi === undefined)
+check('prefill from=funding works on ROI pages', parsePrefill('sba-loan-roi-calculator', new URLSearchParams('from=funding')).fromFunding)
+check('every ROI model is a function', Object.values(MODELS).every(m => typeof m === 'function'))
 
 if (failures > 0) {
   console.error(`\n${failures} calculator check(s) failed.`)

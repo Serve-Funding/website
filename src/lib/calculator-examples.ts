@@ -13,6 +13,8 @@ import {
   FREQUENCY_LABEL,
   type OfferInput,
 } from '@/lib/finance-math'
+import { getRoiCalculator } from '@/data/roi-calculators'
+import { runRoi, type RoiSlug } from '@/lib/roi-models'
 import {
   COMPARE_DEFAULTS,
   FACTOR_DEFAULTS,
@@ -109,7 +111,12 @@ export function workedExample(slug: string): string[] {
         `The fee is ${formatMoney(r.fee)}, the rebate ${formatMoney(r.rebate)}, and the fee works out to about ${formatApr(r.apr)} a year.`,
       ]
     }
-    default:
-      return []
+    default: {
+      const roi = getRoiCalculator(slug)
+      if (!roi) return []
+      const start = Object.fromEntries(roi.fields.map(f => [f.id, f.default]))
+      const r = runRoi(roi.id as RoiSlug, roi.fields, start)
+      return typeof r === 'string' ? [] : roi.example(r, start)
+    }
   }
 }
