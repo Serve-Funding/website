@@ -14,7 +14,7 @@ import {
   type OfferInput,
 } from '@/lib/finance-math'
 import { FEE_FIELD } from '@/data/calculator-ranges'
-import { CalculatorCta, CostBar, ExampleChips, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, CostBar, ExampleChips, Notice, NumberField, OfferInHand, ResultPanel, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'total-cost-of-a-loan'
 
@@ -73,13 +73,20 @@ export function LoanCostCalculator({ prefill }: { prefill?: CalculatorPrefill })
           ) : (
             <>
               <CostBar received={r.net} cost={r.cost} receivedLabel={r.fee > 0 ? 'Cash you receive' : 'What you borrow'} />
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label="Monthly payment" value={formatMoneyCents(r.payment)} sub={`${r.payments.toLocaleString('en-US')} payments`} />
-                <Stat label="Total you repay" value={formatMoney(r.payback)} />
-                <Stat label="Total interest" value={formatMoney(r.interest)} />
-                {r.fee > 0 && <Stat label="Upfront fee" value={formatMoney(r.fee)} />}
-                {r.fee > 0 && <Stat label="Effective yearly rate" value={formatApr(r.apr)} sub="On the cash you receive" />}
-              </dl>
+              <ResultPanel
+                label="Monthly payment"
+                value={formatMoneyCents(r.payment)}
+                rows={[
+                  { label: 'Total you repay', value: formatMoney(r.payback) },
+                  { label: 'Total interest', value: formatMoney(r.interest) },
+                  ...(r.fee > 0
+                    ? [
+                        { label: 'Upfront fee', value: formatMoney(r.fee) },
+                        { label: 'Effective yearly rate', value: formatApr(r.apr) },
+                      ]
+                    : []),
+                ]}
+              />
               <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}

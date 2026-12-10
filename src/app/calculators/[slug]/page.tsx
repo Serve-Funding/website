@@ -58,6 +58,7 @@ export default async function CalculatorPage({ params }: Props) {
   const url = `https://servefunding.com/calculators/${c.id}`
   const example = workedExample(c.id)
   const dateModified = routeLastModified('/calculators/[slug]').toISOString().slice(0, 10)
+  const updated = new Date(`${dateModified}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
   const twinId = COST_TWIN[c.id]
   const twin = twinId ? getCalculator(twinId) : undefined
 
@@ -95,6 +96,7 @@ export default async function CalculatorPage({ params }: Props) {
               {c.h1}
             </Heading>
             <p className="speakable max-w-3xl text-base leading-relaxed text-gray-800">{c.answer}</p>
+            <p className="mt-2 text-xs text-gray-600">Updated {updated}</p>
           </FadeIn>
         </Container>
       </Section>
