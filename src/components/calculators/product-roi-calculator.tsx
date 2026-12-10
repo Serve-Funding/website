@@ -5,7 +5,7 @@ import { roiConfig } from '@/data/roi-calculators'
 import type { CalculatorPrefill } from '@/lib/calculator-prefill'
 import { formatCentsRange, formatMoney, formatPct } from '@/lib/finance-math'
 import { ASSUMPTION_LINE, COST_ONLY_LINE, SITUATION_GROUP, roiSummary, runCostOnly, runRoi, type RoiSlug } from '@/lib/roi-models'
-import { CalculatorCta, ExampleChips, Group, NumberField, Notice, OfferInHand, SelectField, Stat, VerdictChip, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, NumberField, Notice, OfferInHand, ResultPanel, SelectField, SituationField, useCalculatorUsage } from './calc-ui'
 
 const signed = (n: number) => (n < 0 ? `-${formatMoney(-n)}` : formatMoney(n))
 
@@ -26,7 +26,6 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
   const costOnly = mode === 'cost-only'
   const scenarios = costOnly ? config.costScenarios : config.scenarios
   const scenario = scenarios.find(s => s.id === scenarioId) ?? scenarios[0]
-  const active = config.situations.find(s => s.id === situation)
   const bothKinds = new Set(config.situations.map(s => s.mode)).size > 1
 
   const setField = (id: string) => (value: string) => {
@@ -77,108 +76,82 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
 
   return (
     <div>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-4">
-          <Group title="Your numbers">
-            <div>
-              <ExampleChips
-                title="Example:"
-                activeLabel={active?.label}
-                examples={config.situations.map(s => ({ label: s.label, onSelect: () => load(s.id), group: bothKinds ? SITUATION_GROUP[s.mode] : undefined }))}
-              />
-            </div>
-            {config.fields.filter(f => f.group === 'numbers' && !(costOnly && f.kind === 'number' && f.returnOnly)).map(renderField)}
-            {costOnly && (
-              <NumberField
-                id="roi-protects"
-                label="What this protects"
-                prefix="$"
-                hint="Optional. What it protects: payroll, a closing, a contract."
-                value={protects}
-                onChange={value => {
-                  touch()
-                  setProtects(value)
-                }}
-              />
-            )}
-          </Group>
-          <Group title="The deal">{config.fields.filter(f => f.group === 'deal').map(renderField)}</Group>
+          <SituationField
+            id="roi-situation"
+            value={situation ?? ''}
+            options={config.situations.map(s => ({ value: s.id, label: s.label, group: bothKinds ? SITUATION_GROUP[s.mode] : undefined }))}
+            onChange={load}
+          />
+          {config.fields.filter(f => f.group === 'numbers' && !(costOnly && f.kind === 'number' && f.returnOnly)).map(renderField)}
+          {costOnly && (
+            <NumberField
+              id="roi-protects"
+              label="What this protects"
+              prefix="$"
+              hint="Optional. What it protects: payroll, a closing, a contract."
+              value={protects}
+              onChange={value => {
+                touch()
+                setProtects(value)
+              }}
+            />
+          )}
+          {config.fields.filter(f => f.group === 'deal').map(renderField)}
+          {scenarios.length > 1 && (
+            <SelectField
+              id="roi-scenario"
+              label="What if it goes wrong?"
+              value={scenario.id}
+              options={scenarios.map(s => ({ value: s.id, label: s.label }))}
+              onChange={id => {
+                touch()
+                setScenarioId(id)
+              }}
+            />
+          )}
         </div>
 
         <div aria-live="polite" className="space-y-4">
-          {scenarios.length > 1 && (
-            <div className="max-w-xs">
-              <SelectField
-                id="roi-scenario"
-                label="What if it goes wrong?"
-                value={scenario.id}
-                options={scenarios.map(s => ({ value: s.id, label: s.label }))}
-                onChange={id => {
-                  touch()
-                  setScenarioId(id)
-                }}
-              />
-            </div>
-          )}
           {typeof result === 'string' ? (
             <Notice>{result}</Notice>
           ) : 'mode' in result ? (
             <>
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label="Cost of the money" value={formatMoney(result.cost)} />
-                <Stat label="Per dollar" value={formatCentsRange(result.perDollar, result.perDollar)} />
-                <Stat label="Per month" value={formatMoney(result.perMonth)} />
-                {result.share !== null && <Stat label="Cost as a share of what it protects" value={formatPct(result.share, 1)} />}
-              </dl>
-              <div className="rounded-xl border border-gray-200 p-4">
-                <h3 className="text-sm font-semibold text-[#323b1e]">Breakdown</h3>
-                <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-sm">
-                  {result.details.map(d => (
-                    <Fragment key={d.label}>
-                      <dt className="text-gray-600">{d.label}</dt>
-                      <dd className="text-right font-semibold tabular-nums text-[#323b1e]">{d.value}</dd>
-                    </Fragment>
-                  ))}
-                </dl>
-              </div>
+              <ResultPanel
+                label="Cost of the money"
+                value={formatMoney(result.cost)}
+                rows={[
+                  { label: 'Per month', value: formatMoney(result.perMonth) },
+                  { label: 'Per dollar', value: formatCentsRange(result.perDollar, result.perDollar) },
+                  ...(result.share !== null ? [{ label: 'Share of what it protects', value: formatPct(result.share, 1) }] : []),
+                  ...result.details,
+                ]}
+              />
               <p className="text-sm text-gray-800">{COST_ONLY_LINE}</p>
             </>
           ) : (
             <>
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label={config.profitLabel} value={formatMoney(result.profit)} sub={ASSUMPTION_LINE} />
-                <Stat
-                  label={config.netLabel}
-                  value={<span className={result.netGain < 0 ? 'text-red-800' : undefined}>{signed(result.netGain)}</span>}
-                />
-              </dl>
-              {result.extra && (
-                <dl>
-                  <Stat label={result.extra.label} value={result.extra.value} sub={result.extra.sub} />
-                </dl>
-              )}
-              <div className="rounded-xl border border-gray-200 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-[#323b1e]">Cost of the money: {formatMoney(result.cost)}</h3>
-                  <VerdictChip level={result.verdict.level} />
-                </div>
-                <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-sm">
-                  {result.details.map(d => (
-                    <Fragment key={d.label}>
-                      <dt className="text-gray-600">{d.label}</dt>
-                      <dd className="text-right font-semibold tabular-nums text-[#323b1e]">{d.value}</dd>
-                    </Fragment>
-                  ))}
-                </dl>
-              </div>
+              <ResultPanel
+                label={config.netLabel}
+                value={signed(result.netGain)}
+                negative={result.netGain < 0}
+                rows={[
+                  { label: config.profitLabel, value: formatMoney(result.profit) },
+                  { label: 'Cost of the money', value: formatMoney(result.cost) },
+                  ...(result.extra ? [{ label: result.extra.label, value: result.extra.value }] : []),
+                  ...result.details,
+                ]}
+              />
+              <p className="text-sm text-gray-700">{ASSUMPTION_LINE}</p>
               <p className="text-sm text-gray-800">{result.breakEven}</p>
             </>
           )}
         </div>
       </div>
 
-      <div className="mt-6">{summary && <OfferInHand slug={slug} summary={summary} />}</div>
       <CalculatorCta slug={slug} amount={summary && Number.isFinite(amount) ? amount : null} summary={summary} />
+      {summary && <div className="mt-3"><OfferInHand slug={slug} summary={summary} /></div>}
     </div>
   )
 }

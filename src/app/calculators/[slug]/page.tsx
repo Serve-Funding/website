@@ -6,7 +6,7 @@ import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getFAQPageSchema, getWebPageSchema } from '@/lib/schema-generators'
 import { routeLastModified } from '@/data/last-updated.generated'
-import { getCalculator, getCalculatorIds } from '@/data/calculators'
+import { calculators, getCalculator, getCalculatorIds } from '@/data/calculators'
 import { COST_TWIN } from '@/data/roi-calculators'
 import { fundingSolutions } from '@/data/solutions'
 import { FAQSection } from '@/components/FAQSection'
@@ -88,18 +88,13 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Breadcrumb items={[{ label: 'Calculators', href: '/calculators' }, { label: c.name }]} />
 
-      <Section className="pt-5! pb-2! bg-gradient-to-b from-gray-50 to-white">
+      <Section className="pt-5! pb-2! bg-white">
         <Container>
           <FadeIn className="max-w-6xl mx-auto">
             <Heading size="h1" className="mb-3! text-[28px]! md:text-[32px]! lg:text-[36px]! text-[#323b1e]">
               {c.h1}
             </Heading>
-            <p
-              className="speakable border-l-4 py-1 pl-5 text-base leading-relaxed text-gray-800"
-              style={{ borderColor: COLORS.tertiary }}
-            >
-              {c.answer}
-            </p>
+            <p className="speakable max-w-3xl text-base leading-relaxed text-gray-800">{c.answer}</p>
           </FadeIn>
         </Container>
       </Section>
@@ -114,42 +109,55 @@ export default async function CalculatorPage({ params }: Props) {
 
       <Section className="py-5! bg-white">
         <Container>
-          <div className="mx-auto max-w-6xl">
-            <div className="grid gap-8 md:grid-cols-2">
-              <div>
-                <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">How to read the result</h2>
-                <ul className="list-disc space-y-1.5 pl-6 text-gray-800">
-                  {c.howToRead.map(item => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+            <div>
+              <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">How to use this calculator</h2>
+              <ul className="list-disc space-y-1.5 pl-6 text-gray-800">
+                {c.howToRead.map(item => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
 
               {example.length > 0 && (
-                <div>
-                  <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">A worked example</h2>
+                <>
+                  <h2 className="mb-2 mt-8 text-xl font-semibold text-[#323b1e]">A worked example</h2>
                   <p className="text-gray-800">{example.join(' ')}</p>
-                </div>
+                </>
+              )}
+
+              <details className="mt-8 rounded-md border border-gray-200 px-4 py-2">
+                <summary className="cursor-pointer text-sm font-semibold text-[#323b1e]">How we calculate</summary>
+                <ul className="mt-2 list-disc space-y-1.5 pb-1 pl-5 text-sm text-gray-700">
+                  {c.method.map(m => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </details>
+              <p className="mt-3 text-sm text-gray-600">Estimates for learning. Not an offer or advice.</p>
+              {twin && (
+                <p className="mt-1 text-sm text-gray-600">
+                  Just the yearly cost?{' '}
+                  <Link href={`/calculators/${twin.id}`} className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]">
+                    {twin.name}
+                  </Link>
+                </p>
               )}
             </div>
 
-            <details className="mt-6 rounded-md border border-gray-200 px-4 py-2">
-              <summary className="cursor-pointer text-sm font-semibold text-[#323b1e]">How we calculate</summary>
-              <ul className="mt-2 list-disc space-y-1.5 pb-1 pl-5 text-sm text-gray-700">
-                {c.method.map(m => (
-                  <li key={m}>{m}</li>
-                ))}
+            <aside aria-label="More calculators" className="self-start rounded-xl bg-[#f4f6ec] p-5">
+              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#323b1e]">More calculators</h2>
+              <ul className="space-y-2 text-sm">
+                {calculators
+                  .filter(x => x.id !== c.id)
+                  .map(x => (
+                    <li key={x.id}>
+                      <Link href={`/calculators/${x.id}`} className="text-[#323b1e] underline-offset-2 hover:text-[#65773d] hover:underline">
+                        {x.name}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
-            </details>
-            <p className="mt-3 text-sm text-gray-600">Estimates for learning. Not an offer or advice.</p>
-            {twin && (
-              <p className="mt-1 text-sm text-gray-600">
-                Just the yearly cost?{' '}
-                <Link href={`/calculators/${twin.id}`} className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]">
-                  {twin.name}
-                </Link>
-              </p>
-            )}
+            </aside>
           </div>
         </Container>
       </Section>
