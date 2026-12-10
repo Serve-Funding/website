@@ -21,7 +21,7 @@ import {
   type OfferResult,
 } from '@/lib/finance-math'
 import { FEE_FIELD } from '@/data/calculator-ranges'
-import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Segmented, Stat, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, Notice, NumberField, OfferInHand, ResultPanel, Segmented, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'compare-offers'
 const NAMES = ['A', 'B', 'C']
@@ -137,17 +137,19 @@ export function CompareOffersCalculator({ prefill }: { prefill?: CalculatorPrefi
                         Payments take {formatPct(result.pctOfRevenue)} of monthly revenue, above {REVENUE_WARNING * 100}%. Check your cash flow.
                       </p>
                     )}
-                    <dl className="grid gap-2">
-                      <Stat label="Cash you receive" value={formatMoney(result.net)} />
-                      <Stat label="Total you repay" value={formatMoney(result.payback)} />
-                      <Stat label="Cost of the money" value={formatMoney(result.cost)} sub={`${formatCentsPerDollar(result.centsPerDollar)} per dollar received`} />
-                      <Stat label="Estimated APR" value={formatApr(result.apr)} />
-                      <Stat
-                        label={`${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`}
-                        value={formatMoneyCents(result.payment)}
-                        sub={result.pctOfRevenue !== null ? `${formatPct(result.pctOfRevenue, 1)} of monthly revenue` : undefined}
-                      />
-                    </dl>
+                    <ResultPanel
+                      label="Estimated APR"
+                      value={formatApr(result.apr)}
+                      rows={[
+                        { label: 'Cash you receive', value: formatMoney(result.net) },
+                        { label: 'Total you repay', value: formatMoney(result.payback) },
+                        { label: 'Cost of the money', value: formatMoney(result.cost) },
+                        {
+                          label: `${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`,
+                          value: formatMoneyCents(result.payment),
+                        },
+                      ]}
+                    />
                   </>
                 )}
               </div>

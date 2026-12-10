@@ -18,7 +18,7 @@ import {
   type OfferInput,
 } from '@/lib/finance-math'
 import { FEE_FIELD } from '@/data/calculator-ranges'
-import { CalculatorCta, ExampleChips, FrequencyField, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, FrequencyField, Notice, NumberField, OfferInHand, ResultPanel, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'factor-rate-to-apr'
 const TABLE_TERMS = [3, 6, 12]
@@ -97,20 +97,20 @@ export function FactorRateCalculator({ prefill }: { prefill?: CalculatorPrefill 
             <Notice>{problem}</Notice>
           ) : (
             <>
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label="Cash you receive" value={formatMoney(result.net)} />
-                <Stat label="Total you repay" value={formatMoney(result.payback)} />
-                <Stat label="Cost of the money" value={formatMoney(result.cost)} sub={`${formatCentsPerDollar(result.centsPerDollar)} per dollar received`} />
-                <Stat label="Estimated APR" value={formatApr(result.apr)} />
-                <Stat
-                  label={`${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`}
-                  value={formatMoneyCents(result.payment)}
-                  sub={`${result.payments.toLocaleString('en-US')} payments`}
-                />
-                {result.pctOfRevenue !== null && (
-                  <Stat label="Share of monthly revenue" value={formatPct(result.pctOfRevenue, 1)} />
-                )}
-              </dl>
+              <ResultPanel
+                label="Estimated APR"
+                value={formatApr(result.apr)}
+                rows={[
+                  { label: 'Cash you receive', value: formatMoney(result.net) },
+                  { label: 'Total you repay', value: formatMoney(result.payback) },
+                  { label: 'Cost of the money', value: `${formatMoney(result.cost)} (${formatCentsPerDollar(result.centsPerDollar)} per dollar)` },
+                  {
+                    label: `${FREQUENCY_LABEL[result.freq].adjective[0].toUpperCase()}${FREQUENCY_LABEL[result.freq].adjective.slice(1)} payment`,
+                    value: `${formatMoneyCents(result.payment)} x ${result.payments.toLocaleString('en-US')}`,
+                  },
+                  ...(result.pctOfRevenue !== null ? [{ label: 'Share of monthly revenue', value: formatPct(result.pctOfRevenue, 1) }] : []),
+                ]}
+              />
               <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}

@@ -13,7 +13,7 @@ import {
   priceFactoring,
   type FactoringInput,
 } from '@/lib/finance-math'
-import { CalculatorCta, ExampleChips, NumberField, Notice, OfferInHand, Stat, useCalculatorUsage } from './calc-ui'
+import { CalculatorCta, ExampleChips, Notice, NumberField, OfferInHand, ResultPanel, useCalculatorUsage } from './calc-ui'
 
 const SLUG = 'invoice-factoring-cost'
 
@@ -70,12 +70,15 @@ export function FactoringCalculator({ prefill }: { prefill?: CalculatorPrefill }
             <Notice>{problem}</Notice>
           ) : (
             <>
-              <dl className="grid gap-3 sm:grid-cols-2">
-                <Stat label="Advance today" value={formatMoney(r.advance)} />
-                <Stat label="Fee" value={formatMoney(r.fee)} sub={`${formatCentsPerDollar(r.centsPerDollar)} per dollar advanced`} />
-                <Stat label="Rebate when paid" value={formatMoney(r.rebate)} sub="The reserve" />
-                <Stat label="Annualized cost" value={formatApr(r.apr)} sub="On the advance" />
-              </dl>
+              <ResultPanel
+                label="Annualized cost"
+                value={formatApr(r.apr)}
+                rows={[
+                  { label: 'Advance today', value: formatMoney(r.advance) },
+                  { label: 'Fee', value: `${formatMoney(r.fee)} (${formatCentsPerDollar(r.centsPerDollar)} per dollar)` },
+                  { label: 'Rebate when paid', value: formatMoney(r.rebate) },
+                ]}
+              />
               <OfferInHand slug={SLUG} summary={summary} />
             </>
           )}
