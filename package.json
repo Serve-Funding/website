@@ -6,14 +6,19 @@
   "scripts": {
     "dev": "next dev",
     "verify-seo": "tsx scripts/verify-seo.ts",
-    "build": "npm run last-updated && npm run verify-seo && npm run verify-webhook-destinations && npm run verify-campaign-links && npm run verify-discover-prefill && next build",
+    "build": "npm run last-updated && npm run verify-seo && npm run verify-webhook-destinations && npm run verify-campaign-links && npm run verify-discover-prefill && npm run verify-attribution && npm run verify-numeric-consistency && npm run verify-calculators && npm run verify-calculator-context && npm run verify-funding-links && next build",
     "start": "next start",
     "lint": "next lint",
     "analyze": "ANALYZE=true next build --webpack",
     "last-updated": "tsx scripts/generate-last-updated.ts",
     "verify-webhook-destinations": "tsx scripts/verify-webhook-destinations.ts",
     "verify-campaign-links": "tsx scripts/verify-campaign-links.ts",
-    "verify-discover-prefill": "tsx scripts/verify-discover-prefill.ts"
+    "verify-attribution": "tsx scripts/verify-attribution.ts",
+    "verify-calculators": "tsx scripts/verify-calculators.ts",
+    "verify-calculator-context": "tsx scripts/verify-calculator-context.ts",
+    "verify-funding-links": "tsx scripts/verify-funding-links.ts",
+    "verify-discover-prefill": "tsx scripts/verify-discover-prefill.ts",
+    "verify-numeric-consistency": "tsx scripts/verify-numeric-consistency.ts"
   },
   "browserslist": [
     "chrome >= 90",

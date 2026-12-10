@@ -10,7 +10,7 @@ import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
 import { glossaryTerms } from '@/data/glossary'
 import { allFAQs } from '@/data/faq-data'
-import { historyForRequest } from './api-input-limits'
+import { historyForRequest, throttledMessage } from './api-input-limits'
 
 // Names of real prospects, lenders, and people that may appear in internal docs
 // but must never be sent to the LLM context or rendered to a visitor.
@@ -165,7 +165,7 @@ These are the ranges shown on our public compare table. If a visitor asks "how f
 - SBA Loans: 4–12 weeks
 - Debt Refinance / Consolidation: 10–20 days
 
-The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3M+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
+The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3MM+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
 
 ==========================================
 COMPARISON PAGES (when a visitor weighs A vs B, link the right page)
@@ -326,7 +326,7 @@ Key Approach:
 - Transparent communication and honest relationships
 - Works with various credit histories
 - No upfront fees. We only succeed when the client funds, which keeps our incentives aligned
-- Fast funding available: 24-48 hours for some products
+- Fast funding available: 24–48 hours for some products
 - Personalized, servant-leadership approach
 - Channel-neutral advisor (unbiased recommendations)
 
@@ -407,6 +407,7 @@ export async function getAIResponse(userMessage: string, conversationHistory: Me
       }),
     })
 
+    if (response.status === 429) return throttledMessage(response)
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`)
     }
@@ -447,6 +448,7 @@ export async function getAIDealResponse(
       }),
     })
 
+    if (response.status === 429) return JSON.stringify({ message: throttledMessage(response) })
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`)
     }

@@ -125,6 +125,8 @@ const nextConfig: NextConfig = {
       { source: '/funding/asset-based-lending-staffing', destination: '/industries/staffing', permanent: true },
       { source: '/funding/asset-based-lending-construction', destination: '/industries/construction', permanent: true },
       { source: '/funding', destination: '/solutions/compare', permanent: true },
+      // Calculator renamed 2026-12: "Will the money pay for itself?" is now the Alternative Funding ROI Calculator.
+      { source: '/calculators/will-the-money-pay-for-itself', destination: '/calculators/alternative-funding-roi-calculator', permanent: true },
 
       // www redirect - SEO best practice to prevent duplicate content
       {

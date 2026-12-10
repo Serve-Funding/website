@@ -1,4 +1,5 @@
 import { fundingSolutions } from '@/data/solutions'
+import { roiCalculatorsForSolution } from '@/data/roi-calculators'
 import { comparisons } from '@/data/comparisons'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { solutionSpecificFAQs } from '@/data/faq-data'
@@ -20,6 +21,7 @@ import {
   StaggerContainer
 } from '@/components/ui'
 import { FeatureList } from '@/components/FeatureList'
+import { RelatedSolutions } from '@/components/RelatedSolutions'
 import { CTA } from '@/components/cta'
 import { FAQSectionWithSchema } from '@/components/FAQSection'
 import { TermsTable, NotForList, WorkedExample } from '@/components/content-blocks'
@@ -264,6 +266,24 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
           )
         })()}
 
+        {/* One small link per ROI calculator that belongs to this product. */}
+        {(() => {
+          const roi = roiCalculatorsForSolution(solution.id)
+          return roi.length > 0 ? (
+            <Section className="py-4!">
+              <Container>
+                <p className="mx-auto flex max-w-4xl flex-wrap justify-center gap-x-6 gap-y-1 text-center text-sm text-gray-600">
+                  {roi.map(c => (
+                    <Link key={c.id} href={`/calculators/${c.id}`} className="font-semibold text-olive-green hover:underline">
+                      Calculate the ROI of {c.product} →
+                    </Link>
+                  ))}
+                </p>
+              </Container>
+            </Section>
+          ) : null
+        })()}
+
         {/* CTA Button Section */}
         <CTA
           title="Ready to Get Started?"
@@ -354,32 +374,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
           ) : null
         })()}
 
-        {/* Related Solutions */}
-        <Section>
-          <Container>
-            <div className="max-w-4xl mx-auto">
-              <Heading size="h2" className="mb-6">Other Funding Solutions</Heading>
-              <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {fundingSolutions
-                  .filter(s => s.id !== solution.id)
-                  .slice(0, 3)
-                  .map(relatedSolution => (
-                    <Link key={relatedSolution.id} href={`/solutions/${relatedSolution.id}`} className="h-full block">
-                      <Card>
-                        <Heading size="h3" className="mb-2">
-                          {relatedSolution.title}
-                        </Heading>
-                        <Text size="sm" className="mb-4 line-clamp-2">
-                          {relatedSolution.whatIs}
-                        </Text>
-                        <span className="font-semibold text-sm text-olive-green">Learn more about {getTitleAsString(relatedSolution.title)} →</span>
-                      </Card>
-                    </Link>
-                  ))}
-              </StaggerContainer>
-            </div>
-          </Container>
-        </Section>
+        <RelatedSolutions solutions={fundingSolutions.filter(s => s.id !== solution.id).slice(0, 3)} />
 
         {/* Navigation Back */}
         <Section>

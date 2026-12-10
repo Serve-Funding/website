@@ -91,7 +91,7 @@ const bankerFaqs = [
   },
   {
     q: "How fast do you fund?",
-    a: "Depends on the product. Working capital loans and bridge capital fund in 2 to 10 business days. Invoice factoring closes in 2 to 3 weeks (then 24–48 hours per invoice after). Asset-based lending takes 4 to 8 weeks. Government contract financing 10 to 20 business days. SBA 4 to 12 weeks (we refer those to non-bank SBA lenders). When timing is genuinely critical we can usually find a bridge structure that funds in days while a permanent facility closes in the background.",
+    a: "Depends on the product. Working capital loans and bridge capital fund in 2–10 business days. Invoice factoring closes in 2–3 weeks (then 24–48 hours per invoice after). Asset-based lending takes 4–8 weeks. Government contract financing 10–20 business days. SBA 4 to 12 weeks (we refer those to non-bank SBA lenders). When timing is genuinely critical we can usually find a bridge structure that funds in days while a permanent facility closes in the background.",
   },
   {
     q: "Who actually works the deal, the founders or an intake team?",

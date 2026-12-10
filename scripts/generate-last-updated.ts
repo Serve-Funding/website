@@ -42,6 +42,7 @@ const TRACKED = [
   'src/data/fundingData.ts',
   'src/data/company-info.ts',
   'src/data/partners.ts',
+  'src/data/calculators.ts',
 ]
 
 /**
@@ -55,12 +56,14 @@ const TRACKED = [
  */
 const ROUTE_SOURCES: Record<string, string[]> = {
   '/': ['src/app/page.tsx', 'src/data/company-info.ts', 'src/data/solutions.tsx'],
+  '/how-we-get-paid': ['src/app/how-we-get-paid/page.tsx'],
   '/about-us': ['src/app/about-us/page.tsx', 'src/data/company-info.ts'],
   '/solutions': ['src/app/solutions/page.tsx', 'src/data/solutions.tsx'],
   '/solutions/compare': ['src/app/solutions/compare/page.tsx', 'src/data/solutions-comparison.ts'],
   '/compare': ['src/app/compare/page.tsx', 'src/data/comparisons.ts'],
   '/industries': ['src/app/industries/page.tsx', 'src/data/industries.ts'],
   '/glossary': ['src/app/glossary/page.tsx', 'src/data/glossary.ts'],
+  '/calculators': ['src/app/calculators/page.tsx', 'src/data/calculators.ts', 'src/data/roi-calculators.ts', 'src/lib/finance-math.ts'],
   '/fundings': ['src/app/fundings/page.tsx', 'src/data/fundingData.ts'],
   '/partners': ['src/app/partners/page.tsx', 'src/data/partners.ts'],
   '/bankers': ['src/app/bankers/page.tsx', 'src/data/downloads.ts'],
@@ -74,6 +77,17 @@ const ROUTE_SOURCES: Record<string, string[]> = {
   '/solutions/[solution-id]': ['src/app/solutions/[solution-id]/page.tsx', 'src/data/solutions.tsx'],
   '/compare/[comparison-id]': ['src/app/compare/[comparison-id]/page.tsx', 'src/data/comparisons.ts'],
   '/industries/[industry-id]': ['src/app/industries/[industry-id]/page.tsx', 'src/data/industries.ts'],
+  '/calculators/[slug]': [
+    'src/app/calculators/[slug]/page.tsx',
+    'src/data/calculators.ts',
+    'src/data/roi-calculators.ts',
+    'src/lib/roi-models.ts',
+    'src/lib/finance-math.ts',
+    'src/lib/calculator-examples.ts',
+    'src/lib/calculator-defaults.ts',
+    'src/lib/calculator-prefill.ts',
+    'src/data/calculator-ranges.ts',
+  ],
 }
 
 /**

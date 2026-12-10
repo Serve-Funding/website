@@ -557,7 +557,7 @@ export function ConversationalForm({ initialRole, suggestedAnswers, onComplete }
               <AnalyzingCard stepsDone={analysisStep} />
             ) : (() => {
               // Copy matrix. Two axes: the form's own triage (the cold
-              // `kyler_with_chat` path — revenue < $1M, ask < $250K, or under a
+              // `kyler_with_chat` path — revenue < $1MM, ask < $250K, or under a
               // year in business — never hears "strong fit", because an advisor
               // is about to say otherwise), and whether the portal minted an
               // application link for this lead.
@@ -695,7 +695,7 @@ export function ConversationalForm({ initialRole, suggestedAnswers, onComplete }
                 )}
                 {isSuggestionShown && (
                   <p className="mt-1 text-center text-xs text-gray-500">
-                    Suggested from your Serve Quest answers. {currentQuestion.type === 'multi' ? 'Adjust if needed, then continue.' : 'Tap to confirm, or pick another.'}
+                    Suggested from the page you came from. {currentQuestion.type === 'multi' ? 'Adjust if needed, then continue.' : 'Tap to confirm, or pick another.'}
                   </p>
                 )}
               </div>
