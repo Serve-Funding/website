@@ -89,6 +89,46 @@ const coreCalculators: Calculator[] = [
     relatedSolutions: ['purchase-order-funding', 'working-capital-loans', 'equipment-leasing'],
   },
   {
+    id: 'bank-loan-vs-merchant-cash-advance-calculator',
+    group: 'cost',
+    title: 'Bank Loan vs Merchant Cash Advance Calculator',
+    excerpt:
+      'See what the same funding costs at a bank, through Serve and with a traditional merchant cash advance, and why the price moves up when a bank says no.',
+    h1: 'Bank Loan vs Merchant Cash Advance Calculator',
+    subhead: 'What would you really pay?',
+    name: 'Bank Loan vs Merchant Cash Advance Calculator',
+    blurb: 'The same money at a bank, through Serve and as a cash advance.',
+    answer: 'A bank loan costs the least but needs strong credit. A cash advance costs the most. Serve lenders land in between, closer to the bank.',
+    howToRead: [
+      'A year: what each option costs per year, so they compare fairly.',
+      'To borrow: what you repay beyond the amount you receive.',
+      'Terms differ because each product is typically used that way.',
+    ],
+    faqs: [
+      {
+        question: 'Why is the rate I am offered higher than a bank rate?',
+        answer:
+          'Banks price for the safest borrowers. If credit, time in business or collateral falls short, lenders who accept more risk charge more. The higher price is that risk.',
+      },
+      {
+        question: 'Is a cash advance always more expensive than a business loan?',
+        answer:
+          'Per year, almost always. A cash advance is repaid fast with a fixed fee, so the dollars can look small while the yearly rate is high.',
+      },
+      {
+        question: 'Where do Serve lenders land between a bank and a cash advance?',
+        answer:
+          'Offers we see from revenue-based lenders usually cost more than a bank and well below a traditional cash advance. Your own offer depends on your business.',
+      },
+    ],
+    method: [
+      'Each option uses one typical structure: an 11% APR bank loan over 36 months, a 1.28 factor over 18 months and a 1.35 factor repaid daily over 6 months.',
+      'The yearly rate is the estimated APR on the cash received. Cost is what you repay beyond that cash.',
+      'These are reference structures, not quotes. Real offers vary with your business.',
+    ],
+    relatedSolutions: ['working-capital-loans', 'debt-refinance', 'invoice-factoring'],
+  },
+  {
     id: 'factor-rate-to-apr',
     group: 'cost',
     title: 'Factor Rate to APR Calculator',

@@ -8,6 +8,7 @@ import { LoanCostCalculator } from './loan-cost-calculator'
 import { CompareOffersCalculator } from './compare-offers-calculator'
 import { FactoringCalculator } from './factoring-calculator'
 import { PayoffCalculator } from './payoff-calculator'
+import { PriceSpectrumCalculator } from './price-spectrum-calculator'
 import { ProductRoiCalculator } from './product-roi-calculator'
 import { ROI_SLUGS, type RoiSlug } from '@/lib/roi-models'
 
@@ -21,6 +22,7 @@ const roiTool = (slug: RoiSlug): Tool => {
 const TOOLS: Record<string, Tool> = {
   ...Object.fromEntries(ROI_SLUGS.map(slug => [slug, roiTool(slug)])),
   'alternative-funding-roi-calculator': PayoffCalculator,
+  'bank-loan-vs-merchant-cash-advance-calculator': PriceSpectrumCalculator,
   'factor-rate-to-apr': FactorRateCalculator,
   'total-cost-of-a-loan': LoanCostCalculator,
   'compare-offers': CompareOffersCalculator,

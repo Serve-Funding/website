@@ -11,6 +11,7 @@ export const CALCULATOR_SLUGS = [
   'sba-loan-roi-calculator',
   'business-line-of-credit-roi-calculator',
   'inventory-financing-roi-calculator',
+  'bank-loan-vs-merchant-cash-advance-calculator',
   'factor-rate-to-apr',
   'total-cost-of-a-loan',
   'compare-offers',

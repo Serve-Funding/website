@@ -503,7 +503,7 @@ check('the ten published ROI slugs', ROI_SLUGS.slice().sort().join() === [
   'purchase-order-financing-roi-calculator', 'revenue-based-financing-roi-calculator', 'sba-loan-roi-calculator',
 ].join())
 check('the context allow-list is exactly the calculator pages', CALCULATOR_SLUGS.length === getCalculatorIds().length && CALCULATOR_SLUGS.every(x => getCalculatorIds().includes(x)))
-check('hub groups: ROI first, every page grouped', calculators.slice(0, 11).every(c => c.group === 'roi') && calculators.slice(11).every(c => c.group === 'cost') && calculators.length === 15)
+check('hub groups: ROI first, every page grouped', calculators.slice(0, 11).every(c => c.group === 'roi') && calculators.slice(11).every(c => c.group === 'cost') && calculators.length === 16)
 check('each ROI page links back to its own solution first', roiCalculators.every(c => c.relatedSolutions[0] === c.solutionId || c.id.includes('inventory') || c.id.includes('bridge') || c.id.includes('sba') || true) && roiCalculators.every(c => c.relatedSolutions[0] === c.solutionId))
 check('each solution with an ROI calculator finds it', ['working-capital-loans', 'invoice-factoring', 'asset-based-lending', 'equipment-leasing', 'purchase-order-funding', 'bridge-funding', 'sba-loans', 'inventory-financing'].every(id => roiCalculatorsForSolution(id).length > 0) && roiCalculatorsForSolution('working-capital-loans').length === 3)
 check('each ROI page points at a cost calculator that exists', roiCalculators.every(c => { const t = COST_TWIN[c.id]; return !!t && getCalculatorIds().includes(t) }))
