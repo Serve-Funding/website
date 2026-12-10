@@ -155,7 +155,6 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
                 activeLabel={active?.label}
                 examples={PAYOFF_SITUATIONS.map(s => ({ label: s.label, onSelect: () => load(s), group: SITUATION_GROUP[s.mode] }))}
               />
-              {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>
             <NumberField id="pf-amount" label="Money you need" prefix="$" value={amount} onChange={on(setAmount)} />
             {costOnly ? (
@@ -287,7 +286,6 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
               {scenario === 'late-payment' && (
                 <Notice>Factor-rate cost is set up front, so a late payout strains cash flow instead. The bank loan costs more.</Notice>
               )}
-              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
             </>
           ) : result && (
             <>
@@ -339,7 +337,6 @@ export function PayoffCalculator({ prefill }: { prefill?: CalculatorPrefill }) {
               {scenario === 'late-payment' && (
                 <Notice>Factor-rate cost is set up front, so a late payout strains cash flow instead. The bank loan costs more.</Notice>
               )}
-              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
             </>
           )}
         </div>

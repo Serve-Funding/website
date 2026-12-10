@@ -86,7 +86,6 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
                 activeLabel={active?.label}
                 examples={config.situations.map(s => ({ label: s.label, onSelect: () => load(s.id), group: bothKinds ? SITUATION_GROUP[s.mode] : undefined }))}
               />
-              {active && <p className="mt-2 text-xs text-gray-600">{active.description}</p>}
             </div>
             {config.fields.filter(f => f.group === 'numbers' && !(costOnly && f.kind === 'number' && f.returnOnly)).map(renderField)}
             {costOnly && (
@@ -143,7 +142,6 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
                 </dl>
               </div>
               <p className="text-sm text-gray-800">{COST_ONLY_LINE}</p>
-              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
             </>
           ) : (
             <>
@@ -174,7 +172,6 @@ export function ProductRoiCalculator({ slug, prefill }: { slug: RoiSlug; prefill
                 </dl>
               </div>
               <p className="text-sm text-gray-800">{result.breakEven}</p>
-              <p className="text-xs text-gray-600">Financing cost only. Taxes and other costs are not counted.</p>
             </>
           )}
         </div>

@@ -13,6 +13,7 @@ import {
   FREQUENCY_LABEL,
   type OfferInput,
 } from '@/lib/finance-math'
+import { priceSpectrum, SPECTRUM_DEFAULT_AMOUNT } from '@/lib/price-spectrum'
 import { exampleValues, getRoiCalculator } from '@/data/roi-calculators'
 import { runRoi, type RoiSlug } from '@/lib/roi-models'
 import {
@@ -39,6 +40,15 @@ export function offerInputFromFields(f: CompareOfferDefaults, monthlyRevenue?: n
 /** Worked example: two short sentences, computed from the same library and defaults the calculators start with. */
 export function workedExample(slug: string): string[] {
   switch (slug) {
+    case 'bank-loan-vs-merchant-cash-advance-calculator': {
+      const rows = priceSpectrum(parseNumber(SPECTRUM_DEFAULT_AMOUNT))
+      if (!rows) return []
+      const [bank, serve, advance] = rows.map(r => r.result)
+      return [
+        `On ${formatMoney(bank.funding)}, a bank loan runs about ${formatApr(bank.apr)} a year and an advance about ${formatApr(advance.apr)}.`,
+        `A Serve-style offer lands near ${formatApr(serve.apr)}, much closer to the bank.`,
+      ]
+    }
     case 'factor-rate-to-apr': {
       const d = FACTOR_DEFAULTS
       const r = priceOffer({

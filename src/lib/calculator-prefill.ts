@@ -66,6 +66,7 @@ const AMOUNT = { min: 1, max: L.maxAmount }
 const MONTHS = { min: L.minTermMonths, max: L.maxTermMonths }
 
 const NUMBERS: Record<string, NumberSpec[]> = {
+  'bank-loan-vs-merchant-cash-advance-calculator': [{ param: 'amount', field: 'funding', ...AMOUNT }],
   'factor-rate-to-apr': [
     { param: 'amount', field: 'funding', ...AMOUNT },
     { param: 'factor', field: 'factor', min: L.minFactor, max: L.maxFactor },

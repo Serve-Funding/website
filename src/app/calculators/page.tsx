@@ -39,6 +39,7 @@ const GROUPS = [
 ] as const
 
 const SITUATION_PAGE = '/calculators/alternative-funding-roi-calculator'
+const FEATURED = 'bank-loan-vs-merchant-cash-advance-calculator'
 const MODES = ['return', 'cost-only'] as const
 
 export default function CalculatorsIndexPage() {
@@ -99,7 +100,7 @@ export default function CalculatorsIndexPage() {
                 <p className="mb-5 text-sm text-gray-700">{group.blurb}</p>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {calculators
-                    .filter(c => c.group === group.id)
+                    .filter(c => c.group === group.id && c.id !== FEATURED)
                     .map(c => (
                       <Link
                         key={c.id}
