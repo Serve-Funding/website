@@ -12,9 +12,8 @@ import path from 'node:path'
 
 const ROOTS = ['src', 'posts', 'public']
 const SKIP_DIRS = new Set(['node_modules', '.next'])
-// The Terms of Service carries a legal compensation disclosure. Removing it is a legal decision for Michael and Kyler,
-// so it is the one named exception until they decide. The chatbot prompt states the rule itself (checked below).
-const ALLOW = new Set(['src/app/terms-of-service/page.tsx', 'src/lib/ai.ts', 'src/data/last-updated.generated.ts'])
+// The chatbot prompt states the rule itself (checked below), so it is skipped here.
+const ALLOW = new Set(['src/lib/ai.ts', 'src/data/last-updated.generated.ts'])
 
 const FORBIDDEN: Array<[string, RegExp]> = [
   ['success fee', /success[- ]fee/i],
