@@ -35,8 +35,8 @@ class MemoryStorage {
 }
 
 const NOW = Date.UTC(2026, 11, 8, 15, 0, 0)
-const SLUG = 'merchant-cash-advance-roi-calculator'
-const SUMMARY = 'Merchant Cash Advance ROI: $100,000 advance, 1.35 factor over 6 months, expects $250,000 revenue at 20% margin; cost $35,000; net gain $15,000'
+const SLUG = 'factor-rate-to-apr'
+const SUMMARY = 'Factor Rate to APR: $100,000 advance at 1.35 factor, daily over 6 months; repay $135,000; about 126% APR'
 
 check('storage key', CONTEXT_KEY === 'serve_calculator_context')
 check('time to live is 24 hours', CONTEXT_TTL_MS === 24 * 60 * 60 * 1000)
@@ -61,7 +61,7 @@ check('a clean summary passes unchanged', sanitizeSummary(SUMMARY) === SUMMARY)
 const fresh = { slug: SLUG, summary: SUMMARY, ts: NOW - 1000 }
 check('a fresh context is accepted', sanitizeContext(fresh, NOW)?.slug === SLUG)
 check('unknown slug is rejected', sanitizeContext({ ...fresh, slug: 'hack-the-planet' }, NOW) === null)
-check('slug case and padding matter', sanitizeContext({ ...fresh, slug: 'Merchant-Cash-Advance-ROI-Calculator' }, NOW) === null && sanitizeContext({ ...fresh, slug: ` ${SLUG}` }, NOW) === null)
+check('slug case and padding matter', sanitizeContext({ ...fresh, slug: 'Factor-Rate-To-APR' }, NOW) === null && sanitizeContext({ ...fresh, slug: ` ${SLUG}` }, NOW) === null)
 check('23h59m is still valid, 24h01m is not', sanitizeContext({ ...fresh, ts: NOW - (CONTEXT_TTL_MS - 60_000) }, NOW) !== null && sanitizeContext({ ...fresh, ts: NOW - (CONTEXT_TTL_MS + 60_000) }, NOW) === null)
 check('exactly 24 hours is still valid, one second over is not', sanitizeContext({ ...fresh, ts: NOW - CONTEXT_TTL_MS }, NOW) !== null && sanitizeContext({ ...fresh, ts: NOW - CONTEXT_TTL_MS - 1000 }, NOW) === null)
 check('a timestamp from the future is rejected', sanitizeContext({ ...fresh, ts: NOW + 3_600_000 }, NOW) === null)
