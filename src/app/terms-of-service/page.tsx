@@ -5,12 +5,12 @@ import { COLORS as BRAND_COLORS } from '@/lib/colors'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Serve Funding',
-  description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated July 2026.',
+  description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated December 2026.',
   robots: 'index, follow',
   alternates: { canonical: 'https://servefunding.com/terms-of-service' },
   openGraph: {
     title: 'Terms of Service | Serve Funding',
-    description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated July 2026.',
+    description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated December 2026.',
     url: 'https://servefunding.com/terms-of-service',
     type: 'website',
     images: [
@@ -38,7 +38,7 @@ export default function TermsOfService() {
               Terms of Service
             </Heading>
             <Text size="2xl" className="text-white/90 max-w-3xl">
-              Last Updated: July 22, 2026
+              Last Updated: December 18, 2026
             </Text>
           </div>
         </Container>
@@ -78,8 +78,11 @@ export default function TermsOfService() {
                 <li>Lender liaison and coordination services</li>
                 <li>Financial guidance and education</li>
               </ul>
-              <Text className="text-gray-700">
+              <Text className="text-gray-700 mb-4">
                 Please note: Serve Funding is not a direct lender. We act as an advisory firm connecting clients with appropriate lending partners.
+              </Text>
+              <Text className="text-gray-700">
+                <strong>Client Engagements:</strong> The scope and terms of our advisory services are set out in the written Client Engagement Agreement between you and Serve Funding.
               </Text>
             </div>
 
@@ -116,14 +119,11 @@ export default function TermsOfService() {
               </Text>
             </div>
 
-            {/* Liability & Compensation */}
+            {/* Liability & Indemnification */}
             <div className="mb-12">
               <Heading size="h2" className="text-olive-900 mb-4">
-                Compensation & Liability
+                Liability & Indemnification
               </Heading>
-              <Text className="text-gray-700 mb-4">
-                <strong>How We Are Compensated:</strong> Serve Funding receives commissions from lenders upon successful completion of transactions. We do not charge clients directly for advisory services unless otherwise agreed to in writing. Our compensation is contingent on successful funding outcomes.
-              </Text>
               <Text className="text-gray-700 mb-4">
                 <strong>Limitation of Liability:</strong> To the fullest extent permitted by applicable law, Serve Funding, its owners, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of profits, arising out of or relating to your use of our services, even if we have been advised of the possibility of such damages.
               </Text>
