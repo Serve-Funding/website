@@ -225,12 +225,8 @@ function renderGlossary(): string {
 }
 
 function renderCalculators(): string {
-  const list = (group: 'roi' | 'cost') =>
-    calculators
-      .filter(c => c.group === group)
-      .map(c => `- ${c.name}: ${SITE}/calculators/${c.id}. ${c.answer}`)
-      .join('\n')
-  return `## Calculators\n\nFree educational calculators for the real cost of business funding and whether it pays for itself, product by product. Estimates only; they quote no lender's or Serve Funding's pricing. Hub: ${SITE}/calculators\n\n### ROI calculators\n\n${list('roi')}\n\n### Cost calculators\n\n${list('cost')}\n`
+  const list = calculators.map(c => `- ${c.name}: ${SITE}/calculators/${c.id}. ${c.answer}`).join('\n')
+  return `## Calculator\n\nA free educational calculator for how a factor rate works. Estimates only; it quotes no lender's or Serve Funding's pricing.\n\n${list}\n`
 }
 
 function buildLlmsFull(): string {

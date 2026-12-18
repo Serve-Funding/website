@@ -14,8 +14,6 @@ import {
 
 const PARAMS: Record<string, Record<string, [number, number] | string[]>> = {
   'factor-rate-to-apr': { amount: [1000, 100_000_000], factor: [1.01, 2], months: [1, 60], freq: ['daily', 'weekly', 'monthly'] },
-  'total-cost-of-a-loan': { amount: [1000, 100_000_000], apr: [1, 100], months: [1, 120], fee: [0, 25] },
-  'invoice-factoring-cost': { invoice: [1000, 100_000_000], advance: [50, 100], fee: [0.1, 10], days: [1, 180] },
 }
 
 let failures = 0

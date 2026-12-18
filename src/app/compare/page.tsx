@@ -61,12 +61,12 @@ export default function CompareIndexPage() {
               >
                 solutions comparison
               </Link>
-              . To see what a specific offer costs in dollars and per year, try the{' '}
+              . To see what a factor rate really costs per year, try the{' '}
               <Link
-                href="/calculators"
+                href="/calculators/factor-rate-to-apr"
                 className="text-gold-500 hover:underline"
               >
-                funding cost calculators
+                factor rate calculator
               </Link>
               .
             </Text>

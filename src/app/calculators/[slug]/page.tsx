@@ -6,8 +6,7 @@ import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getFAQPageSchema, getWebPageSchema } from '@/lib/schema-generators'
 import { routeLastModified } from '@/data/last-updated.generated'
-import { calculators, getCalculator, getCalculatorIds } from '@/data/calculators'
-import { COST_TWIN } from '@/data/roi-calculators'
+import { getCalculator, getCalculatorIds } from '@/data/calculators'
 import { fundingSolutions } from '@/data/solutions'
 import { FAQSection } from '@/components/FAQSection'
 import { RelatedSolutions } from '@/components/RelatedSolutions'
@@ -59,8 +58,6 @@ export default async function CalculatorPage({ params }: Props) {
   const example = workedExample(c.id)
   const dateModified = routeLastModified('/calculators/[slug]').toISOString().slice(0, 10)
   const updated = new Date(`${dateModified}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-  const twinId = COST_TWIN[c.id]
-  const twin = twinId ? getCalculator(twinId) : undefined
 
   const appSchema = {
     '@context': 'https://schema.org',
@@ -87,7 +84,7 @@ export default async function CalculatorPage({ params }: Props) {
       <SchemaRenderer schema={appSchema} />
       <SchemaRenderer schema={getFAQPageSchema(c.faqs)} />
 
-      <Breadcrumb items={[{ label: 'Calculators', href: '/calculators' }, { label: c.name }]} />
+      <Breadcrumb items={[{ label: c.name }]} />
 
       <Section className="pt-5! pb-2! bg-white">
         <Container>
@@ -104,14 +101,14 @@ export default async function CalculatorPage({ params }: Props) {
       <Section className="py-3! bg-white">
         <Container>
           <div className="relative z-10 mx-auto max-w-6xl rounded-2xl border border-gray-200 bg-white p-5 md:p-7">
-            <CalculatorHost slug={c.id} />
+            <CalculatorHost />
           </div>
         </Container>
       </Section>
 
       <Section className="py-5! bg-white">
         <Container>
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="mx-auto max-w-6xl">
             <div>
               <h2 className="mb-2 text-xl font-semibold text-[#323b1e]">How to use this calculator</h2>
               <ul className="list-disc space-y-1.5 pl-6 text-gray-800">
@@ -136,30 +133,8 @@ export default async function CalculatorPage({ params }: Props) {
                 </ul>
               </details>
               <p className="mt-3 text-sm text-gray-600">Estimates for learning. Not an offer or advice.</p>
-              {twin && (
-                <p className="mt-1 text-sm text-gray-600">
-                  Just the yearly cost?{' '}
-                  <Link href={`/calculators/${twin.id}`} className="font-semibold text-[#323b1e] underline underline-offset-2 hover:text-[#65773d]">
-                    {twin.name}
-                  </Link>
-                </p>
-              )}
             </div>
 
-            <aside aria-label="More calculators" className="self-start rounded-xl bg-[#f4f6ec] p-5">
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#323b1e]">More calculators</h2>
-              <ul className="space-y-2 text-sm">
-                {calculators
-                  .filter(x => x.id !== c.id)
-                  .map(x => (
-                    <li key={x.id}>
-                      <Link href={`/calculators/${x.id}`} className="text-[#323b1e] underline-offset-2 hover:text-[#65773d] hover:underline">
-                        {x.name}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </aside>
           </div>
         </Container>
       </Section>
@@ -176,15 +151,6 @@ export default async function CalculatorPage({ params }: Props) {
           .filter((s): s is (typeof fundingSolutions)[number] => Boolean(s))}
       />
 
-      <Section>
-        <Container>
-          <div className="text-center">
-            <Link href="/calculators" className="inline-block hover:underline font-semibold text-olive-green">
-              ← Back to All Calculators
-            </Link>
-          </div>
-        </Container>
-      </Section>
     </>
   )
 }

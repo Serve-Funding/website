@@ -29,7 +29,6 @@ export function Footer() {
                   <Link href="/bankers" className="text-olive-900 hover:text-gold-500 transition-colors">Bankers</Link>
                   <Link href="/advisors" className="text-olive-900 hover:text-gold-500 transition-colors">Advisors</Link>
                   <Link href="/about-us" className="text-olive-900 hover:text-gold-500 transition-colors">About Us</Link>
-                  <Link href="/how-we-get-paid" className="text-olive-900 hover:text-gold-500 transition-colors">How We Get Paid</Link>
                   <Link href="/discover" className="text-olive-900 hover:text-gold-500 transition-colors">Discover</Link>
                   <Link href="/faq" className="text-olive-900 hover:text-gold-500 transition-colors">FAQ</Link>
                 </div>

@@ -4,7 +4,6 @@ import { useCallback, useRef, useSyncExternalStore, type ReactNode } from 'react
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui'
-import { COLORS } from '@/lib/colors'
 import { trackEvent } from '@/lib/tracking'
 import { discoverHref, FREQUENCY_LABEL, parseNumber, type Frequency } from '@/lib/finance-math'
 import { RANGES, rangeNote, type RangeKey, type RangeNote } from '@/data/calculator-ranges'
@@ -183,46 +182,6 @@ export function SelectField<T extends string>({ id, label, value, options, onCha
   )
 }
 
-interface SegmentedProps<T extends string> {
-  name: string
-  legend: string
-  value: T
-  options: ReadonlyArray<{ value: T; label: string }>
-  onChange: (value: T) => void
-}
-
-/** Small joined radio control: real radio inputs, so arrow keys and screen readers work without extra code. */
-export function Segmented<T extends string>({ name, legend, value, options, onChange }: SegmentedProps<T>) {
-  return (
-    <fieldset>
-      <legend className="mb-1 text-xs font-semibold text-gray-600">{legend}</legend>
-      <div className="inline-flex overflow-hidden rounded-md border border-gray-300 bg-white">
-        {options.map(o => (
-          <label key={o.value} className="cursor-pointer border-r border-gray-300 last:border-r-0">
-            <input
-              type="radio"
-              name={name}
-              value={o.value}
-              checked={value === o.value}
-              onChange={() => onChange(o.value)}
-              className="peer sr-only"
-            />
-            <span
-              className={`block px-4 py-2 text-sm font-semibold transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-[#323b1e] ${
-                value === o.value
-                  ? 'bg-[#65773d] text-white hover:bg-[#65773d] hover:text-white'
-                  : 'bg-white text-gray-700 hover:bg-[#eef1e3] hover:text-[#323b1e]'
-              }`}
-            >
-              {o.label}
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
 export const FREQUENCY_OPTIONS: ReadonlyArray<{ value: Frequency; label: string }> = [
   { value: 'daily', label: 'Daily' },
   { value: 'weekly', label: 'Weekly' },
@@ -270,59 +229,11 @@ export function ExampleChips({ examples, title, activeLabel }: ExampleChipsProps
   )
 }
 
-/** A plain stack of inputs. The title is kept for assistive tech only: the tool reads as one form, not boxes. */
-export function Group({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section aria-label={title} className="space-y-4">
-      {children}
-    </section>
-  )
-}
-
-export function Stat({ label, value, sub, strong }: { label: string; value: ReactNode; sub?: ReactNode; strong?: boolean }) {
-  return (
-    <div className="rounded-xl bg-gray-50 px-4 py-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-gray-600">{label}</dt>
-      <dd className={`mt-1 font-bold text-[#323b1e] ${strong ? 'text-3xl' : 'text-2xl'}`}>{value}</dd>
-      {sub && <dd className="mt-0.5 text-sm text-gray-600">{sub}</dd>}
-    </div>
-  )
-}
-
 export function Notice({ children }: { children: ReactNode }) {
   return (
     <p role="status" className="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-700">
       {children}
     </p>
-  )
-}
-
-/** One bar split into what you receive and what the money costs. */
-export function CostBar({ received, cost, receivedLabel }: { received: number; cost: number; receivedLabel: string }) {
-  const total = received + cost
-  const costShare = total > 0 ? (cost / total) * 100 : 0
-  return (
-    <div>
-      <div
-        role="img"
-        aria-label={`${receivedLabel} ${(100 - costShare).toFixed(0)} percent, cost of the money ${costShare.toFixed(0)} percent of everything repaid`}
-        className="flex h-8 w-full overflow-hidden rounded-full"
-        style={{ backgroundColor: COLORS.gray }}
-      >
-        <div style={{ width: `${100 - costShare}%`, backgroundColor: COLORS.primary }} />
-        <div style={{ width: `${costShare}%`, backgroundColor: COLORS.tertiary }} />
-      </div>
-      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-700">
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm" style={{ backgroundColor: COLORS.primary }} />
-          {receivedLabel}
-        </li>
-        <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm" style={{ backgroundColor: COLORS.tertiary }} />
-          What the borrowing costs
-        </li>
-      </ul>
-    </div>
   )
 }
 
@@ -396,54 +307,6 @@ export function CalculatorCta({
   )
 }
 
-interface SituationOption {
-  value: string
-  label: string
-  group?: string
-}
-
-/** One select that loads a realistic starting point. Grouped options sit under their headings. */
-export function SituationField({
-  id,
-  label = 'Why do you need the money?',
-  value,
-  options,
-  onChange,
-}: {
-  id: string
-  label?: string
-  value: string
-  options: ReadonlyArray<SituationOption>
-  onChange: (value: string) => void
-}) {
-  const groups = [...new Set(options.map(o => o.group ?? ''))]
-  return (
-    <FieldShell label={label} htmlFor={id} floated>
-      <select id={id} value={value} onChange={e => onChange(e.target.value)} className={`${INNER_CLASS} cursor-pointer appearance-none pr-9`}>
-        {value === '' && <option value="">My own numbers</option>}
-        {groups.map(g =>
-          g ? (
-            <optgroup key={g} label={g.replace(/:$/, '')}>
-              {options.filter(o => o.group === g).map(o => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </optgroup>
-          ) : (
-            options.filter(o => !o.group).map(o => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))
-          ),
-        )}
-      </select>
-      <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-gray-500" />
-    </FieldShell>
-  )
-}
-
 /** The result, the way every big calculator shows it: one big number, then a few plain rows. */
 export function ResultPanel({
   label,
@@ -473,27 +336,6 @@ export function ResultPanel({
       {children}
     </div>
   )
-}
-
-const CHIP_TONE = {
-  room: 'bg-[#eef1e3] text-[#323b1e]',
-  tight: 'bg-amber-50 text-amber-900',
-  barely: 'bg-amber-50 text-amber-900',
-  loses: 'bg-red-50 text-red-800',
-} as const
-
-const CHIP_LABEL = { room: 'Pays for itself', tight: 'Tight', barely: 'Barely', loses: 'Loses money' } as const
-
-/** A short verdict chip: the colour backs up the words, it never carries them alone. */
-export function VerdictChip({ level }: { level: keyof typeof CHIP_TONE }) {
-  return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${CHIP_TONE[level]}`}>{CHIP_LABEL[level]}</span>
-}
-
-const COST_CHIP_LABEL = { lowest: 'Lowest cost', higher: 'Higher cost' } as const
-
-/** Neutral by design: with no return to weigh, a lower cost is not a verdict. */
-export function CostChip({ level }: { level: keyof typeof COST_CHIP_LABEL }) {
-  return <span className="inline-block whitespace-nowrap rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-800">{COST_CHIP_LABEL[level]}</span>
 }
 
 export { FREQUENCY_LABEL }
