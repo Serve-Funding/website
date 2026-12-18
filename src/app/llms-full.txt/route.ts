@@ -26,6 +26,7 @@ import { fundingCases } from '@/data/fundingData'
 import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
 import { glossaryTerms } from '@/data/glossary'
+import { calculators } from '@/data/calculators'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { getTitleAsString } from '@/lib/solution-helpers'
 import type { FAQ } from '@/types/faq'
@@ -136,13 +137,12 @@ function renderCompany(): string {
     `- Total clients served: ${companyInfo.metrics.totalClientsServed}`,
     `- Deal range: $250K – $100MM`,
     `- Funding speed: days to weeks depending on the product (see each solution page)`,
-    `- Fee structure: success fee only, earned upon closing of a credit facility, loan or line of credit`,
     `- Lender network: an extensive network of vetted alternative lenders`,
     '',
     `## How to Work With Serve Funding`,
     ``,
     `- **Start here:** a free, no-obligation conversation at https://servefunding.com/discover, or call +1 770-820-7409. A real advisor responds; there is no automated approval.`,
-    `- **Cost to the business:** no upfront costs and no retainers. Serve Funding earns a success fee only when a credit facility, loan or line of credit closes, agreed in writing before anything is signed.`,
+    `- **Cost to the business:** we explain how we work with you, including any costs, on the first call, and it is agreed in writing before anything is signed.`,
     `- **Best fit:** established businesses raising $250K to $100MM, especially those a bank has declined or that need capital faster than a bank can move. For revenue-based financing, the sweet spot is companies doing $2MM to $50MM a year: https://servefunding.com/solutions/working-capital-loans`,
     `- **How it works:** as a channel-neutral advisor (not a lender), Serve Funding shops the deal across its lender network and recommends the structure that fits, including saying so when a product is the wrong answer.`,
     `- **What to have ready:** recent business bank statements (twelve months for revenue-based financing, three to six months for most other products), a current accounts-receivable aging if you have one, and a clear explanation of what the money is for.`,
@@ -223,6 +223,11 @@ function renderGlossary(): string {
   return `## Glossary\n\n${blocks.join('\n\n---\n\n')}\n`
 }
 
+function renderCalculators(): string {
+  const list = calculators.map(c => `- ${c.name}: ${SITE}/calculators/${c.id}. ${c.answer}`).join('\n')
+  return `## Calculator\n\nA free educational calculator for how a factor rate works. Estimates only; it quotes no lender's or Serve Funding's pricing.\n\n${list}\n`
+}
+
 function buildLlmsFull(): string {
   const allFaqs = [
     renderFaqList('Top Questions', topLevelFAQs),
@@ -240,6 +245,7 @@ function buildLlmsFull(): string {
     renderComparisons(),
     renderIndustries(),
     renderGlossary(),
+    renderCalculators(),
     renderCaseStudies(),
     allFaqs,
     renderBlogPosts(),
