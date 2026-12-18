@@ -82,7 +82,7 @@ export default function TermsOfService() {
                 Please note: Serve Funding is not a direct lender. We act as an advisory firm connecting clients with appropriate lending partners.
               </Text>
               <Text className="text-gray-700">
-                <strong>Client Engagements:</strong> The scope and terms of our advisory services are set out in the written Client Engagement Agreement between you and Serve Funding.
+                <strong>Client Engagements:</strong> If you engage Serve Funding, the scope and terms of our advisory services are set out in a written Client Engagement Agreement between you and Serve Funding.
               </Text>
             </div>
 
