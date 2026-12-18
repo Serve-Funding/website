@@ -69,7 +69,7 @@ export const topLevelFAQs: FAQ[] = [
   {
     id: 'top-how-much-cost',
     q: "How much does Serve Funding cost?",
-    a: "Serve Funding earns a success fee upon closing of a credit facility, loan or line of credit. No upfront costs, no retainers, no hidden fees. We are paid only when you receive financing, which aligns our incentives entirely with yours. We only get paid when you do."
+    a: "We walk you through exactly how we work with you on the first call, and everything is agreed in writing before you sign anything. Start with a free, no-obligation conversation and ask us anything you want to know."
   },
   {
     id: 'top-industries-served',
@@ -111,7 +111,7 @@ export const aboutServeFundingFAQs: FAQ[] = [
   {
     id: 'channel-neutral-advisor',
     q: 'What is a channel-neutral advisor?',
-    a: 'A channel-neutral advisor is not tied to any single lender or product. Unlike captive brokers who earn commissions from one lender, we maintain relationships across an extensive lender network with different underwriting styles, rate structures, and specialties. This means we can match you with the best lender for your situation, and negotiate aggressively because we\'re not beholden to any single relationship.'
+    a: 'A channel-neutral advisor is not tied to any single lender or product. Unlike captive brokers tied to one lender, we maintain relationships across an extensive lender network with different underwriting styles, rate structures, and specialties. This means we can match you with the best lender for your situation, and negotiate aggressively because we\'re not beholden to any single relationship.'
   },
   {
     id: 'why-banks-first',
@@ -513,7 +513,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: "do-you-charge-anything-before-funding",
     q: "Do you charge anything before funding?",
-    a: "No. Serve earns a success fee upon the closing of a facility, agreed in writing before you sign anything, and nothing at all if it does not close. No retainers, no application fees, no diligence deposits. If someone in this market asks you for money upfront to arrange a consolidation, that is worth walking away from.",
+    a: "We explain how we work with you, including any costs, in writing before you sign anything. Be careful with anyone in this market who asks for money upfront to arrange a consolidation before showing you what they will do. That is worth walking away from.",
     relatedSolutions: ["debt-refinance"]
   },
   // Asset-Based Lending
@@ -1010,7 +1010,7 @@ export const solutionSpecificFAQs: FAQ[] = [
   {
     id: 'why-serve-refers-sba-out',
     q: 'Why does Serve Funding refer all SBA loans out instead of doing them in-house?',
-    a: "SBA is its own discipline: the underwriting, the disclosure rules, the program-by-program nuances, the SBA Form 159 process. The SBA also won't allow a broker to charge a success fee on the borrower side and collect lender compensation on the same deal, which makes generalist brokers a bad fit. Serve refers every SBA out to a former SBA banker who runs an SBA-only practice and stays close to make sure the client is served well.",
+    a: "SBA is its own discipline: the underwriting, the disclosure rules, the program-by-program nuances, the SBA Form 159 process. The SBA also has strict rules on how brokers can be compensated, which makes generalist brokers a bad fit. Serve refers every SBA out to a former SBA banker who runs an SBA-only practice and stays close to make sure the client is served well.",
     relatedSolutions: ['sba-loans']
   },
   {

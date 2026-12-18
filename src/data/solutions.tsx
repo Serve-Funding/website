@@ -52,7 +52,6 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "What underwriting reads", value: "12 months of bank statements, weighted to the last 3. No appraisal, no field exam" },
       { label: "Owner credit", value: "Matters more than in asset-based lending. Clean 680+ widens the options meaningfully" },
       { label: "Lien position", value: "Subordinate structures available; will sit behind an existing factor or ABL" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     notFor: [
       {
@@ -231,7 +230,6 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "Machinery and equipment", value: "70%–80% of appraised liquidation value" },
       { label: "Pricing (2026)", value: "Prime + 1%–6%, depending on collateral mix and vertical" },
       { label: "Reporting", value: "Monthly borrowing-base certificate, weekly on tighter facilities" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
   },
 
@@ -311,7 +309,6 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "What is not financed", value: "Services, labor, in-house work in process" },
       { label: "Primary credit decision", value: "Your end customer credit, then your supplier reliability" },
       { label: "Typical exit", value: "Invoice factoring on the resulting receivable, usually arranged in the same package" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     notFor: [
       {
@@ -484,7 +481,6 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "Lien position", value: "First position preferred; subordinated structures available behind an existing factor or ABL" },
       { label: "Qualifying exits", value: "ABL or SBA in underwriting, signed acquisition with a funding date, assignable contract, property under contract" },
       { label: "Disqualifying exits", value: "Soft investor interest, expected revenue improvement, speculative asset appreciation" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     notFor: [
       {
@@ -586,7 +582,6 @@ export const fundingSolutions: FundingSolution[] = [
       { label: "Typical debt service reduction", value: "30%–50% of current monthly outflow" },
       { label: "Second-step target (12+ months later)", value: "ABL, non-bank SBA, or bank line in the low teens or better" },
       { label: "What underwriting requires", value: "13-week cash flow forecast, 6 months bank statements, current AR aging" },
-      { label: "Serve fee", value: "A success fee, earned only on closing. Agreed in writing before you sign anything. No retainers, no upfront costs" },
     ],
     notFor: [
       {
