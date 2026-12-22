@@ -16,7 +16,7 @@ export interface SolutionComparison {
   positioning: string
   /** Funding speed — keep terse: "2–10 business days" */
   speed: string
-  /** Cost / pricing — terse: "1.25–4% / month", "Prime + 1–6%" */
+  /** Cost / pricing — terse: "1.25%–4% / month", "Prime + 1–6%" */
   cost: string
   /** Deal size range */
   range: string
@@ -41,11 +41,11 @@ export const solutionComparisons: SolutionComparison[] = [
     positioning: 'The fastest, most flexible option, and the closest competitor to an MCA, but at half the cost.',
     speed: '2–10 business days',
     cost: '1.25%–4% per month (18–48% APR equivalent)',
-    range: '$100K – $10M+',
+    range: '$100K – $10MM+',
     collateral: 'No specific assets; blanket lien typical',
     alternativeTo: ['debt-refinance', 'bridge-funding', 'asset-based-lending'],
     narrative:
-      'Working capital loans (also called revenue-based financing) underwrite to your bank deposits, not your tax return, which is exactly why they fund in days when a bank would take weeks. The trade-off is cost: at 1.25–4% per month they sit between a bank line and a merchant cash advance, but their fixed monthly payment is structurally safer than the daily-pull MCA structure that destroys cash flow. For most growing companies whose bank just said no, this is the first product we shop, and the one our debt-refinance work usually rolls borrowers into.',
+      'Working capital loans (also called revenue-based financing) underwrite to your bank deposits, not your tax return, which is exactly why they fund in days when a bank would take weeks. The trade-off is cost: at 1.25%–4% per month they sit between a bank line and a merchant cash advance, but their fixed monthly payment is structurally safer than the daily-pull MCA structure that destroys cash flow. For most growing companies whose bank just said no, this is the first product we shop, and the one our debt-refinance work usually rolls borrowers into.',
     pickIf: [
       'You need cash in days, not weeks',
       'Your bank line is maxed but revenue is growing',
@@ -69,7 +69,7 @@ export const solutionComparisons: SolutionComparison[] = [
     collateral: 'Unpaid B2B invoices (no other collateral needed)',
     alternativeTo: ['working-capital-loans', 'asset-based-lending', 'inventory-financing'],
     narrative:
-      'Invoice factoring is the answer to the same problem as a working capital loan, slow customer payments choking growth, but priced like a bank product because the lender is underwriting your customers\' credit, not yours. You get 75–95% of an invoice\'s value within 24–48 hours of issuance and the balance (minus fees) when the customer pays. It\'s self-liquidating, scales automatically with sales, and is one of the only products that works when your business is growing fast but your tax return shows a loss.',
+      'Invoice factoring is the answer to the same problem as a working capital loan, slow customer payments choking growth, but priced like a bank product because the lender is underwriting your customers\' credit, not yours. You get 75%–95% of an invoice\'s value within 24–48 hours of issuance and the balance (minus fees) when the customer pays. It\'s self-liquidating, scales automatically with sales, and is one of the only products that works when your business is growing fast but your tax return shows a loss.',
     pickIf: [
       'You sell B2B with net-30 to net-90 terms',
       'Your customers have strong credit even if you don\'t',
@@ -89,7 +89,7 @@ export const solutionComparisons: SolutionComparison[] = [
     positioning: 'The bank-line replacement when you\'ve outgrown a traditional credit box but still have hard collateral.',
     speed: '4–8 weeks',
     cost: 'Prime + 1–5%',
-    range: '$250K – $25M',
+    range: '$250K – $25MM',
     collateral: 'AR + inventory + equipment + sometimes real estate',
     alternativeTo: ['invoice-factoring', 'working-capital-loans', 'inventory-financing'],
     narrative:
@@ -136,7 +136,7 @@ export const solutionComparisons: SolutionComparison[] = [
     positioning: 'The bridge between an asset-based line and a purchase-order loan when stock is the bottleneck.',
     speed: '3–6 weeks',
     cost: 'Prime + 6–12%',
-    range: '$500K – $20M',
+    range: '$500K – $20MM',
     collateral: 'Inventory (up to 85% of liquidation value)',
     alternativeTo: ['asset-based-lending', 'purchase-order-funding'],
     narrative:
@@ -158,8 +158,8 @@ export const solutionComparisons: SolutionComparison[] = [
     name: 'Purchase Order Funding',
     positioning: 'The one product that pays your suppliers before your customer pays you.',
     speed: '2–4 weeks approval, 5–10 days per draw',
-    cost: '1.5%–3% per 30 days',
-    range: '$250K – $50M',
+    cost: '2%–3% per 30 days',
+    range: '$250K – $50MM',
     collateral: 'The purchase order itself + supplier invoices',
     alternativeTo: ['inventory-financing', 'invoice-factoring'],
     narrative:

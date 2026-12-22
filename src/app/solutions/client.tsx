@@ -27,14 +27,14 @@ import { COLORS } from '@/lib/colors'
 
 // Comparison data derived from fundingSolutions
 const comparisonData = [
-  { name: 'Revenue-Based Financing', id: 'working-capital-loans', speed: '2-10 days', collateral: 'No specific assets (blanket lien typical)', amount: '$100K - $10M+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
-  { name: 'Invoice Factoring', id: 'invoice-factoring', speed: '3 weeks setup, then 24-48 hrs', collateral: 'Unpaid invoices (AR)', amount: '$250K - $100MM', bestFor: 'Slow-paying customers, strong AR' },
-  { name: 'Asset-Based Lending', id: 'asset-based-lending', speed: '6-8 weeks', collateral: 'AR, inventory, equipment', amount: '$250K - $25M', bestFor: 'Growing companies with strong assets' },
-  { name: 'Equipment Financing', id: 'equipment-leasing', speed: '2-4 weeks', collateral: 'Equipment being financed', amount: '$100K - $50M+', bestFor: 'Machinery, vehicles, technology' },
-  { name: 'PO Funding', id: 'purchase-order-funding', speed: '2-4 weeks', collateral: 'Purchase orders', amount: '$250K - $50M', bestFor: 'Large orders, international sourcing' },
-  { name: 'Bridge Funding', id: 'bridge-funding', speed: '3-5 days', collateral: 'Varies (often unsecured)', amount: '$50K - $5M+', bestFor: 'Timing gaps, seasonal needs' },
-  { name: 'SBA Loans', id: 'sba-loans', speed: '4-12 weeks', collateral: 'Cash flow + assets', amount: '$250K - $5M+', bestFor: 'Lowest rates, established businesses' },
-  { name: 'Debt Refinance', id: 'debt-refinance', speed: '10-20 days', collateral: 'Existing assets or cash flow', amount: '$250K - $10M+', bestFor: 'MCA escape, payment reduction' },
+  { name: 'Revenue-Based Financing', id: 'working-capital-loans', speed: '2–10 days', collateral: 'No specific assets (blanket lien typical)', amount: '$100K – $10MM+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
+  { name: 'Invoice Factoring', id: 'invoice-factoring', speed: '3 weeks setup, then 24–48 hours', collateral: 'Unpaid invoices (AR)', amount: '$250K – $100MM', bestFor: 'Slow-paying customers, strong AR' },
+  { name: 'Asset-Based Lending', id: 'asset-based-lending', speed: '6–8 weeks', collateral: 'AR, inventory, equipment', amount: '$250K – $25MM', bestFor: 'Growing companies with strong assets' },
+  { name: 'Equipment Financing', id: 'equipment-leasing', speed: '2-4 weeks', collateral: 'Equipment being financed', amount: '$100K – $50MM+', bestFor: 'Machinery, vehicles, technology' },
+  { name: 'PO Funding', id: 'purchase-order-funding', speed: '2-4 weeks', collateral: 'Purchase orders', amount: '$250K – $50MM', bestFor: 'Large orders, international sourcing' },
+  { name: 'Bridge Funding', id: 'bridge-funding', speed: '3-5 days', collateral: 'Varies (often unsecured)', amount: '$50K – $5MM+', bestFor: 'Timing gaps, seasonal needs' },
+  { name: 'SBA Loans', id: 'sba-loans', speed: '4-12 weeks', collateral: 'Cash flow + assets', amount: '$250K – $5MM+', bestFor: 'Lowest rates, established businesses' },
+  { name: 'Debt Refinance', id: 'debt-refinance', speed: '10–20 days', collateral: 'Existing assets or cash flow', amount: '$250K – $10MM+', bestFor: 'MCA escape, payment reduction' },
 ]
 
 export function SolutionsClient() {

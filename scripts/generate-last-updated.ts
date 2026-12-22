@@ -42,6 +42,7 @@ const TRACKED = [
   'src/data/fundingData.ts',
   'src/data/company-info.ts',
   'src/data/partners.ts',
+  'src/data/calculators.ts',
 ]
 
 /**
@@ -74,6 +75,15 @@ const ROUTE_SOURCES: Record<string, string[]> = {
   '/solutions/[solution-id]': ['src/app/solutions/[solution-id]/page.tsx', 'src/data/solutions.tsx'],
   '/compare/[comparison-id]': ['src/app/compare/[comparison-id]/page.tsx', 'src/data/comparisons.ts'],
   '/industries/[industry-id]': ['src/app/industries/[industry-id]/page.tsx', 'src/data/industries.ts'],
+  '/calculators/[slug]': [
+    'src/app/calculators/[slug]/page.tsx',
+    'src/data/calculators.ts',
+    'src/lib/finance-math.ts',
+    'src/lib/calculator-examples.ts',
+    'src/lib/calculator-defaults.ts',
+    'src/lib/calculator-prefill.ts',
+    'src/data/calculator-ranges.ts',
+  ],
 }
 
 /**

@@ -61,6 +61,13 @@ export default function CompareIndexPage() {
               >
                 solutions comparison
               </Link>
+              . To see what a factor rate really costs per year, try the{' '}
+              <Link
+                href="/calculators/factor-rate-to-apr"
+                className="text-gold-500 hover:underline"
+              >
+                factor rate calculator
+              </Link>
               .
             </Text>
           </FadeIn>

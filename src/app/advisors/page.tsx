@@ -148,7 +148,7 @@ const advisorFaqs = [
   },
   {
     q: 'How fast can my client get funded?',
-    a: 'It depends on the structure. Working capital loans and bridge capital typically fund in 2 to 10 business days, and some real estate bridge loans close in under a week. Invoice factoring usually takes 2 to 3 weeks to set up, and asset-based lending 4 to 8 weeks. When timing is critical, a bridge can often fund quickly while a longer-term facility closes behind it.',
+    a: 'It depends on the structure. Working capital loans and bridge capital typically fund in 2–10 business days, and some real estate bridge loans close in under a week. Invoice factoring usually takes 2–3 weeks to set up, and asset-based lending 4–8 weeks. When timing is critical, a bridge can often fund quickly while a longer-term facility closes behind it.',
   },
   {
     q: 'What happens if you can’t help my client?',

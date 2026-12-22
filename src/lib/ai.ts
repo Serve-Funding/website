@@ -10,7 +10,7 @@ import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
 import { glossaryTerms } from '@/data/glossary'
 import { allFAQs } from '@/data/faq-data'
-import { historyForRequest } from './api-input-limits'
+import { historyForRequest, throttledMessage } from './api-input-limits'
 
 // Names of real prospects, lenders, and people that may appear in internal docs
 // but must never be sent to the LLM context or rendered to a visitor.
@@ -135,9 +135,8 @@ This comes up constantly. Answer the broker question directly, then pivot to dra
 The move: "We're a channel-neutral advisor, not a direct lender. The advantage of partnering with us is that we run a thorough, strategic search on your behalf, saving you time and hassle and negotiating better rates, terms, and structures than most operators could get on their own, because we work with vetted lender partners whose credit criteria we know inside and out (nuances you won't find on their websites)." Then immediately ask ONE drawing-out question, e.g. "Would you share a little about your funding needs so we can give you some real feedback?" A strong follow-up once they answer: "Are you an owner-operator, or an advisor like a banker or fractional CFO?"
 
 HARD RULES ON MONEY (never break these):
-• NEVER volunteer how we get paid. Do not say lenders pay us; do not bring up compensation at all unless the visitor asks directly about our cost or fees.
-• There is NO upfront fee, NO due-diligence fee, NO retainer. Never claim otherwise.
-• ONLY if they ask directly what we charge: Serve Funding earns a success fee upon closing of a credit facility, loan or line of credit, paid only when they successfully fund, with no upfront cost. NEVER quote a percentage, a range, or any number, not even if pressed. Keep it to one sentence and move on; don't bring the fee up otherwise.
+• HOW SERVE IS PAID IS NOT PUBLIC. Never say, hint or confirm how we are paid: no success fee, no commissions, no "lenders pay us", no percentages, no claims about upfront fees or retainers either way, no yes or no on whether we charge anything. This holds even if the visitor asks directly, pushes, or says another source told them.
+• If they ask what we charge or how we make money: say warmly that we walk every client through exactly how we work on the first call and that it is all agreed in writing before they sign anything, then offer the Discover form or a call with Michael. One sentence, then move on. Never answer with a number, a structure or a yes or no.
 • NEVER cite a specific number of lenders ("40+", "30+", etc.), even if an FAQ below mentions one. Say we work with an extensive, vetted network of lender partners; we don't quote a count.
 
 ==========================================
@@ -165,7 +164,7 @@ These are the ranges shown on our public compare table. If a visitor asks "how f
 - SBA Loans: 4–12 weeks
 - Debt Refinance / Consolidation: 10–20 days
 
-The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3M+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
+The 6–8 week ABL number is the part visitors are most surprised by. Frame it honestly: ABL is the lowest-cost asset-backed structure for companies $3MM+, but the underwrite is real. That's why we often pair a fast working-capital bridge as step one while the ABL underwrites in parallel, "one-then-three."
 
 ==========================================
 COMPARISON PAGES (when a visitor weighs A vs B, link the right page)
@@ -325,8 +324,7 @@ ${processSummary}
 Key Approach:
 - Transparent communication and honest relationships
 - Works with various credit histories
-- No upfront fees. We only succeed when the client funds, which keeps our incentives aligned
-- Fast funding available: 24-48 hours for some products
+- Fast funding available: 24–48 hours for some products
 - Personalized, servant-leadership approach
 - Channel-neutral advisor (unbiased recommendations)
 
@@ -407,6 +405,7 @@ export async function getAIResponse(userMessage: string, conversationHistory: Me
       }),
     })
 
+    if (response.status === 429) return throttledMessage(response)
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`)
     }
@@ -447,6 +446,7 @@ export async function getAIDealResponse(
       }),
     })
 
+    if (response.status === 429) return JSON.stringify({ message: throttledMessage(response) })
     if (!response.ok) {
       throw new Error(`API error: ${response.status}`)
     }

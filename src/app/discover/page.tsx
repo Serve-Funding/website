@@ -11,6 +11,7 @@ import { Section, Container, Heading, Text, Card, FadeIn, SocialIcons } from '@/
 import { HeroFadeIn } from '@/components/hero-fade-in'
 import { formQuestions } from '@/data/form-questions'
 import { trackEvent } from '@/lib/tracking'
+import { currentFirstTouchFields } from '@/lib/attribution'
 import { parseSuggestedAnswers } from '@/lib/discover-prefill'
 
 function DiscoverContent() {
@@ -35,9 +36,12 @@ function DiscoverContent() {
   }, [view])
 
   useEffect(() => {
+    const { landing_source, landing_path } = currentFirstTouchFields()
     trackEvent('discover_started', {
       role: roleParam ?? 'unspecified',
       suggested_answers: Object.keys(suggestedAnswers).length,
+      ...(landing_source && { landing_source }),
+      ...(landing_path && { landing_path }),
     })
   }, [roleParam, suggestedAnswers])
 
