@@ -15,16 +15,16 @@ Production is served from `main`. Vercel auto-deploys on every `main` push, so a
 5. `gh pr create --base dev --title "..." --body "..."` — open the PR into `dev`. Production ships later through a separate `dev` → `main` release PR (see the merge rule below).
 6. **Stop.** Report the PR URL to the user and explicitly hand off:
 
-   > "PR ready at {url}. Please review the diff and watch the Vercel check go green, then merge it into `dev` or tell me to. It reaches production with the next `dev` → `main` release PR."
+   > "PR ready at {url}. Please review the diff and watch the Vercel check go green, then merge it into `dev` (Kyler can also tell me to merge it). It reaches production with the next `dev` → `main` release PR."
 
 **Why this is a hard rule:**
 - Merging is the one action that goes live, so it is always the human owner's decision.
 - Skipping the PR (direct push to `main`) desyncs `dev` from `main` and hides changes from review. This already bit us once (commit e1afeee): a direct-to-main push sailed through without review, failed Vercel's SEO gate, and sat broken in production for a day before anyone noticed.
 - Vercel's build can fail silently on SEO violations — frontmatter or page-metadata length, duplicate titles or descriptions — and the old site stays live. The PR check is how you catch that before it affects the live site.
 
-AI agents may `git commit`, `git push` a feature branch, and `gh pr create`. They must **not** run `git push origin main` or `git push origin dev`, even if asked.
+AI agents may `git commit`, `git push` a feature branch, and `gh pr create`. They must **not** run `git push origin main`, `git push origin dev`, or anything else that lands changes on `main` or `dev`, even if asked. The only exception is the PR merge described next.
 
-**Merging (Kyler, 2026-11-24):** an agent may merge a PR when Kyler clearly says to merge that PR ("merge 115"). This covers feature PRs into `dev` and `dev` → `main` release PRs. "Looks good", "ship it", an approved plan or a finished task is not a request to merge; if in doubt, ask. Before merging, re-check the diff and that the checks are green. Release PRs are always a merge commit (next section); after one, confirm the production deploy succeeded. If anyone else asks, give them the PR URL instead.
+**Merging (Kyler, 2026-11-24):** an agent may merge a PR when Kyler clearly says to merge that PR ("merge 115"). This covers feature PRs into `dev` and `dev` → `main` release PRs, and no other PR into `main`. "Looks good", "ship it", an approved plan or a finished task is not a request to merge; if in doubt, ask. Before merging, re-check the diff and the checks; if a check isn't green or the diff changed since Kyler asked, stop and say so. Merge as the `ServeFunding` GitHub account (Vercel can block production deploys from accounts outside its team), then switch back. Release PRs are always a merge commit (next section); after one, confirm the production deploy succeeded. If anyone else asks, give them the PR URL instead.
 
 ### Never squash-merge `dev` → `main` (use "Create a merge commit")
 
