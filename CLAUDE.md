@@ -52,6 +52,7 @@ Diagnose it with `git rev-list --parents -n 1 <main-tip>` (one parent means it w
 This repo ships its own Claude Code skills in `.claude/skills/`:
 
 - **`/create-blog-post`** — the end-to-end blog post workflow: `.mdoc` scaffolding with correct frontmatter, the Markdoc traps, the cover image via the n8n webhook (converted to WebP), and the `dev` → PR → `main` flow. Use it any time you draft, create, or add a new blog post.
+- **`/verify`**: prove a change works before opening or updating a PR: the build gate, the changed pages at desktop and phone width, screenshots, edge cases. Put the results in the PR under "Proof". Also in `.agents/skills/verify/`. Not needed for docs-only or agent-config-only changes.
 
 ## Project Overview
 
