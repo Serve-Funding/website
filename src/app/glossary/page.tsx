@@ -122,20 +122,20 @@ export default function GlossaryPage() {
               <a
                 key={topic.name}
                 href={`#${topicId(topic.name)}`}
-                className="px-4 py-2 rounded-full bg-gray-100 hover:bg-gold-500 hover:text-white transition-colors text-sm font-medium text-olive-900"
+                className="px-4 py-2 rounded-full bg-gray-100 hover:bg-olive-900 hover:text-white transition-colors text-sm font-medium text-olive-900"
               >
                 {topic.name} ({byTopic[topic.name].length})
               </a>
             ))}
           </div>
           <details className="max-w-4xl mx-auto mt-4 group">
-            <summary className="cursor-pointer text-center text-sm font-medium text-olive-700 hover:text-gold-500">
+            <summary className="cursor-pointer text-center text-sm font-medium text-olive-700 hover:text-olive-900">
               Jump to a term (A to Z)
             </summary>
             <ul className="mt-4 columns-1 sm:columns-2 md:columns-3 gap-6 text-sm">
               {termsAtoZ.map(t => (
                 <li key={t.slug} className="mb-1.5 break-inside-avoid">
-                  <a href={`#${t.slug}`} className="text-olive-700 hover:text-gold-500 hover:underline">
+                  <a href={`#${t.slug}`} className="text-olive-700 hover:text-olive-900 hover:underline">
                     {t.term}
                   </a>
                 </li>
@@ -183,7 +183,7 @@ export default function GlossaryPage() {
                           <a
                             key={t}
                             href={`#${topicId(t)}`}
-                            className="px-2.5 py-0.5 rounded-full bg-gray-100 text-olive-900 hover:bg-gold-500 hover:text-white transition-colors"
+                            className="px-2.5 py-0.5 rounded-full bg-gray-100 text-olive-900 hover:bg-olive-900 hover:text-white transition-colors"
                           >
                             {t}
                           </a>
