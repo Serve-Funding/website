@@ -8,7 +8,7 @@ import { fundingSolutions } from '@/data/solutions'
 import { getTitleAsString } from '@/lib/solution-helpers'
 import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
-import { glossaryTerms } from '@/data/glossary'
+import { glossaryTerms, stripGlossaryMarkup } from '@/data/glossary'
 import { allFAQs } from '@/data/faq-data'
 import { historyForRequest, throttledMessage } from './api-input-limits'
 
@@ -92,7 +92,7 @@ export function buildAIContext(userRole?: string, blogIndex: BlogIndexEntry[] = 
     .join('\n')
 
   const glossaryCatalog = glossaryTerms
-    .map((g) => `- ${g.term}: ${g.shortDefinition}`)
+    .map((g) => `- ${g.term}: ${stripGlossaryMarkup(g.shortDefinition)}`)
     .join('\n')
 
   const faqCorpus = allFAQs

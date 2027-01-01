@@ -2,453 +2,912 @@
  * SERVE FUNDING - GLOSSARY DATA
  *
  * Plain-English definitions of business financing terms, written in
- * Mike Kodinsky's "here to serve" voice. Sourced from his verbatim
- * explanations in discovery calls (see docs/product-explanations.md
- * and docs/mike-voice-patterns.md).
+ * Mike Kodinsky's "here to serve" voice.
+ *
+ * Text fields may link to another glossary term with [[slug|words shown]].
+ * Render them with <GlossaryText>; use stripGlossaryMarkup() anywhere
+ * plain text is needed (JSON-LD, llms-full.txt, the chatbot prompt).
+ *
+ * Each term has one to three topics, primary first. The page lists a term
+ * once, under its primary topic, and tags it with the others.
  *
  * Used to power /glossary and to feed citation-ready definitions to
  * AI engines answering "what is X" queries.
- *
- * Last Updated: 2026-05-27
  */
+
+export const GLOSSARY_TOPICS = [
+  { name: "Loan Types and Structures", description: "The products themselves and how they are built: term loans, lines, bridge, factoring, ABL, MCA, revenue-based, junior lien and unsecured." },
+  { name: "Collateral and Borrowing Base", description: "What a lender lends against and how much: receivables, inventory, equipment, advance rates, eligibility and the borrowing base." },
+  { name: "Term Sheets and Fees", description: "What is in an offer and what it really costs: rates, APR, origination and other fees, prepayment, payback and repayment schedule." },
+  { name: "Financial Statements and Ratios", description: "The numbers a lender reads in your file: cash flow, DSO, DSCR, EBITDA, trailing revenue and debt schedules." },
+  { name: "Liens and UCCs", description: "Who has a claim on what and in what order: UCC filings, lien position, subordination and intercreditor agreements." },
+  { name: "Lender Lingo", description: "The words lenders and brokers use among themselves: credit box, stips, non-bank lender, bankable, positions." },
+  { name: "Process and Documents", description: "What happens between the first call and funding: what you send, what the lender asks for, data room, underwriting and closing paperwork." },
+  { name: "Commercial Real Estate", description: "Terms for property-backed deals: LTV and LTC, NOI, cap rate, rent roll, owner-occupied and cash-out." },
+  { name: "Industry and Trade Terms", description: "Words that come with a specific kind of business: government contracting, construction, staffing, retainage and payment terms." },
+] as const
+
+export type GlossaryTopic = (typeof GLOSSARY_TOPICS)[number]['name']
 
 export interface GlossaryTerm {
   /** The full term, e.g. "Invoice Factoring" */
   term: string
-  /** kebab-case slug, used for in-page anchor and cross-linking */
+  /** kebab-case slug, used for the in-page anchor and for [[slug|text]] links */
   slug: string
-  /** Display category — used to group terms on the page */
-  category:
-    | 'Foundational'
-    | 'Products'
-    | 'Pricing & Math'
-    | 'Process & Documents'
-    | 'Industry-Specific'
-    | 'Serve Funding Framework'
+  /** One to three topics, primary first */
+  topics: GlossaryTopic[]
   /** One-sentence definition. Citation-bait. */
   shortDefinition: string
-  /** 1-2 paragraph fuller explanation, with an example or analogy where Mike has one */
+  /** One paragraph explaining what it is, how it works and what it means to an owner */
   fullExplanation: string
-  /** Optional: a concrete numerical example */
+  /** Optional: a small worked example */
   example?: string
-  /** Slugs of related terms in this glossary */
-  relatedTerms?: string[]
   /** Solution IDs from src/data/solutions.tsx that this term most directly relates to */
   relatedSolutions?: string[]
 }
 
 export const glossaryTerms: GlossaryTerm[] = [
-  // ============================================================================
-  // FOUNDATIONAL
-  // ============================================================================
   {
-    term: 'Working Capital',
-    slug: 'working-capital',
-    category: 'Foundational',
-    shortDefinition:
-      'The cash a business has on hand to run day-to-day operations: current assets minus current liabilities.',
-    fullExplanation:
-      "Working capital is the money you use to keep the lights on while you wait to get paid. It's payroll on Friday, the deposit to your supplier on Monday, the inventory you need before the busy season hits. Technically it's current assets (cash, AR, inventory) minus current liabilities (AP, short-term debt). The practical question is simpler: do you have enough cash to operate comfortably between the time you spend money and the time the money comes back to you? When that gap stretches, because customers are paying slow or because you're growing faster than your collections can keep up, that's when a working capital solution comes in.",
-    relatedTerms: ['accounts-receivable', 'days-sales-outstanding', 'revolving-line-of-credit'],
-    relatedSolutions: ['working-capital-loans', 'asset-based-lending'],
+    term: "Working Capital",
+    slug: "working-capital",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "Working capital is the cash a business has on hand to run day-to-day operations, measured as current assets minus current liabilities.",
+    fullExplanation: "Working capital is the money that keeps the lights on while you're waiting to get paid. It's payroll on Friday, the deposit to your supplier on Monday, and the inventory you need before your busy season. On paper it's current assets (cash, [[accounts-receivable|AR]], inventory) minus current liabilities (AP, short-term debt). The practical question is simpler: do you have enough cash to operate comfortably between the time you spend money and the time it comes back to you? That gap can stretch because customers are paying slow, or because you're growing faster than your collections can keep up. That's when a working capital solution comes in.",
+    relatedSolutions: ["working-capital-loans", "asset-based-lending"],
   },
   {
-    term: 'Accounts Receivable (AR)',
-    slug: 'accounts-receivable',
-    category: 'Foundational',
-    shortDefinition:
-      "The money your customers owe you for work you've already completed and invoiced.",
-    fullExplanation:
-      "Your receivable is an asset. You've completed the work, you've invoiced the customer, and their promise, according to the agreement, is that they'll pay you in 30, 60, or 90 days. Until that check clears, the invoice sits on your balance sheet as accounts receivable. It's real value, but it's value you can't spend yet. That's the whole problem most growing B2B companies are trying to solve: how do you turn the AR into cash without waiting for your customer's AP department to get around to cutting the check?",
-    relatedTerms: ['days-sales-outstanding', 'invoice-factoring', 'asset-based-lending-abl', 'advance-rate'],
-    relatedSolutions: ['invoice-factoring', 'asset-based-lending'],
+    term: "Accounts Receivable (AR)",
+    slug: "accounts-receivable",
+    topics: ["Collateral and Borrowing Base", "Financial Statements and Ratios"],
+    shortDefinition: "Accounts receivable is the money your customers owe you for work you've already completed and invoiced.",
+    fullExplanation: "Your receivable is an asset. You've done the work and invoiced the customer, and under the agreement they've promised to pay you in 30, 60, or 90 days. Until that check clears, the invoice sits on your balance sheet as accounts receivable. It's real value, but you can't spend it yet. That's the problem most growing B2B companies are trying to solve: how do you turn your AR into cash without waiting for your customer's AP department to get around to cutting the check?",
+    relatedSolutions: ["invoice-factoring", "asset-based-lending"],
   },
   {
-    term: 'Days Sales Outstanding (DSO)',
-    slug: 'days-sales-outstanding',
-    category: 'Foundational',
-    shortDefinition:
-      'The average number of days it takes a business to collect payment after issuing an invoice.',
-    fullExplanation:
-      "DSO is the number that tells you how long your money is stuck out there in your customers' hands. If you invoice $1MM a month and your DSO is 60 days, you're floating roughly $2MM of work at any given time. Lenders care about DSO because it tells them how predictable your cash conversion cycle is. You care about DSO because it tells you how big the cash gap is between doing the work and getting paid for it. The longer the DSO, the bigger the case for a financing solution that bridges the wait.",
-    example:
-      "On $1MM of monthly invoicing at a 60-day DSO, you're carrying about $2MM in receivables on the balance sheet at any given time: money that's earned but not yet available to deploy.",
-    relatedTerms: ['accounts-receivable', 'net-30-net-60-net-90', 'invoice-factoring'],
-    relatedSolutions: ['invoice-factoring'],
+    term: "Days Sales Outstanding (DSO)",
+    slug: "days-sales-outstanding",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "Days sales outstanding is the average number of days it takes a business to collect payment after issuing an invoice.",
+    fullExplanation: "DSO tells you how long your money is stuck in your customers' hands. If you invoice $1MM a month and your DSO is 60 days, you're floating roughly $2MM of work at any given time. Lenders care about DSO because it shows them how predictable your cash conversion cycle is (how reliably your work turns back into cash). It matters to you because it shows how big the cash gap is between doing the work and getting paid for it. The longer your DSO, the stronger the case for financing that covers the wait.",
+    example: "Say you invoice $1MM a month and your DSO is 60 days. At any given time you're carrying about $2MM in receivables on the balance sheet. That money is earned, but you can't spend it yet.",
+    relatedSolutions: ["invoice-factoring"],
   },
   {
-    term: 'Cost of Capital',
-    slug: 'cost-of-capital',
-    category: 'Foundational',
-    shortDefinition:
-      'The total all-in price of the money you borrow, expressed as an annual percentage rate (APR).',
-    fullExplanation:
-      "Cost of capital is the honest answer to 'what's this really costing me?' once you fold in interest, fees, points, origination, and any other line item. The reason it matters is that not all rates are quoted on the same clock. A factor will quote 1.5% per month, an MCA might quote a factor rate of 1.35, a bank quotes Prime plus a spread. Until you normalize all of them into an APR, you can't compare apples to apples. A practical hierarchy of cost: real estate financing is almost always the cheapest, then SBA, then bank lines, then asset-based lending, then revenue-based / working-capital loans, then MCAs. The further down that ladder you go, the more it costs, and the faster you can usually close.",
-    relatedTerms: ['factor-rate', 'merchant-cash-advance-mca', 'sba-loan', 'layered-capital'],
+    term: "Cost of Capital",
+    slug: "cost-of-capital",
+    topics: ["Term Sheets and Fees", "Financial Statements and Ratios"],
+    shortDefinition: "Cost of capital is the total all-in price of the money you borrow, expressed as an annual percentage rate (APR).",
+    fullExplanation: "Cost of capital is the honest answer to 'what's this really costing me?' once you add in interest, fees, points, origination, and any other line item. It matters because not all rates are quoted on the same clock. A factor will quote 1.5% per month, an [[merchant-cash-advance-mca|MCA]] (merchant cash advance) might quote a [[factor-rate|factor rate]] of 1.35, and a bank quotes Prime plus a spread. Until you put all of them into an APR, you can't compare apples to apples. Generally, real estate financing is almost always the cheapest, then SBA, then bank lines, then [[asset-based-lending-abl|asset-based lending]], then [[revenue-based-financing|revenue-based]] or [[working-capital|working capital]] loans, then MCAs. The further down that ladder you go, the more it costs, and the faster you can usually close.",
   },
   {
-    term: 'Personal Guarantee (PG)',
-    slug: 'personal-guarantee',
-    category: 'Foundational',
-    shortDefinition:
-      "A signed promise that if the business can't pay the loan, the owner is personally on the hook.",
-    fullExplanation:
-      "A personal guarantee is the lender's way of saying, 'we want to know that if the business runs into trouble, we have a path to make ourselves whole.' Almost every non-bank business loan you'll see asks for one, especially when the underwriting is based on cash flow rather than rock-solid collateral. Some products (certain unsecured term loans, some subordinated debt structures) can actually be done without a PG, which is one of the reasons they get paired into a layered capital stack instead of relying on a single line. Worth being clear-eyed about: signing a PG is a real decision, not a formality.",
-    relatedTerms: ['ucc-1-filing', 'subordinated-debt-mezzanine', 'confession-of-judgment'],
-    relatedSolutions: ['unsecured-debt'],
+    term: "Personal Guarantee (PG)",
+    slug: "personal-guarantee",
+    topics: ["Collateral and Borrowing Base", "Term Sheets and Fees"],
+    shortDefinition: "A personal guarantee is a signed promise that if the business can't pay the loan, the owner is personally on the hook.",
+    fullExplanation: "A personal guarantee is the lender's way of saying, 'if the business runs into trouble, we want a path to make ourselves whole.' Almost every non-bank business loan you'll see asks for one, especially when the underwriting is based on cash flow rather than rock-solid collateral. Some products, like certain unsecured [[term-loan|term loans]] and some [[subordinated-debt-mezzanine|subordinated debt]] structures, can be done without a PG. That's one of the reasons they get paired into a [[layered-capital|layered capital]] stack (several products together) instead of relying on a single line. It helps to be clear-eyed here: signing a PG is a real decision, not a formality.",
+    relatedSolutions: ["unsecured-debt"],
   },
   {
-    term: 'UCC-1 Filing',
-    slug: 'ucc-1-filing',
-    category: 'Process & Documents',
-    shortDefinition:
-      "A public notice a lender files with the state declaring its security interest in your business assets.",
-    fullExplanation:
-      "When a lender funds you against your AR, your inventory, your equipment, or really any business collateral, they file a UCC-1 with the state to put the world on notice: 'we have a claim on this stuff.' It's how lien priority gets established. If two lenders both file against your AR, whoever filed first is senior. This matters because when you're trying to bring in a new line (an inventory line on top of a factoring facility, say), the new lender has to either be subordinate to the existing UCC, or the existing lender has to agree to release or partial-release its position. Some unsecured products skip the UCC filing entirely, which is part of why they sit comfortably alongside a senior asset-based lender.",
-    relatedTerms: ['senior-lien-vs-subordinate-lien', 'asset-based-lending-abl', 'subordinated-debt-mezzanine'],
-    relatedSolutions: ['asset-based-lending', 'unsecured-debt'],
+    term: "UCC-1 Filing",
+    slug: "ucc-1-filing",
+    topics: ["Liens and UCCs", "Process and Documents"],
+    shortDefinition: "A UCC-1 filing is a public notice a lender files with the state declaring its security interest in your business assets.",
+    fullExplanation: "When a lender funds you against your [[accounts-receivable|AR]], inventory, equipment, or really any business collateral, they file a UCC-1 with the state to put the world on notice: 'we have a claim on this stuff.' It's how lien priority (who gets paid first) is established. If two lenders both file against your AR, whoever filed first is senior. This matters when you're trying to bring in a new line, say an inventory line on top of a [[invoice-factoring|factoring]] facility. Either the new lender has to be subordinate to the existing UCC, or the existing lender has to agree to release or partially release its position. Some unsecured products skip the UCC filing entirely, which is part of why they sit comfortably alongside a senior [[asset-based-lending-abl|asset-based]] lender.",
+    relatedSolutions: ["asset-based-lending", "unsecured-debt"],
   },
   {
-    term: 'DSCR (Debt Service Coverage Ratio)',
-    slug: 'dscr',
-    category: 'Pricing & Math',
-    shortDefinition:
-      'A lender ratio that measures whether the business generates enough cash flow to comfortably cover its loan payments.',
-    fullExplanation:
-      'DSCR is the calculation a bank or DSCR-qualified lender uses to decide whether you can afford the loan. The math is annual cash flow available for debt service divided by annual debt service. A DSCR of 1.25 means you generate 25% more cash than you need to make the payments. That\'s usually the floor banks want to see. A DSCR below 1.0 means you don\'t cover your debt service from operations, which is usually where a bank declines and a non-bank, asset-based or revenue-based lender steps in.',
-    example:
-      'A business with $500K of annual cash flow available for debt service and $400K of annual loan payments has a DSCR of 1.25, generally the minimum a bank will accept.',
-    relatedTerms: ['cost-of-capital', 'revenue-based-financing', 'sba-loan'],
-    relatedSolutions: ['sba-loans', 'real-estate-lending'],
-  },
-
-  // ============================================================================
-  // PRODUCTS
-  // ============================================================================
-  {
-    term: 'Invoice Factoring',
-    slug: 'invoice-factoring',
-    category: 'Products',
-    shortDefinition:
-      'The practice of selling unpaid B2B invoices to a third party (the factor) for 75%–95% of face value within 24–48 hours.',
-    fullExplanation:
-      "Picture factoring as a triangle. You at one corner, your customer at another, the factor at the third. The factor steps into the middle and buys the invoice from you at a slight discount, maybe 80 cents on the dollar, and advances most of the value within 24–48 hours. When the customer eventually pays, they pay the factor, not you. The factor takes its fee out of the held-back reserve and remits the rest to you. It's not a loan; it's a recurring sale of an asset, which is why it doesn't show up on your balance sheet as debt. And because it's backed by the receivable rather than your tax return, it scales as your sales grow, almost like water in a cup, the line fills back up as customers pay down.",
-    example:
-      'On a $1MM invoice paid in 90 days at 80% advance and 1.5% per month, you net about $955,000. The factor keeps $45,000 as the cost of getting 80% of the money in 48 hours instead of waiting 90 days.',
-    relatedTerms: [
-      'advance-rate',
-      'lockbox-daca-account',
-      'factor-rate',
-      'recourse-vs-non-recourse-factoring',
-      'holdback-reserve',
-      'asset-based-lending-abl',
-    ],
-    relatedSolutions: ['invoice-factoring'],
+    term: "DSCR (Debt Service Coverage Ratio)",
+    slug: "dscr",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "DSCR is a lender ratio that measures whether the business generates enough cash flow to comfortably cover its loan payments.",
+    fullExplanation: "DSCR is the calculation a bank or DSCR-qualified lender uses to decide whether you can afford the loan. The simple math is annual cash flow available for debt service divided by annual debt service (your loan payments for the year). A DSCR of 1.25 means you generate 25% more cash than you need to make the payments, and that's usually the floor banks want to see. Below 1.0, your operations don't cover your debt payments. That's usually where a bank declines and a non-bank, [[asset-based-lending-abl|asset-based]] or [[revenue-based-financing|revenue-based]] lender steps in.",
+    example: "Say your business has $500K of annual cash flow available for debt service and $400K of annual loan payments. That's a DSCR of 1.25, which is generally the minimum a bank will accept.",
+    relatedSolutions: ["sba-loans", "real-estate-lending"],
   },
   {
-    term: 'Asset-Based Lending (ABL)',
-    slug: 'asset-based-lending-abl',
-    category: 'Products',
-    shortDefinition:
-      'A revolving credit line, typically $250K to $25MM, secured by AR, inventory, equipment, and sometimes real estate.',
-    fullExplanation:
-      "Factoring and ABL are cousins. They both create a revolving line that's collateralized by your AR, and both can include an add-on piece for inventory at a lower advance rate. The difference is structural: factoring is a recurring sale of the asset (no debt on the balance sheet), while ABL is a true line of credit that does show up as debt. ABL still uses a separate lockbox or DACA to control the cash flow, and the borrower supplies either a weekly or a monthly borrowing-base certificate to update the lender on what eligible collateral is available. ABL is usually the answer when a company has outgrown its bank line but still has hard assets and wants to keep the structure of a traditional line.",
-    relatedTerms: [
-      'invoice-factoring',
-      'borrowing-base-certificate',
-      'advance-rate',
-      'lockbox-daca-account',
-      'revolving-line-of-credit',
-    ],
-    relatedSolutions: ['asset-based-lending', 'invoice-factoring'],
+    term: "Invoice Factoring",
+    slug: "invoice-factoring",
+    topics: ["Loan Types and Structures", "Collateral and Borrowing Base"],
+    shortDefinition: "Invoice factoring is the practice of selling unpaid B2B invoices to a third party (the factor) for 75%–95% of face value within 24–48 hours.",
+    fullExplanation: "Picture factoring as a triangle, with you at one corner, your customer at another, and the factor at the third. The factor steps into the middle and buys the invoice from you at a slight discount, maybe 80 cents on the dollar, and advances most of the value within 24–48 hours. When your customer pays, they pay the factor, not you. The factor takes its fee out of the held-back reserve and sends the rest to you. It's not a loan. It's a recurring sale of an asset, which is why it doesn't show up on your balance sheet as debt. And because it's backed by the [[accounts-receivable|receivable]] rather than your tax return, it grows as your sales grow. It's almost like water in a cup: the line fills back up as customers pay down.",
+    example: "Say you have a $1MM invoice your customer will pay in 90 days, at an 80% advance and 1.5% per month. You net about $955,000. The factor keeps $45,000, and that's the cost of getting 80% of the money in 48 hours instead of waiting 90 days.",
+    relatedSolutions: ["invoice-factoring"],
   },
   {
-    term: 'Revolving Line of Credit',
-    slug: 'revolving-line-of-credit',
-    category: 'Products',
-    shortDefinition:
-      "A credit line you can draw down, pay back, and draw down again, borrowing only what you need when you need it.",
-    fullExplanation:
-      "A revolver is the closest financial product to a credit card for a business. There's a ceiling, say $1MM, and you can borrow against it, pay it down as customers pay you, and borrow against it again. The water-in-a-cup analogy works here: as payments come in and bring the balance down, your available capacity fills back up. Most asset-based facilities and most factoring facilities are structured this way, which is why they fit growing businesses better than a fixed term loan. You only pay interest on what you're actually using, not the whole ceiling.",
-    relatedTerms: ['asset-based-lending-abl', 'invoice-factoring', 'term-loan'],
-    relatedSolutions: ['asset-based-lending', 'invoice-factoring', 'working-capital-loans'],
+    term: "Asset-Based Lending (ABL)",
+    slug: "asset-based-lending-abl",
+    topics: ["Loan Types and Structures", "Collateral and Borrowing Base"],
+    shortDefinition: "Asset-based lending is a revolving credit line, typically $250K to $25MM, secured by [[accounts-receivable|AR]], inventory, equipment, and sometimes real estate.",
+    fullExplanation: "[[invoice-factoring|Factoring]] and ABL are cousins. Both create a revolving line backed by your AR, and both can add a piece for inventory at a lower [[advance-rate|advance rate]]. The difference is the structure. Factoring is a recurring sale of the asset (no debt on the balance sheet), while ABL is a true [[revolving-line-of-credit|line of credit]] that does show up as debt. ABL still uses a separate [[lockbox-daca-account|lockbox]] or DACA (a lender-controlled account) to control the cash flow. You also send the lender a weekly or monthly [[borrowing-base-certificate|borrowing-base certificate]], so they know what eligible collateral is available. ABL is usually the answer when a company has outgrown its bank line but still has hard assets and wants to keep the structure of a traditional line.",
+    relatedSolutions: ["asset-based-lending", "invoice-factoring"],
   },
   {
-    term: 'Term Loan',
-    slug: 'term-loan',
-    category: 'Products',
-    shortDefinition:
-      'A lump sum of capital borrowed at a fixed rate with a set repayment schedule over a defined period, usually 1 to 10 years.',
-    fullExplanation:
-      "A term loan is what most people picture when they hear 'business loan.' You borrow a fixed amount up front, you get the cash in your account, and you pay it back on a schedule, usually monthly, with principal and interest blended into each payment. The benefit is predictability: you know exactly what you owe each month. The tradeoff is flexibility: unlike a revolver, you don't get the money back to redraw after you've paid it down. Term loans make sense when you have a specific, one-time need (an acquisition, an equipment purchase, paying off a stack of MCAs) rather than a recurring working capital gap.",
-    relatedTerms: ['revolving-line-of-credit', 'sba-loan', 'bridge-loan', 'cash-out-refinance'],
-    relatedSolutions: ['working-capital-loans', 'sba-loans', 'debt-refinance'],
+    term: "Revolving Line of Credit",
+    slug: "revolving-line-of-credit",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A revolving line of credit is a credit line you can draw down, pay back, and draw down again, borrowing only what you need when you need it.",
+    fullExplanation: "A revolver is the closest thing a business has to a credit card. There's a ceiling, say $1MM, and you can borrow against it, pay it down as customers pay you, and borrow again. It's like water in a cup: as payments come in and bring the balance down, your available capacity fills back up. Most [[asset-based-lending-abl|asset-based]] and [[invoice-factoring|factoring]] facilities are set up this way, which is why they fit growing businesses better than a fixed [[term-loan|term loan]]. You only pay interest on what you're actually using, not the whole ceiling.",
+    relatedSolutions: ["asset-based-lending", "invoice-factoring", "working-capital-loans"],
   },
   {
-    term: 'Bridge Loan',
-    slug: 'bridge-loan',
-    category: 'Products',
-    shortDefinition:
-      'Short-term capital, often interest-only over 30 to 180 days, designed to exit when a specific event closes.',
-    fullExplanation:
-      "A bridge loan is a means to an end. The annualized rate looks higher than you'd like, but the math changes once you see how it functions, like a line of credit you pay off in two months. A 6% or 7% annualized cost sounds painful in the abstract, until you realize you're getting orders out the door at a 66% gross margin. The bridge is there to cover the gap until something specific closes: a contract, an acquisition, a property sale, a cleaner long-term refinance. You only pay interest for the days you actually use the money, and most bridge structures have aggressive early-payoff discounts.",
-    relatedTerms: ['term-loan', 'subordinated-debt-mezzanine', 'cash-out-refinance'],
-    relatedSolutions: ['bridge-funding', 'unsecured-debt'],
+    term: "Term Loan",
+    slug: "term-loan",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A term loan is a lump sum borrowed at a fixed rate and repaid on a set schedule over a defined period, usually 1 to 10 years.",
+    fullExplanation: "A term loan is what most people picture when they hear 'business loan.' You borrow a fixed amount up front, the cash lands in your account, and you pay it back on a schedule, usually monthly, with principal and interest blended into each payment. The benefit is predictability, since you know exactly what you owe each month. The tradeoff is flexibility. Unlike a revolver, you can't redraw the money once you've paid it down. Term loans make sense for a specific, one-time need (an acquisition, an equipment purchase, paying off a stack of [[merchant-cash-advance-mca|MCAs]]) rather than a recurring [[working-capital|working capital]] gap.",
+    relatedSolutions: ["working-capital-loans", "sba-loans", "debt-refinance"],
   },
   {
-    term: 'Sale-Leaseback',
-    slug: 'sale-leaseback',
-    category: 'Products',
-    shortDefinition:
-      "A financing structure where you sell free-and-clear equipment to a lender and lease it back over 3 to 4 years, freeing up the cash equity locked in the asset.",
-    fullExplanation:
-      "A sale-leaseback is a fancy way of saying: it's like they own it now. You take a piece of equipment that you own free and clear, you sell it to the lender, and then you lease it back from them, making lease payments over a three or four year period. The point isn't to actually transfer the equipment; you keep using it the whole time. The point is to get cash out of an asset that was just sitting on your balance sheet doing nothing. It's a term note in lease clothing, and it's one of the cleaner ways to extract working capital from equipment you already own.",
-    relatedTerms: ['term-loan', 'asset-based-lending-abl', 'cash-out-refinance'],
-    relatedSolutions: ['equipment-leasing'],
+    term: "Bridge Loan",
+    slug: "bridge-loan",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A bridge loan is short-term capital, often interest-only for 30 to 180 days, designed to be paid off when a specific event closes.",
+    fullExplanation: "A bridge loan is a means to an end. The annualized rate looks higher than you'd like, but the math changes once you see how it works: like a [[revolving-line-of-credit|line of credit]] you pay off in two months. A 6% or 7% annualized cost sounds painful on its own, until you realize you're getting orders out the door at a 66% gross margin. The bridge covers the gap until something specific closes, such as a contract, an acquisition, a property sale, or a cleaner long-term refinance. You only pay interest for the days you actually use the money, and most bridge structures have aggressive discounts for paying off early.",
+    relatedSolutions: ["bridge-funding", "unsecured-debt"],
   },
   {
-    term: 'Merchant Cash Advance (MCA)',
-    slug: 'merchant-cash-advance-mca',
-    category: 'Products',
-    shortDefinition:
-      "A short-term advance against future revenue, repaid through daily or weekly debits from the business bank account, often at triple-digit true APRs.",
-    fullExplanation:
-      "A merchant cash advance is a non-loan financing product where a funder buys a portion of your future deposits or card sales in exchange for an up-front lump sum. Repayment is a daily or weekly ACH pull until a fixed factor amount is collected. On the better end of the spectrum the true APR runs in the 50s; on the harder end, especially with stacked positions, effective APRs can reach the triple digits. MCAs have a legitimate but narrow use case: short-term, structured carefully, with a clear exit plan. Without that exit, the daily extraction pattern tends to drive borrowers toward additional advances rather than away from them.",
-    relatedTerms: [
-      'factor-rate',
-      'reverse-consolidation',
-      'confession-of-judgment',
-      'revenue-based-financing',
-      'cost-of-capital',
-    ],
-    relatedSolutions: ['debt-refinance', 'working-capital-loans'],
+    term: "Sale-Leaseback",
+    slug: "sale-leaseback",
+    topics: ["Loan Types and Structures", "Commercial Real Estate"],
+    shortDefinition: "A sale-leaseback is a financing structure where you sell free-and-clear equipment to a lender and lease it back over 3 to 4 years, freeing up the cash locked in the asset.",
+    fullExplanation: "A sale-leaseback is a fancy way of saying it's like they own it now. You take a piece of equipment you own free and clear, sell it to the lender, and lease it back from them, with lease payments over three or four years. The point isn't to hand over the equipment, since you keep using it the whole time. The point is to get cash out of an asset that was just sitting on your balance sheet doing nothing. It's a term note in lease clothing, and it's one of the cleaner ways to pull [[working-capital|working capital]] out of equipment you already own.",
+    relatedSolutions: ["equipment-leasing"],
   },
   {
-    term: 'Reverse Consolidation',
-    slug: 'reverse-consolidation',
-    category: 'Products',
-    shortDefinition:
-      "An MCA-style product marketed as a consolidation loan that actually just stacks another advance on top of your existing MCAs.",
-    fullExplanation:
-      "A reverse consolidation sounds like a solution. The pitch is that one new funder will pay your existing MCA payments on your behalf each week and you'll pay them back on a slightly easier schedule. But the math usually doesn't work in your favor: you're not eliminating the old debt, you're just adding a new payment on top of it and the funder is taking a margin in the middle. It's a Band-Aid: another MCA structurally identical to the ones it claims to consolidate. A true MCA exit means a real refinance into a longer-term, lower-cost product, typically a term loan or asset-based line, not another product from the same world.",
-    relatedTerms: ['merchant-cash-advance-mca', 'cash-out-refinance', 'layered-capital'],
-    relatedSolutions: ['debt-refinance'],
+    term: "Merchant Cash Advance (MCA)",
+    slug: "merchant-cash-advance-mca",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A merchant cash advance is a short-term advance against future revenue, repaid through daily or weekly debits from your business bank account, often at triple-digit true APRs.",
+    fullExplanation: "A merchant cash advance isn't a loan. A funder buys a portion of your future deposits or card sales in exchange for a lump sum up front. You repay it through a daily or weekly ACH pull (an automatic bank debit) until a fixed factor amount is collected. On the better end, the true APR runs in the 50s. On the harder end, especially with stacked positions (several advances at once), effective APRs can reach the triple digits. MCAs have a legitimate but narrow use: short-term, structured carefully, with a clear exit plan. Without that exit, the daily debits tend to push borrowers toward more advances rather than away from them.",
+    relatedSolutions: ["debt-refinance", "working-capital-loans"],
   },
   {
-    term: 'Revenue-Based Financing (RBF)',
-    slug: 'revenue-based-financing',
-    category: 'Products',
-    shortDefinition:
-      'A loan or line underwritten primarily on the business\'s historical cash flow and trailing-12-month revenue, not on a specific asset.',
-    fullExplanation:
-      "All business lending falls into one of two underwriting buckets: asset-backed (the lender is sized to your AR, inventory, equipment, or real estate) or revenue-based (the lender is sized to your historical cash flows and trailing 12-month revenue). RBF is the second bucket. It's what you use when you don't have AR or inventory to pledge but you do have a real, growing top line. Typical sizing is 10%–15% of annual revenue, sometimes pushing 20%. The better RBF lenders offer monthly payments, longer terms, 100% interest forgiveness on prepayment, and even a revolving structure that acts more like a true line of credit. The harder end of the RBF spectrum starts to look operationally like an MCA: daily debits, factor-rate-style pricing, triple-digit effective APRs.",
-    example:
-      'A company doing $5MM in annual revenue can typically qualify for $500K to $750K in revenue-based financing, the standard 10%–15% of trailing revenue.',
-    relatedTerms: ['merchant-cash-advance-mca', 'working-capital', 'cost-of-capital'],
-    relatedSolutions: ['working-capital-loans'],
+    term: "Reverse Consolidation",
+    slug: "reverse-consolidation",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A reverse consolidation is an MCA-style product marketed as a consolidation loan that actually just stacks another advance on top of your existing [[merchant-cash-advance-mca|MCAs]].",
+    fullExplanation: "A reverse consolidation sounds like a solution. The pitch is that one new funder will make your existing MCA payments for you each week, and you'll pay them back on a slightly easier schedule. But the math usually doesn't work in your favor. You're not getting rid of the old debt. You're adding a new payment on top of it, and the funder is taking a margin in the middle. It's a Band-Aid: another MCA, built the same way as the ones it claims to consolidate. A true MCA exit means a real refinance into a longer-term, lower-cost product, typically a [[term-loan|term loan]] or [[asset-based-lending-abl|asset-based]] line, not another product from the same world.",
+    relatedSolutions: ["debt-refinance"],
   },
   {
-    term: 'SBA Loan (7a / 504 / Express)',
-    slug: 'sba-loan',
-    category: 'Products',
-    shortDefinition:
-      'A government-guaranteed loan made by a bank or credit union, typically the cheapest non-real-estate capital a growing business can access, but the slowest to close.',
-    fullExplanation:
-      "An SBA loan isn't actually from the SBA. It's from a bank, with the SBA guaranteeing a portion of the loan to reduce the bank's risk. That guarantee is what lets the bank offer longer terms and better rates than they'd otherwise approve. The 7(a) is the general-purpose program, the 504 is for fixed-asset purchases (real estate, big equipment), and SBA Express handles faster, smaller deals. The catch is timing: SBA underwriting runs 4 to 12 weeks, and the documentation requirements are real. For a business that fits the SBA credit box and can wait, it's almost always the cheapest option. For a business that needs cash in 10 days, it's the wrong product.",
-    relatedTerms: ['term-loan', 'dscr', 'cost-of-capital'],
-    relatedSolutions: ['sba-loans'],
+    term: "Revenue-Based Financing (RBF)",
+    slug: "revenue-based-financing",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "Revenue-based financing is a loan or line underwritten primarily on your business's historical cash flow and trailing-12-month revenue, not on a specific asset.",
+    fullExplanation: "All business lending falls into one of two underwriting buckets. With asset-backed, the loan is sized to your [[accounts-receivable|AR]], inventory, equipment, or real estate. With revenue-based, it's sized to your historical cash flows and trailing 12-month revenue. RBF is that second bucket. It's what you use when you don't have AR or inventory to pledge, but you do have a real, growing top line. Typical sizing is 10%–15% of annual revenue, sometimes pushing 20%. The better RBF lenders offer monthly payments, longer terms, 100% interest forgiveness if you prepay, and even a revolving structure that acts more like a true [[revolving-line-of-credit|line of credit]]. The harder end of RBF starts to operate like an [[merchant-cash-advance-mca|MCA]], with daily debits, factor-rate-style pricing, and triple-digit effective APRs.",
+    example: "Say a company does $5MM in annual revenue. It can typically qualify for $500K to $750K in revenue-based financing, which is the standard 10%–15% of trailing revenue.",
+    relatedSolutions: ["working-capital-loans"],
   },
   {
-    term: 'PO Funding (Purchase Order Funding)',
-    slug: 'po-funding',
-    category: 'Products',
-    shortDefinition:
-      'Capital that pays your suppliers, domestic or international, for 70% to 100% of a confirmed customer purchase order, before you ship the goods.',
-    fullExplanation:
-      "PO funding solves the cash trapped between you and your supplier. You've got a real purchase order from a real customer, but you can't fulfill it because you don't have the cash to pay the vendor for the materials or finished goods. A PO funder steps in and pays the supplier directly on your behalf. They typically advance 70% to 100% of the cost, and they get paid back once you invoice the customer and the receivable is collected (or factored). PO funding pairs naturally with AR financing: PO covers production, factoring covers the wait after delivery, and it's how most importers and manufacturers fund growth that's outrunning their bank line.",
-    relatedTerms: ['invoice-factoring', 'layered-capital'],
-    relatedSolutions: ['purchase-order-funding', 'invoice-factoring'],
+    term: "SBA Loan (7a / 504 / Express)",
+    slug: "sba-loan",
+    topics: ["Loan Types and Structures", "Commercial Real Estate"],
+    shortDefinition: "An SBA loan is a government-guaranteed loan from a bank or credit union, typically the cheapest non-real-estate capital a growing business can access, but the slowest to close.",
+    fullExplanation: "An SBA loan isn't actually from the SBA. It's from a bank, and the SBA guarantees a portion of it to reduce the bank's risk. That guarantee is what lets the bank offer longer terms and better rates than it would otherwise approve. The 7(a) is the general-purpose program, the 504 is for fixed-asset purchases (real estate, big equipment), and SBA Express handles faster, smaller deals. The catch is timing. SBA underwriting runs 4 to 12 weeks, and the documentation requirements are real. If your business fits the SBA credit box and can wait, it's almost always the cheapest option. If you need cash in 10 days, it's the wrong product.",
+    relatedSolutions: ["sba-loans"],
   },
   {
-    term: 'Subordinated Debt / Mezzanine Financing',
-    slug: 'subordinated-debt-mezzanine',
-    category: 'Products',
-    shortDefinition:
-      'Debt that sits behind senior secured lenders in repayment priority, typically lending at 1 to 5 times EBITDA, priced higher to reflect the lower position.',
-    fullExplanation:
-      "Subordinated debt, sometimes called mezzanine, is what you reach for when you've already pledged everything to your senior lender and you still have a growth opportunity to fund. It sits behind the senior lender in line for repayment, which is why it costs more. But it lets you stack additional capital on top of an asset-based line or a real-estate mortgage without forcing you to refinance the whole structure. Most sub-debt lends at 1 to 5 times EBITDA, and some structures come without a UCC filing or even a personal guarantee. It's the layer that makes a layered-capital strategy actually work.",
-    relatedTerms: [
-      'senior-lien-vs-subordinate-lien',
-      'layered-capital',
-      'ucc-1-filing',
-    ],
-    relatedSolutions: ['unsecured-debt'],
+    term: "PO Funding (Purchase Order Funding)",
+    slug: "po-funding",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "PO funding is capital that pays your suppliers, domestic or international, for 70% to 100% of a confirmed customer purchase order before you ship the goods.",
+    fullExplanation: "PO funding solves for the cash trapped between you and your supplier. You've got a real purchase order from a real customer, but you can't fill it because you don't have the cash to pay your vendor for the materials or finished goods. A PO funder steps in and pays the supplier directly for you. They typically advance 70% to 100% of the cost, and they get paid back once you invoice your customer and the [[accounts-receivable|receivable]] is collected (or factored). PO funding pairs naturally with AR financing: PO covers production, and [[invoice-factoring|factoring]] covers the wait after delivery. It's how most importers and manufacturers fund growth that's outrunning their bank line.",
+    relatedSolutions: ["purchase-order-funding", "invoice-factoring"],
   },
   {
-    term: 'Cash-Out Refinance',
-    slug: 'cash-out-refinance',
-    category: 'Products',
-    shortDefinition:
-      'A new loan that pays off existing debt and pulls additional cash out of the underlying collateral, usually real estate or equipment.',
-    fullExplanation:
-      "A cash-out refinance is a way to take dead equity sitting in an asset and turn it into deployable working capital. The most common use: an owner has a building with a first mortgage but real equity behind it, and the new loan pays off the old mortgage at a better rate and writes a check for the difference. Same principle works on free-and-clear equipment via sale-leaseback. The underlying logic: if you have real estate with equity behind it and cost of capital is the priority, that's where you start. Real estate consistently commands the lowest rates because it's the safest collateral lenders see. It doesn't move, it tends to appreciate, and it's straightforward to value. Same logic applies when you're trying to wipe out stacked MCAs: cash out of an asset at a much lower rate and clean the slate.",
-    relatedTerms: ['sale-leaseback', 'merchant-cash-advance-mca', 'bridge-loan'],
-    relatedSolutions: ['real-estate-lending', 'debt-refinance', 'equipment-leasing'],
-  },
-
-  // ============================================================================
-  // PRICING & MATH
-  // ============================================================================
-  {
-    term: 'Advance Rate',
-    slug: 'advance-rate',
-    category: 'Pricing & Math',
-    shortDefinition:
-      'The percentage of an asset\'s value that a lender will advance against: for example, 80% on AR or 50% on inventory at cost.',
-    fullExplanation:
-      "The advance rate is how much of the asset value the lender is willing to put cash against, with the rest held back as reserve. On AR you'll typically see 75%–95%; on inventory at cost it's usually 50%–75%; on equipment at liquidation value you'll see 70% to 85%; medical AR runs lower at around 65% to 70% because insurance often pays 50 cents on the dollar. The advance rate plus the holdback equals 100%. The holdback is the lender's cushion against ineligibles, dilution, and the time it takes the customer to actually pay.",
-    example:
-      'On a $1MM invoice at an 80% advance rate, you get $800,000 within 24–48 hours. The remaining $200,000 sits in reserve and is remitted to you (less fees) when the customer pays.',
-    relatedTerms: ['holdback-reserve', 'invoice-factoring', 'asset-based-lending-abl', 'borrowing-base-certificate'],
-    relatedSolutions: ['invoice-factoring', 'asset-based-lending'],
+    term: "Subordinated Debt / Mezzanine Financing",
+    slug: "subordinated-debt-mezzanine",
+    topics: ["Loan Types and Structures", "Liens and UCCs"],
+    shortDefinition: "Subordinated debt is debt that sits behind senior secured lenders in repayment priority, typically lending at 1 to 5 times EBITDA and priced higher to reflect the lower position.",
+    fullExplanation: "Subordinated debt, sometimes called mezzanine, is what you reach for when you've already pledged everything to your senior lender and still have a growth opportunity to fund. It sits behind the senior lender in line for repayment, which is why it costs more. But it lets you add capital on top of an [[asset-based-lending-abl|asset-based]] line or a real estate mortgage without having to refinance the whole structure. Most sub-debt lends at 1 to 5 times EBITDA (your earnings before interest, taxes, depreciation and amortization), and some structures come without a UCC filing or even a [[personal-guarantee|personal guarantee]]. It's the layer that makes a [[layered-capital|layered capital]] strategy actually work.",
+    relatedSolutions: ["unsecured-debt"],
   },
   {
-    term: 'Factor Rate',
-    slug: 'factor-rate',
-    category: 'Pricing & Math',
-    shortDefinition:
-      "A multiplier (e.g., 1.35) applied to the principal of an MCA or short-term advance, not an interest rate, and not directly comparable to APR.",
-    fullExplanation:
-      "Factor rates are the most misleading number in business financing because they hide what the money actually costs. A 1.35 factor rate on a $100K advance means you'll pay back $135K, but that doesn't tell you over how long. Pay it back in 6 months and the true APR is enormous; pay it back in 18 months and it's more reasonable. This is why the only honest way to compare a factor-rate product against a Prime-plus-spread product is to convert both into true APR. Note: 'factor rate' (MCA pricing) is a totally different concept from 'factoring fee' (the cost of invoice factoring). The names are confusingly similar.",
-    example:
-      'A $100K advance at a 1.35 factor rate paid back over 9 months has a true APR of roughly 80%, not the 35% the headline number suggests.',
-    relatedTerms: ['merchant-cash-advance-mca', 'cost-of-capital'],
+    term: "Cash-Out Refinance",
+    slug: "cash-out-refinance",
+    topics: ["Loan Types and Structures", "Commercial Real Estate"],
+    shortDefinition: "A cash-out refinance is a new loan that pays off existing debt and pulls additional cash out of the underlying collateral, usually real estate or equipment.",
+    fullExplanation: "A cash-out refinance takes dead equity sitting in an asset and turns it into [[working-capital|working capital]] you can put to use. The most common case is an owner with a building that has a first mortgage but real equity behind it. The new loan pays off the old mortgage at a better rate and writes you a check for the difference. The same principle works on free-and-clear equipment through a [[sale-leaseback|sale-leaseback]]. If you have real estate with equity and [[cost-of-capital|cost of capital]] is the priority, that's where you start. Real estate consistently gets the lowest rates because it's the safest collateral lenders see. It doesn't move, it tends to appreciate, and it's straightforward to value. The same logic applies when you're trying to wipe out stacked [[merchant-cash-advance-mca|MCAs]]: take cash out of an asset at a much lower rate and clean the slate.",
+    relatedSolutions: ["real-estate-lending", "debt-refinance", "equipment-leasing"],
   },
   {
-    term: 'Holdback / Reserve',
-    slug: 'holdback-reserve',
-    category: 'Pricing & Math',
-    shortDefinition:
-      'The portion of an invoice or asset value that a lender holds back as a buffer until the underlying receivable is collected.',
-    fullExplanation:
-      "When a factor advances 80% on your invoice, the other 20% doesn't disappear. It sits in reserve. That 20% is the lender's protection against the customer short-paying, disputing, or paying late. Once the customer actually pays the invoice, the lender takes its fee out of the reserve and remits the rest to you. The holdback is also the mechanism that makes factoring self-correcting: if you have a lot of slow-pay or ineligible invoices, the reserve absorbs the hit rather than the lender chasing you for cash. Same concept exists in retainage on construction and government contracts, just under a different name.",
-    relatedTerms: ['advance-rate', 'invoice-factoring', 'retainage'],
-    relatedSolutions: ['invoice-factoring', 'government-contracts'],
-  },
-
-  // ============================================================================
-  // PROCESS & DOCUMENTS
-  // ============================================================================
-  {
-    term: 'Lockbox / DACA Account',
-    slug: 'lockbox-daca-account',
-    category: 'Process & Documents',
-    shortDefinition:
-      "A separate bank account, controlled by the lender, where your customers' payments are deposited before any cash flows back to you.",
-    fullExplanation:
-      "When you set up a factoring or asset-based line, the lender sets up what's called a lockbox. It's a different bank account that the payments go to. You notify your customers: starting on a certain date, please remit payments over here to this new account. The payments come right in, they immediately pay down the line, and your availability rises again. It's almost like water in a cup. A DACA (Deposit Account Control Agreement) is the same idea with a twist: the account is still in your name, but the lender has the legal right to come in and sweep it. Medical factoring uses DACAs because insurance companies typically won't assign payment to a third party, so the account has to stay in the provider's name.",
-    relatedTerms: ['invoice-factoring', 'asset-based-lending-abl', 'borrowing-base-certificate'],
-    relatedSolutions: ['invoice-factoring', 'asset-based-lending'],
+    term: "Advance Rate",
+    slug: "advance-rate",
+    topics: ["Collateral and Borrowing Base", "Term Sheets and Fees"],
+    shortDefinition: "The advance rate is the percentage of an asset's value that a lender will advance against, for example 80% on [[accounts-receivable|AR]] or 50% on inventory at cost.",
+    fullExplanation: "The advance rate is how much of the asset's value the lender is willing to put cash against, with the rest held back as reserve. On AR you'll typically see 75%–95%. On inventory at cost it's usually 50% to 75%, and on equipment at liquidation value it's 70% to 85%. Medical AR runs lower, around 65% to 70%, because insurance often pays 50 cents on the dollar. The advance rate plus the [[holdback-reserve|holdback]] equals 100%. The holdback is the lender's cushion for ineligible invoices, dilution (credits and short payments), and the time it takes your customer to actually pay.",
+    example: "On a $1MM invoice at an 80% advance rate, you get $800,000 within 24–48 hours. The other $200,000 sits in reserve and comes back to you, less fees, when the customer pays.",
+    relatedSolutions: ["invoice-factoring", "asset-based-lending"],
   },
   {
-    term: 'Recourse vs Non-Recourse Factoring',
-    slug: 'recourse-vs-non-recourse-factoring',
-    category: 'Process & Documents',
-    shortDefinition:
-      "Recourse factoring means you're on the hook if the customer doesn't pay; non-recourse means the factor absorbs the credit loss.",
-    fullExplanation:
-      "Recourse and non-recourse describe who eats the loss when a customer goes bad. With recourse factoring, if the customer doesn't pay within a defined window, usually 90 days, the factor charges the invoice back to you and you owe them the advance. With non-recourse factoring, the factor takes the credit risk on approved customers and absorbs the loss if the customer becomes insolvent. Non-recourse sounds better, but in practice it costs more, the credit approval on your customers is stricter, and the protection usually only kicks in for actual insolvency, not slow pay or disputed invoices. Most facilities are recourse with credit insurance layered in for the riskier customers.",
-    relatedTerms: ['invoice-factoring', 'advance-rate', 'holdback-reserve'],
-    relatedSolutions: ['invoice-factoring'],
+    term: "Factor Rate",
+    slug: "factor-rate",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A factor rate is a multiplier (for example, 1.35) applied to the principal of an [[merchant-cash-advance-mca|MCA]] or short-term advance, and it's not an interest rate or directly comparable to APR.",
+    fullExplanation: "Factor rates are the most misleading number in business financing because they hide what the money actually costs. A 1.35 factor rate on a $100K advance means you'll pay back $135K, but it doesn't tell you over how long. Pay it back in 6 months and the true APR is enormous. Pay it back in 18 months and it's more reasonable. That's why the only honest way to compare a factor rate product against a Prime-plus-spread product is to convert both into true APR. Also, 'factor rate' (MCA pricing) is a totally different thing from '[[invoice-factoring|factoring]] fee' (the cost of invoice factoring), even though the names are confusingly similar.",
+    example: "Say you take a $100K advance at a 1.35 factor rate and pay it back over 9 months. The true APR is roughly 80%, not the 35% the headline number suggests.",
   },
   {
-    term: 'Borrowing Base Certificate',
-    slug: 'borrowing-base-certificate',
-    category: 'Process & Documents',
-    shortDefinition:
-      'A report a borrower submits, weekly or monthly, showing the current eligible AR, inventory, and other collateral against which an ABL line can be drawn.',
-    fullExplanation:
-      "On an asset-based line, the borrowing base certificate is how the lender knows what you can borrow against today. You report your current AR, your inventory at cost, sometimes your equipment values, and you apply the negotiated advance rates to each category. Out comes a number: 'this is the line you have available right now.' Eligibility rules matter: invoices over 90 days past due drop out, concentration limits on any one customer kick in, intercompany sales are excluded. The certificate gets submitted weekly or monthly depending on the deal, and it's the primary mechanism the lender uses to control risk between full field exams.",
-    relatedTerms: ['asset-based-lending-abl', 'advance-rate', 'revolving-line-of-credit'],
-    relatedSolutions: ['asset-based-lending'],
+    term: "Holdback / Reserve",
+    slug: "holdback-reserve",
+    topics: ["Term Sheets and Fees", "Collateral and Borrowing Base"],
+    shortDefinition: "A holdback, or reserve, is the portion of an invoice or asset value that a lender keeps as a buffer until the underlying [[accounts-receivable|receivable]] is collected.",
+    fullExplanation: "When a factor advances 80% on your invoice, the other 20% doesn't disappear. It sits in reserve. That 20% protects the lender if your customer short-pays, disputes, or pays late. Once your customer actually pays the invoice, the lender takes its fee out of the reserve and sends the rest to you. The holdback is also what makes [[invoice-factoring|factoring]] self-correcting. If you have a lot of slow-pay or ineligible invoices, the reserve absorbs the hit rather than the lender chasing you for cash. The same concept shows up as [[retainage|retainage]] on construction and government contracts, just under a different name.",
+    relatedSolutions: ["invoice-factoring", "government-contracts"],
   },
   {
-    term: 'Confession of Judgment (COJ)',
-    slug: 'confession-of-judgment',
-    category: 'Process & Documents',
-    shortDefinition:
-      "A clause in some loan documents (most commonly aggressive MCAs) that lets the lender obtain a court judgment against the borrower without a trial.",
-    fullExplanation:
-      "A confession of judgment is a clause worth slowing down for if you see it in a term sheet. It's a legal document the borrower signs, often buried in MCA paperwork, that essentially pre-authorizes the lender to walk into court and get a judgment entered against the business, and sometimes the personal guarantor, without ever having to prove their case in front of a judge. New York has cracked down on COJs in recent years, but the practice still exists in other forms. If you see one in a term sheet, slow down. It's a signal you're in the wrong neighborhood of lender.",
-    relatedTerms: ['merchant-cash-advance-mca', 'personal-guarantee'],
+    term: "Lockbox / DACA Account",
+    slug: "lockbox-daca-account",
+    topics: ["Collateral and Borrowing Base", "Liens and UCCs"],
+    shortDefinition: "A lockbox or DACA account is a separate bank account, controlled by the lender, where your customers' payments are deposited before any cash flows back to you.",
+    fullExplanation: "When you set up a [[invoice-factoring|factoring]] or [[asset-based-lending-abl|asset-based]] line, the lender sets up what's called a lockbox, a different bank account that your customer payments go to. You notify your customers that starting on a certain date, they should send payments to this new account. The payments come in, they immediately pay down the line, and your availability goes back up, almost like water in a cup. A DACA (Deposit Account Control Agreement) is the same idea with a twist: the account stays in your name, but the lender has the legal right to come in and sweep it. Medical factoring uses DACAs because insurance companies typically won't assign payment to a third party, so the account has to stay in the provider's name.",
+    relatedSolutions: ["invoice-factoring", "asset-based-lending"],
   },
   {
-    term: 'Senior Lien vs Subordinate Lien',
-    slug: 'senior-lien-vs-subordinate-lien',
-    category: 'Process & Documents',
-    shortDefinition:
-      'A senior lien is the first claim on a piece of collateral; a subordinate lien sits behind the senior in line for repayment.',
-    fullExplanation:
-      "Lien priority is just the pecking order. Whoever filed their UCC first usually has senior position on that collateral. They get paid first if things go bad. Anyone who comes in after that is subordinate, and they have to either accept that subordinate spot or work out an inter-creditor agreement with the senior. This is why a factoring lender almost always requires senior position on AR, and why a sub-debt lender willingly takes second position behind the senior asset-based line. Knowing the lien stack is how you figure out whether a new piece of capital can actually be added on top of what you already have, or whether the whole structure needs to be refinanced.",
-    relatedTerms: ['ucc-1-filing', 'subordinated-debt-mezzanine', 'layered-capital'],
-    relatedSolutions: ['asset-based-lending', 'unsecured-debt'],
-  },
-
-  // ============================================================================
-  // INDUSTRY-SPECIFIC
-  // ============================================================================
-  {
-    term: 'Retainage',
-    slug: 'retainage',
-    category: 'Industry-Specific',
-    shortDefinition:
-      'A portion of a contract payment, often 5% to 10%, held back by the customer until the project is complete and accepted.',
-    fullExplanation:
-      "Retainage is standard practice in construction and a lot of government contracting. The customer pays you on each progress invoice but holds back a slice, usually 5% to 10%, as a cushion to make sure the job gets finished correctly. That holdback can sit out there for months after substantial completion, and it's a real working capital drag. Some factoring and government-contract financing facilities are structured specifically to advance against retainage balances, or at least to not penalize you for them sitting on the AR aging report longer than a normal invoice would.",
-    relatedTerms: ['holdback-reserve', 'invoice-factoring', 'accounts-receivable'],
-    relatedSolutions: ['government-contracts', 'invoice-factoring'],
+    term: "Recourse vs Non-Recourse Factoring",
+    slug: "recourse-vs-non-recourse-factoring",
+    topics: ["Term Sheets and Fees", "Loan Types and Structures"],
+    shortDefinition: "Recourse [[invoice-factoring|factoring]] means you're on the hook if your customer doesn't pay, while non-recourse means the factor absorbs the credit loss.",
+    fullExplanation: "Recourse and non-recourse describe who eats the loss when a customer goes bad. With recourse factoring, if your customer doesn't pay within a set window, usually 90 days, the factor charges the invoice back to you and you owe them the advance. With non-recourse, the factor takes the credit risk on approved customers and absorbs the loss if one becomes insolvent. Non-recourse sounds better, but in practice it costs more and the credit approval on your customers is stricter. The protection usually only kicks in for actual insolvency, not slow pay or disputed invoices. Most facilities are recourse, with credit insurance added for the riskier customers.",
+    relatedSolutions: ["invoice-factoring"],
   },
   {
-    term: 'Net-30 / Net-60 / Net-90 Terms',
-    slug: 'net-30-net-60-net-90',
-    category: 'Industry-Specific',
-    shortDefinition:
-      'Standard B2B payment terms specifying that an invoice is due 30, 60, or 90 days after the invoice date.',
-    fullExplanation:
-      "Net-30, net-60, net-90 are the payment terms you negotiate with your customers: the contractual promise that the invoice will be paid by a certain number of days after the invoice date. Big-company AP departments love net-60 and net-90 because it improves their working capital position. Yours, of course, gets worse. Every additional 30 days of terms means another month of revenue floating out there as receivables, which is the entire reason factoring and ABL exist as products. Knowing your weighted-average customer terms is the first step in deciding whether you have a working capital problem or a working capital opportunity.",
-    relatedTerms: ['days-sales-outstanding', 'accounts-receivable', 'invoice-factoring'],
-    relatedSolutions: ['invoice-factoring'],
-  },
-
-  // ============================================================================
-  // SERVE FUNDING FRAMEWORK
-  // ============================================================================
-  {
-    term: 'Channel-Neutral Advisor',
-    slug: 'channel-neutral-advisor',
-    category: 'Serve Funding Framework',
-    shortDefinition:
-      "A financing advisor who isn't tied to any single lender or product type, free to recommend whichever structure actually fits the client best.",
-    fullExplanation:
-      "Channel-neutral, product-neutral advisory is what Serve Funding actually does, meaning we're not just trying to do AR financing or inventory financing or equipment leasing. We do it all, so when we meet a client, any way we can structure a solution, we have multiple ways to get it done. The opposite of channel-neutral is a captive broker who only works with one or two lenders and is going to push whatever product those lenders pay them on, whether or not it's the right fit. The point of being channel-neutral is to let the client's situation drive the structure, not the other way around.",
-    relatedTerms: ['layered-capital'],
+    term: "Borrowing Base Certificate",
+    slug: "borrowing-base-certificate",
+    topics: ["Collateral and Borrowing Base", "Process and Documents"],
+    shortDefinition: "A borrowing base certificate is a weekly or monthly report you submit showing the current eligible [[accounts-receivable|AR]], inventory, and other collateral your [[asset-based-lending-abl|ABL]] line can be drawn against.",
+    fullExplanation: "On an asset-based line, the borrowing base certificate is how the lender knows what you can borrow against today. You report your current AR, your inventory at cost, sometimes your equipment values, and apply the agreed [[advance-rate|advance rates]] to each category. Out comes a number: 'this is the line you have available right now.' Eligibility rules matter. Invoices over 90 days past due drop out, limits on how much can come from any one customer kick in, and sales between your own companies are excluded. The certificate goes in weekly or monthly depending on the deal, and it's the main way the lender controls risk between full field exams (on-site reviews of your books).",
+    relatedSolutions: ["asset-based-lending"],
   },
   {
-    term: 'Layered Capital',
-    slug: 'layered-capital',
-    category: 'Serve Funding Framework',
-    shortDefinition:
-      'A financing strategy that stacks multiple complementary products (senior, subordinate, secured, unsecured) to assemble more capital than any single product could provide.',
-    fullExplanation:
-      "Most growing businesses don't have a single-product solution. They have a layered one. A senior asset-based line on the AR, a subordinate inventory piece, an unsecured term loan stacked on top, maybe a sale-leaseback pulling cash out of equipment. Each layer does something a different layer can't, and together they assemble more capital than any one lender would write on its own. The biggest layered structures are almost always multi-prong: PO plus AR, factoring plus a subordinate revenue-based line, real-estate cash-out plus a working capital revolver. The point isn't to be clever; it's that a layered stack usually delivers more capital at a better blended cost than trying to force a single lender to solve the whole problem.",
-    relatedTerms: [
-      'subordinated-debt-mezzanine',
-      'senior-lien-vs-subordinate-lien',
-      'po-funding',
-      'channel-neutral-advisor',
-      'cash-out-refinance',
-    ],
-    relatedSolutions: ['unsecured-debt', 'asset-based-lending', 'purchase-order-funding'],
+    term: "Confession of Judgment (COJ)",
+    slug: "confession-of-judgment",
+    topics: ["Liens and UCCs", "Term Sheets and Fees"],
+    shortDefinition: "A confession of judgment is a clause in some loan documents (most commonly aggressive [[merchant-cash-advance-mca|MCAs]]) that lets the lender get a court judgment against you without a trial.",
+    fullExplanation: "If you see a confession of judgment in a term sheet, it's worth slowing down. It's a legal document the borrower signs, often buried in MCA paperwork, that gives the lender permission in advance to walk into court and get a judgment entered against the business, and sometimes the personal guarantor, without ever having to prove their case in front of a judge. New York has cracked down on COJs in recent years, but the practice still exists in other forms. If one shows up, slow down. It's a signal you're in the wrong neighborhood of lender.",
+  },
+  {
+    term: "Senior Lien vs Subordinate Lien",
+    slug: "senior-lien-vs-subordinate-lien",
+    topics: ["Liens and UCCs"],
+    shortDefinition: "A senior lien is the first claim on a piece of collateral, while a subordinate lien sits behind the senior in line for repayment.",
+    fullExplanation: "Lien priority is just the pecking order. Whoever filed their UCC first usually has senior position on that collateral, so they get paid first if things go bad. Anyone who comes in after is subordinate. They either accept that spot or work out an inter-creditor agreement (a written deal between the two lenders) with the senior. That's why a [[invoice-factoring|factoring]] lender almost always requires senior position on [[accounts-receivable|AR]], and why a [[subordinated-debt-mezzanine|sub-debt]] lender is willing to take second position behind the senior [[asset-based-lending-abl|asset-based]] line. Knowing your lien stack is how you figure out whether new capital can be added on top of what you already have, or whether the whole structure needs to be refinanced.",
+    relatedSolutions: ["asset-based-lending", "unsecured-debt"],
+  },
+  {
+    term: "Retainage",
+    slug: "retainage",
+    topics: ["Industry and Trade Terms"],
+    shortDefinition: "Retainage is a portion of a contract payment, often 5% to 10%, that the customer holds back until the project is complete and accepted.",
+    fullExplanation: "Retainage is standard practice in construction and a lot of government contracting. Your customer pays you on each progress invoice but holds back a slice, usually 5% to 10%, as a cushion to make sure the job gets finished correctly. That money can sit out there for months after substantial completion, and it's a real drag on [[working-capital|working capital]]. Some [[invoice-factoring|factoring]] and government contract financing facilities are built to advance against retainage balances, or at least to not penalize you for having them sit on your [[accounts-receivable|AR]] aging report longer than a normal invoice would.",
+    relatedSolutions: ["government-contracts", "invoice-factoring"],
+  },
+  {
+    term: "Net-30 / Net-60 / Net-90 Terms",
+    slug: "net-30-net-60-net-90",
+    topics: ["Industry and Trade Terms", "Financial Statements and Ratios"],
+    shortDefinition: "Net-30, net-60, and net-90 terms are standard B2B payment terms that make an invoice due 30, 60, or 90 days after the invoice date.",
+    fullExplanation: "Net-30, net-60 and net-90 are the payment terms you negotiate with your customers, the contractual promise that an invoice will be paid within a set number of days after the invoice date. Big company AP departments love net-60 and net-90 because it improves their [[working-capital|working capital]] position. Yours, of course, gets worse. Every extra 30 days of terms means another month of revenue floating out there as [[accounts-receivable|receivables]], which is the whole reason [[invoice-factoring|factoring]] and [[asset-based-lending-abl|ABL]] exist. Knowing your weighted-average customer terms is the first step in deciding whether you have a working capital problem or a working capital opportunity.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Channel-Neutral Advisor",
+    slug: "channel-neutral-advisor",
+    topics: ["Lender Lingo"],
+    shortDefinition: "A channel-neutral advisor is a financing advisor who isn't tied to any single lender or product type and is free to recommend whichever structure actually fits you best.",
+    fullExplanation: "Channel-neutral, product-neutral advice is what Serve Funding actually does. We're not just trying to do [[accounts-receivable|AR]] financing or inventory financing or equipment leasing. We do it all, so when we meet a client, we have multiple ways to structure a solution and get it done. The opposite is a captive broker who only works with one or two lenders and is going to push whatever product those lenders pay them on, whether or not it's the right fit. The point of being channel-neutral is to let your situation drive the structure, not the other way around.",
+  },
+  {
+    term: "Layered Capital",
+    slug: "layered-capital",
+    topics: ["Loan Types and Structures", "Lender Lingo"],
+    shortDefinition: "Layered capital is a financing strategy that stacks complementary products (senior, subordinate, secured, unsecured) to put together more capital than any single product could provide.",
+    fullExplanation: "Most growing businesses don't have a single-product solution. They have a layered one: a senior [[asset-based-lending-abl|asset-based]] line on the [[accounts-receivable|AR]], a subordinate inventory piece, an unsecured [[term-loan|term loan]] on top, maybe a [[sale-leaseback|sale-leaseback]] pulling cash out of equipment. Each layer does something the others can't, and together they raise more than any one lender would write on its own. The biggest layered structures almost always have multiple prongs, like PO plus AR, [[invoice-factoring|factoring]] plus a subordinate [[revenue-based-financing|revenue-based]] line, or a real estate cash-out plus a [[working-capital|working capital]] revolver. The point isn't to be clever. A layered stack usually gets you more capital at a better blended cost than forcing a single lender to solve the whole problem.",
+    relatedSolutions: ["unsecured-debt", "asset-based-lending", "purchase-order-funding"],
+  },
+  {
+    term: "Junior Lien (Second Position)",
+    slug: "junior-lien",
+    topics: ["Liens and UCCs", "Loan Types and Structures"],
+    shortDefinition: "A lender's claim on an asset that stands in line behind another lender's earlier claim on that same asset.",
+    fullExplanation: "A [[lien-and-lien-position|lien]] is a lender's legal claim on something you own, and junior just means someone else got there first. Say your bank or your SBA lender already has a claim on your assets. A second lender can sometimes come in behind them. If things go wrong and the asset gets sold, the first lender is paid before the second one sees a dollar. That extra risk is why junior money usually costs more and comes in smaller amounts. The first lender often has a say too, sometimes through a [[subordination-agreement|subordination agreement]]. It can get you capital without replacing a loan you like, but check your existing loan documents before you sign anything.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Unsecured Business Line of Credit",
+    slug: "unsecured-business-line-of-credit",
+    topics: ["Loan Types and Structures", "Collateral and Borrowing Base"],
+    shortDefinition: "A credit line you can draw on and repay as needed, without pledging a specific asset such as a building, equipment or receivables.",
+    fullExplanation: "It works like other [[revolving-line-of-credit|revolving lines]]: you take what you need, pay it back, and it's available again. Unsecured means you aren't handing the lender a particular piece of [[collateral|collateral]]. It does not mean nothing is on the hook. Many lenders still ask for a [[personal-guarantee|personal guarantee]], and some file a [[blanket-lien|blanket lien]] over the business assets anyway, so read the documents instead of trusting the label. Because the lender has less to fall back on, it leans harder on your revenue, cash flow and credit. Limits tend to be smaller and pricing higher than on a secured line. You trade cost and size for keeping your assets from being tied to it by name.",
+    relatedSolutions: ["unsecured-debt"],
+  },
+  {
+    term: "MCA Stacking",
+    slug: "mca-stacking",
+    topics: ["Lender Lingo", "Loan Types and Structures"],
+    shortDefinition: "Taking a new merchant cash advance while one or more earlier advances are still being paid back, so the payments pile on top of each other.",
+    fullExplanation: "A [[merchant-cash-advance-mca|merchant cash advance]] takes its payment out of your account daily or weekly. Stacking is when you add another one before the first is paid off, often to cover the cash the first one is draining. Then a third. Each has its own payment, and they all come out of the same revenue. It's like bailing a boat by drilling another hole in it. Many advance contracts prohibit stacking, so it can also put you in default. If you're already there, look at the total coming out each week (your [[debt-service|debt payments]]) against what's coming in, and deal with it before the next advance looks like the answer.",
+    relatedSolutions: ["debt-refinance"],
+  },
+  {
+    term: "MCA Position (1st, 2nd, 3rd)",
+    slug: "mca-position",
+    topics: ["Lender Lingo", "Liens and UCCs"],
+    shortDefinition: "Where a particular merchant cash advance sits in line among the advances a business is currently repaying.",
+    fullExplanation: "If you have one [[merchant-cash-advance-mca|advance]] open, that funder is in first position. Take another while the first is still open and the new one is second position, the next is third, and so on. Funders care because each spot further back means more payments already coming out of your account ahead of them, and a weaker claim if you stop paying. So later positions usually cost more and offer less, and plenty of funders won't go past a certain spot. That's why you'll be asked what you already have open. Answer honestly, since your bank statements will show it. Adding positions is called [[mca-stacking|stacking]].",
+    example: "You have an advance from last spring and another from summer, both still being repaid. A new funder looking at you would be in third position.",
+    relatedSolutions: ["debt-refinance"],
+  },
+  {
+    term: "Subordination Agreement",
+    slug: "subordination-agreement",
+    topics: ["Liens and UCCs", "Process and Documents"],
+    shortDefinition: "A signed agreement in which one lender agrees that its claim, on some or all of your assets, ranks behind another lender's claim.",
+    fullExplanation: "[[lien-and-lien-position|Lien]] order usually follows who filed first. A subordination agreement changes that order on purpose. Say your existing lender has a claim on everything, and a new lender wants to lend against your [[accounts-receivable|receivables]] but only if it's first in line on them. The existing lender has to agree to step back on that piece. They don't have to, and many will only do it if they're still comfortably covered by other assets. It takes time, and lawyers are often involved. If you're counting on a second financing, ask early whether your current lender will sign, because a no can stop the deal or force you to pay that lender off.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "APR (Annual Percentage Rate)",
+    slug: "apr",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "The yearly cost of borrowing, including interest and certain fees, expressed as a percentage so different offers can be compared on one scale.",
+    fullExplanation: "Lenders quote price in different ways: an interest rate from a bank, a monthly fee from a factor, a [[factor-rate|factor rate]] on an advance. Those numbers aren't the same thing. APR puts them on a yearly basis, and it accounts for how fast you pay the money back. That part matters. The same dollar cost is far more expensive if you repay in six months than in two years, and more expensive again if payments start right away. To work it out you need the amount you actually receive, every payment and the dates. APR isn't the whole [[cost-of-capital|cost]] story. Sometimes a high rate for a short need costs fewer dollars than a cheaper loan you carry for years.",
+    example: "You receive $100,000 and repay $120,000 in twelve equal monthly payments. That looks like 20%, but because you're paying it down all year, the APR is roughly 35%.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Prepayment Discount (Interest Forgiveness)",
+    slug: "prepayment-discount",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A reduction in what you owe when you pay off financing early, by waiving some or all of the cost that hasn't yet been earned.",
+    fullExplanation: "With a lot of [[revenue-based-financing|revenue-based financing]], the total you repay is set on day one. Pay it off early and you may still owe the whole amount, which means you paid the full price for money you used for less time. A prepayment discount changes that. The lender forgives part of the remaining cost, sometimes all of it, if you pay off early. The terms vary a lot. Some only apply inside a set window, some shrink over time, and some require you to pay with your own cash instead of another lender's money. Get it in writing. It matters most if you expect to refinance with a [[term-loan|term loan]] or have cash coming. It's also different from a prepayment fee, which charges you for leaving early.",
+    example: "You take an advance with a $130,000 payback on $100,000. If the contract forgives unearned cost and you pay off early, you might owe far less than what's left of the $130,000.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Origination Fee",
+    slug: "origination-fee",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A one-time charge a lender makes for setting up your financing, usually a percentage of the amount and often taken out of the money you receive.",
+    fullExplanation: "You'll see it on many [[term-sheet|term sheets]], sometimes shortened to \"o-fee\". It pays for putting the deal together. The part that catches owners off guard is how it's collected. Often the lender subtracts it at closing, so you're approved for one number and a smaller one lands in your account, while you still repay based on the bigger one. That raises your real cost, especially on short financing, because you're spreading the fee over only a few months. When you compare offers, look at the fee next to the rate and work out the [[apr|APR]]. A low rate with a big fee can cost more than a higher rate with a small one.",
+    example: "A $200,000 loan with a 3% origination fee taken at closing puts $194,000 in your account. You still owe on $200,000.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Net Funded Amount and Total Payback",
+    slug: "net-funded-amount-and-total-payback",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "Net funded is the cash that actually reaches you after fees and payoffs. Total payback is everything you'll send back to the lender.",
+    fullExplanation: "The big number on the offer isn't usually the one that matters. Out of the headline amount, a lender may subtract an [[origination-fee|origination fee]], other closing charges and the balance on any financing being paid off. What's left is your net funded amount, the money you can really use. Then look at the other end: add up every payment you'll make until you're done. That's your total payback. Put those two side by side for each offer, along with how long you have and how big each payment is. Two offers with the same headline amount can look very different this way. The cheapest total isn't automatically best if its payments are more than your cash flow can carry.",
+    example: "An offer says $100,000 at a 1.30 [[factor-rate|factor rate]] with a $3,000 fee and a $40,000 balance to pay off. Your net funded is $57,000. Your total payback is $130,000.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Term Sheet",
+    slug: "term-sheet",
+    topics: ["Process and Documents", "Term Sheets and Fees"],
+    shortDefinition: "A lender's written summary of the main terms it's prepared to offer, issued before the final loan documents and usually not yet a binding commitment.",
+    fullExplanation: "This is where the conversation turns into numbers. A term sheet typically lays out the amount, price, fees, length, repayment schedule, [[collateral|collateral]] and any guarantee. Treat it as a serious proposal, not money in the bank. The lender often still has [[underwriting|underwriting]] to finish, and terms can change or the deal can fall through if something new turns up. Read the conditions as closely as the rate. Look for deposits you'd pay now, whether they're refundable, and whether signing stops you from talking to other lenders. Parts like those can bind you even when the rest doesn't. It's also the point where negotiating is easiest, because nothing is final yet.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Stips (Stipulations)",
+    slug: "stips",
+    topics: ["Process and Documents", "Lender Lingo"],
+    shortDefinition: "The items a lender requires you to provide or satisfy before it will release the money, such as documents, signatures or proof of something.",
+    fullExplanation: "You get an offer, you say yes, and then comes another list. Those are the stips, short for stipulations. It might be recent bank statements, a voided check, a [[debt-schedule|debt schedule]], proof of ownership, a payoff letter from another lender or an explanation of something on your account. It doesn't usually mean the deal is in trouble. The approval was conditional, and this is the last stretch of [[underwriting|underwriting]], checking that what it was told holds up. It can still change or cancel the offer if something doesn't match. The fastest way through is to send everything complete and readable, all at once, and say so plainly if an item doesn't exist. Slow stips are a common reason closings drag.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "MCA Consolidation (True-Term Loan)",
+    slug: "mca-consolidation",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "Replacing several merchant cash advances with one real term loan that pays them off and is usually repaid monthly over a longer period.",
+    fullExplanation: "The word consolidation gets used loosely, so ask what actually happens. In a true-term version, the new lender pays off your [[merchant-cash-advance-mca|advances]] and they're gone. You're left with one [[term-loan|term loan]] and one payment. That's different from a [[reverse-consolidation|reverse consolidation]], where the old advances stay open and a new funder sends you money to help make their payments. A monthly payment over a longer stretch can free up a lot of cash week to week. It isn't easy to qualify for, especially deep into [[mca-stacking|stacking]], and collateral may be required. You may also pay more in total dollars over the longer term, so compare the payoff figures as well as the payment.",
+    relatedSolutions: ["debt-refinance"],
+  },
+  {
+    term: "Non-Bank Lender",
+    slug: "non-bank-lender",
+    topics: ["Lender Lingo", "Loan Types and Structures"],
+    shortDefinition: "A company that lends or advances money to businesses but isn't a bank and doesn't take deposits.",
+    fullExplanation: "This covers a wide group: finance companies, factors, [[asset-based-lending-abl|asset-based lenders]], private credit funds and revenue-based funders. Banks lend out depositors' money under tight regulation, so they tend to want a history of profit and clean ratios. Non-bank lenders use other capital and can look at things differently. One might care mostly about your [[accounts-receivable|receivables]], another about your equipment or monthly sales. That's why a business a bank turned down can still get financed. The tradeoff is price. Non-bank money usually costs more, and terms differ a lot from one lender to the next. For many owners it's a stretch of road on the way back to a bank, not the destination.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Eligible and Ineligible Receivables",
+    slug: "eligible-and-ineligible-receivables",
+    topics: ["Collateral and Borrowing Base"],
+    shortDefinition: "Eligible receivables are the invoices a lender will lend against. Ineligible ones are left out because the lender sees them as harder to collect.",
+    fullExplanation: "Your total [[accounts-receivable|receivables]] and the number a lender works from are usually different. Common reasons to knock an invoice out: it's too far past due, too much of your book sits with one customer ([[customer-concentration|customer concentration]]), the customer is a related company or overseas, or they also sell to you and could net the two against each other. Billing for work not yet finished is often excluded too. The [[advance-rate|advance rate]] then applies only to what survives, and that shows up on your [[borrowing-base-certificate|borrowing base certificate]]. Each lender draws the lines differently, so ask for the rules before you count on a number. Chasing old invoices can directly raise what you can borrow.",
+    example: "You have $500,000 in invoices. $100,000 is ineligible. At an 80% advance rate, you can borrow against the remaining $400,000, which is $320,000, not $400,000.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Collateral",
+    slug: "collateral",
+    topics: ["Collateral and Borrowing Base", "Liens and UCCs"],
+    shortDefinition: "Property or assets you pledge to a lender, which it can take and sell if you don't repay.",
+    fullExplanation: "Collateral is the lender's backup plan. It can be real estate, equipment, inventory, [[accounts-receivable|receivables]], cash or other assets, sometimes including personal ones. The lender doesn't give full credit for what you think something is worth. It discounts based on how quickly and reliably it could turn the thing into cash, so a clean invoice usually counts for more than a specialized machine. The claim itself is called a [[lien-and-lien-position|lien]]. More good collateral can mean a bigger amount or a better price, but it also puts more of what you own at risk. Before you offer something up, decide what you're willing to lose and what stays off the table.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Lien and Lien Position",
+    slug: "lien-and-lien-position",
+    topics: ["Liens and UCCs", "Collateral and Borrowing Base"],
+    shortDefinition: "A lien is a lender's legal claim on your property until you repay. Lien position is that claim's place in line against other claims.",
+    fullExplanation: "Think of a car loan: you drive the car, but the lender has a claim on it until it's paid. Businesses work the same way. A lien can cover one item or nearly everything, which is a [[blanket-lien|blanket lien]]. On business assets, lenders usually put the world on notice with a [[ucc-1-filing|UCC-1 filing]]. Position is about order. First position gets paid first if the assets are sold, second gets what's left, and it's usually set by who filed first. That order affects whether another lender will come in at all. Old liens from loans you've already paid can still be sitting there, so have them released before you go looking for money.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Negative Days (NSF and Overdraft)",
+    slug: "negative-days",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "Days when your business bank account ends below zero, often alongside bounced payments (NSF) or overdrafts the bank covered for a fee.",
+    fullExplanation: "NSF stands for non-sufficient funds: a payment hit and the money wasn't there, so it bounced. An overdraft is when the bank pays it anyway and your balance goes negative. Lenders doing [[bank-statement-underwriting|bank-statement underwriting]] count these because they show how tight your cash really runs, whatever the sales figures say. A few may be explainable. A pattern can get you declined or priced higher, since a new [[debt-service|loan payment]] would have even less room. If you have them, write a short, honest explanation: what happened, whether it's fixed and what changed. A late customer payment reads very differently from a business that's short every week.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Trailing Twelve Months (TTM, T-12)",
+    slug: "trailing-twelve-months",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "The most recent twelve months of results added together, ending with the latest completed month, no matter where your fiscal year starts or stops.",
+    fullExplanation: "Your last tax return can be old news. Trailing twelve months shows what the business has done lately. Each month you add the newest one and drop the oldest, so the window keeps rolling. Lenders use it to size a deal: some [[revenue-based-financing|revenue-based]] funders work from trailing revenue, and real estate lenders ask for a T-12 to see a property's actual income and expenses, not a [[pro-forma|pro forma]] projection. It includes a full cycle of busy and slow seasons. It helps you if you've been growing and hurts if you've had a recent slide. Keep your monthly books current, because you can't produce this cleanly if they're months behind.",
+    example: "It's early July. Your trailing twelve months run from last July 1 through this June 30.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "13-Week Cash Flow Forecast",
+    slug: "13-week-cash-flow-forecast",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "A week-by-week projection of the cash coming into and going out of your business over roughly the next quarter.",
+    fullExplanation: "It isn't a profit forecast. It's about when money actually moves. You start with what's in the bank, then for each week list the collections you expect and what you have to pay: payroll, rent, vendors, taxes, loan payments. Each week's ending balance becomes the next week's starting point. The low spots show up before you hit them. A [[bridge-loan|bridge]] lender often asks for one because it wants to see, in numbers, how much you need, why, and what pays it back. A good story doesn't do that. Be realistic about when customers really pay (your [[days-sales-outstanding|DSO]] is a good check), and update it weekly against what happened. Optimistic guesses get noticed, and they hurt you most.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Loan-to-Value (LTV)",
+    slug: "loan-to-value",
+    topics: ["Financial Statements and Ratios", "Collateral and Borrowing Base"],
+    shortDefinition: "The loan amount divided by the value of the asset securing it, shown as a percentage.",
+    fullExplanation: "LTV tells a lender how much cushion its [[collateral|collateral]] gives it. If the asset is worth a lot more than the loan, the lender can take a loss in value and still get paid back. Each lender sets a maximum, and it depends heavily on the asset. Something easy to sell with steady income usually gets a higher limit than raw land or a special-purpose building. The value is normally the lender's, often from an appraisal, not your asking price or what you've put into it. Any existing [[lien-and-lien-position|lien]] on the property usually has to be paid off from the new loan, or be counted alongside it. Borrowing at a higher LTV gets you more cash today and leaves you less room if values drop.",
+    example: "A property appraises at $1,000,000 and the lender goes to 60% LTV. The most it will lend is $600,000. If you still owe $400,000, that gets paid off first.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Data Room",
+    slug: "data-room",
+    topics: ["Process and Documents"],
+    shortDefinition: "A secure online folder holding the documents a lender needs to review your business and your request.",
+    fullExplanation: "Instead of emailing files back and forth to each lender, you put them in one organized place and control who can see it. It usually holds financial statements, tax returns, bank statements, [[accounts-receivable|receivable]] and payable agings, a [[debt-schedule|debt schedule]], legal documents and a short summary of the business and what you're asking for. A clean data room means lenders can start work sooner and ask fewer repeat questions. It also shows you run a tight ship. It takes real effort to build, and it goes stale, so refresh the monthly numbers while the search is open. Include the problems with an explanation. A lender that finds one on its own will trust the rest less.",
+  },
+  {
+    term: "Underwriting",
+    slug: "underwriting",
+    topics: ["Lender Lingo", "Process and Documents"],
+    shortDefinition: "The lender's process of examining your business and deciding whether to lend, how much and on what terms.",
+    fullExplanation: "The person you talk to first often isn't the one who decides. Behind them is an underwriter or a risk team whose job is to look for what could go wrong. They check your financials, bank activity, credit, existing debt, [[collateral|collateral]] and sometimes your customers. That's why a deal can sound great on a call and still come back as a no. Each lender weighs things differently, based on its [[credit-box|credit box]]. You can't control the decision, but you can help it: send complete information quickly and explain the weak spots before they're found. A decline from one lender doesn't mean every lender will see it that way.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Credit Box",
+    slug: "credit-box",
+    topics: ["Lender Lingo"],
+    shortDefinition: "The set of rules a lender uses to decide which deals it will consider, such as industry, size, time in business, credit and collateral.",
+    fullExplanation: "Every lender has one, whether it's written down or not. Inside the box, they'll look at you. Outside it, the answer is usually no, even if your business is perfectly sound. One lender won't touch your industry, another has a minimum size you haven't reached, a third only lends against [[accounts-receivable|receivables]]. The box also moves: lenders tighten or loosen with their own losses, funding and the economy. So a no often tells you more about the fit than about your company. Ask why [[underwriting|underwriting]] declined you. Sometimes the fix is a different lender, and sometimes it's something in your numbers that needs time before anyone will say yes.",
+  },
+  {
+    term: "Bankable",
+    slug: "bankable",
+    topics: ["Lender Lingo"],
+    shortDefinition: "A business that currently meets a bank's standards to borrow, usually based on steady profits, sound financial statements, manageable debt and enough history.",
+    fullExplanation: "Bankable is shorthand for whether a bank is likely to say yes to you today. Banks usually want to see that you make money, that your books are clean, and that there is enough cash flow to cover the new payment, which they often measure with [[dscr|DSCR]]. Not being bankable doesn't mean you have a bad business. Fast growth, a rough year or a young company can all put you outside a bank's [[credit-box|credit box]]. Then you're usually looking at a [[non-bank-lender|non-bank lender]], which is often more flexible and more expensive. For many owners the goal is to use that money to get to bankable.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Story Credit",
+    slug: "story-credit",
+    topics: ["Lender Lingo"],
+    shortDefinition: "A deal that a lender can only approve by understanding and believing the explanation behind it, because the numbers or assets don't make the case alone.",
+    fullExplanation: "Some deals work on paper. You hand over the financials and they speak for themselves. A story credit is different: something looks off, and the lender has to hear why. Maybe you lost money last year on a one-time problem, or a big new contract hasn't shown up in your revenue yet. The lender is betting on your explanation of what happened and what comes next. That means your story needs proof behind it, such as signed contracts, recent results or a realistic [[13-week-cash-flow-forecast|cash flow forecast]]. This kind of deal falls outside many lenders' [[credit-box|credit box]], and the ones that do usually charge more for the added risk.",
+    relatedSolutions: ["unsecured-debt"],
+  },
+  {
+    term: "Facility",
+    slug: "facility",
+    topics: ["Lender Lingo", "Loan Types and Structures"],
+    shortDefinition: "The whole financing arrangement a lender sets up for you, such as a line of credit or a loan, including its limit and terms.",
+    fullExplanation: "When a lender says \"your facility,\" they just mean the deal you have with them. It can be a [[revolving-line-of-credit|line of credit]], a [[term-loan|term loan]], a factoring arrangement or a mix. The word covers the maximum amount available, how you draw it, how you pay it back, the fees and the rules you agreed to. The size of the facility is not always what you can use today. On a line tied to your receivables, you might have a large limit but only be able to borrow against the invoices that qualify. So when you compare offers, ask how much you could actually get on day one.",
+    example: "Say you have a $1,000,000 facility and your qualifying invoices only support $600,000 right now. You can borrow $600,000, and the rest opens up if your qualifying invoices grow.",
+  },
+  {
+    term: "Spot Factoring",
+    slug: "spot-factoring",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "Selling a single invoice, or a few chosen ones, to a factor on a one-off basis instead of committing to an ongoing factoring arrangement.",
+    fullExplanation: "With regular [[invoice-factoring|factoring]], you often agree to send a lot of your invoices to the factor over a set period. Spot factoring lets you pick one, sell it, and walk away. You get most of the money up front, the factor collects from your customer, and you receive the rest minus the fee once they pay. It can work as a short bridge when one large invoice is tying up your cash and you don't want a long commitment. The tradeoff is price. The fee is often higher than on an ongoing arrangement, fewer factors offer it, and they tend to be picky about which [[account-debtor|customer owes the invoice]].",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Notification and Non-Notification Factoring",
+    slug: "notification-and-non-notification-factoring",
+    topics: ["Loan Types and Structures", "Process and Documents"],
+    shortDefinition: "Two ways to set up factoring: with notification, your customers are told to pay the factor; with non-notification, they generally aren't told a factor is involved.",
+    fullExplanation: "This answers the question most owners ask first: will my customers know? In notification [[invoice-factoring|factoring]], your customer gets a notice saying the invoice has been assigned and where to send payment. It's common, and many larger companies have seen it plenty of times. In non-notification, the arrangement stays in the background. Payments usually go to an account or address the factor controls, often in your company's name. That privacy is harder to get. Lenders usually want a stronger business for it and may charge more, because they have less direct contact with the [[account-debtor|people who owe the money]]. Read the agreement, since some let the factor notify customers if things go wrong.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Account Debtor",
+    slug: "account-debtor",
+    topics: ["Lender Lingo", "Collateral and Borrowing Base"],
+    shortDefinition: "The customer who owes you money on an invoice.",
+    fullExplanation: "It's a fancy way of saying \"the company that has to pay the bill.\" If you ship goods to a business on credit, that business is the account debtor. The name matters when you borrow against your [[accounts-receivable|receivables]] or [[invoice-factoring|factor]] them, because the lender's repayment comes from your customer's check. So the lender looks hard at your customer: do they pay their bills, how long do they take, and do they dispute invoices? This can help you. A young company with thin financials may still get funded if its customers are strong. It can also hurt, because a slow or shaky customer may not count toward what you can borrow, however good your own business is.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Customer Concentration",
+    slug: "customer-concentration",
+    topics: ["Collateral and Borrowing Base", "Financial Statements and Ratios"],
+    shortDefinition: "How much of your sales or receivables depends on one customer or a small handful of them.",
+    fullExplanation: "In simple terms, say you only had one customer. If they stop paying, everything stops. That is the risk a lender is measuring. On a factoring or [[asset-based-lending-abl|asset-based line]], the lender often caps how much of your borrowing can rest on any single [[account-debtor|account debtor]]. Invoices above the cap become [[eligible-and-ineligible-receivables|ineligible]], so you can't borrow against that extra amount even though it's real money owed to you. Limits vary by lender, and many will go higher for a customer with very strong credit. Having a big anchor customer is often how a business grows. It just means you should ask about concentration limits before you sign.",
+    example: "Say you have $500,000 in receivables and one customer owes $300,000 of it. If your lender lets any one customer make up only $150,000 of the total it counts, the other $150,000 from that customer drops out of your borrowing.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Free and Clear",
+    slug: "free-and-clear",
+    topics: ["Collateral and Borrowing Base", "Liens and UCCs"],
+    shortDefinition: "An asset you own outright, with no loan balance or lien against it.",
+    fullExplanation: "If a piece of equipment or a building is free and clear, nobody else has a claim on it. That matters because an unpledged asset can usually be borrowed against, either with a new loan or a [[sale-leaseback|sale-leaseback]]. Paying off a loan doesn't always mean you're clear on paper. The old lender may still have a [[ucc-1-filing|filing]] or mortgage on record until it's released. Another lender may also hold a [[blanket-lien|blanket lien]] that covers the asset even though you never borrowed to buy it. A lender will check. And once you borrow against something you own outright, you're putting it at risk if you can't make the payments.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Field Examination",
+    slug: "field-examination",
+    topics: ["Collateral and Borrowing Base", "Process and Documents"],
+    shortDefinition: "A lender's hands-on review of your books and records to confirm that the assets you're borrowing against are real and accurately reported.",
+    fullExplanation: "If you're setting up an [[asset-based-lending-abl|asset-based line]], expect an examiner to go through your receivables, inventory, bank statements and accounting system, often on site. It's usually called a field exam. They trace invoices to shipments and payments, look for disputes or credits, and check that your [[borrowing-base-certificate|borrowing base]] reports match reality. It usually happens before closing and again from time to time while the line is open. You typically pay for it. The results can change how much you can borrow, so clean records help you. It can feel intrusive, but it's part of why an asset-based lender can often lend more against your assets than a lender relying on your profits alone.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Net Orderly Liquidation Value (NOLV)",
+    slug: "net-orderly-liquidation-value",
+    topics: ["Collateral and Borrowing Base"],
+    shortDefinition: "An appraiser's estimate of what your inventory or equipment would bring in an organized sale over a reasonable period, after subtracting the costs of selling it.",
+    fullExplanation: "This is not what you paid, and it's not what your balance sheet says. It answers a blunt question: if the lender had to sell this stuff without a panic fire sale, what would be left after the expenses? An [[asset-based-lending-abl|asset-based lender]] often sets the [[advance-rate|advance rate]] on inventory or equipment as a share of that number. Common goods with a ready resale market tend to hold value. Custom parts, half-finished products and specialized machines often come in much lower. That can surprise you, so ask early what the appraisal is likely to show. You usually pay for the appraisal, and on inventory it is often updated periodically.",
+    example: "Say your inventory cost $1,000,000 and an appraiser puts its NOLV at $600,000. If a lender advances 80% of NOLV, you could borrow up to $480,000 against it.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Cash Sweep and Cash Dominion",
+    slug: "cash-sweep-and-cash-dominion",
+    topics: ["Collateral and Borrowing Base"],
+    shortDefinition: "A cash sweep automatically moves money from your collection account to pay down your loan, and cash dominion is the lender's right to control that money.",
+    fullExplanation: "On many asset-based lines, your customers pay into an account the lender controls, often a [[lockbox-daca-account|lockbox]]. The money is then swept, which just means transferred, to pay down your line. You borrow again as you need it, as long as you have room. Sweeps are often daily, though the schedule depends on the agreement. Some lenders keep control all the time. Others only step in if something trips, such as availability running low or a broken [[covenants|covenant]]. The upside is that paying the balance down quickly can cut your interest. The tradeoff is that you no longer decide where each incoming dollar goes first.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Blanket Lien",
+    slug: "blanket-lien",
+    topics: ["Liens and UCCs"],
+    shortDefinition: "A lender's claim on all or nearly all of your business assets, not only on one specific item.",
+    fullExplanation: "Picture a blanket thrown over the whole company: receivables, inventory, equipment, cash and often whatever you acquire later. The lender usually puts it on record with a [[ucc-1-filing|UCC-1 filing]]. It's common with banks and many other lenders, and it can sit underneath a loan or line that was pitched as unsecured, so read the security section before you sign. If you default, the lender has rights to those assets. It also affects your next move. A new lender may not want to stand behind that [[lien-and-lien-position|lien]], so you might need the first one to release an asset or agree to a [[subordination-agreement|subordination]].",
+    relatedSolutions: ["unsecured-debt"],
+  },
+  {
+    term: "UCC Search",
+    slug: "ucc-search",
+    topics: ["Liens and UCCs", "Process and Documents"],
+    shortDefinition: "A lookup of public filing records to see which lenders or other parties have recorded claims against a business's assets.",
+    fullExplanation: "Before a lender gives you money, they usually want to know who got there first. A UCC search, run through the state's filing office or a search service, lists the [[ucc-1-filing|UCC-1 filings]] under your business name. You'll typically see the filing number, filing date, the debtor (that's you) and the secured party (who holds the claim). It's worth running one on yourself. Old filings from paid-off debts often sit there until someone files a [[ucc-3|termination]], and they can stall a new deal. A search doesn't tell you what you still owe, and it may not show every kind of claim, such as tax [[lien-and-lien-position|liens]] or mortgages recorded elsewhere.",
+  },
+  {
+    term: "UCC-3 (Amendment and Termination)",
+    slug: "ucc-3",
+    topics: ["Liens and UCCs"],
+    shortDefinition: "The form used to change, continue, assign or end an existing UCC-1 filing.",
+    fullExplanation: "If the [[ucc-1-filing|UCC-1]] is how a lender puts its claim on record, the UCC-3 is how that record gets updated. It can fix a name, add or release collateral, move the claim to another lender or keep it from expiring. The one you'll care about most is the termination, which shows the lender's filing is ended. When you pay off a debt, don't assume it happens on its own. Ask for the termination, and ask for it in the payoff letter before you send the money. Then run a [[ucc-search|UCC search]] to confirm it was filed. A leftover filing can hold up your next loan even when your balance is zero.",
+  },
+  {
+    term: "Intercreditor Agreement",
+    slug: "intercreditor-agreement",
+    topics: ["Liens and UCCs"],
+    shortDefinition: "A contract between two or more lenders that sets out who has first claim on which assets and what each can do if you get into trouble.",
+    fullExplanation: "When two lenders are lending to the same business, they need to agree on the pecking order before something goes wrong. The intercreditor agreement spells it out: who holds the [[senior-lien-vs-subordinate-lien|senior lien]], who gets paid first, and how long the junior lender has to wait before taking action. One lender might take first position on receivables while the other takes first on equipment. You usually sign or acknowledge it, and it can restrict payments you make to the junior lender. It often takes real negotiation and can slow down closing. A [[subordination-agreement|subordination agreement]] is a close cousin, focused on one lender stepping behind another.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Validity Guarantee",
+    slug: "validity-guarantee",
+    topics: ["Liens and UCCs", "Term Sheets and Fees"],
+    shortDefinition: "A limited personal promise that your invoices, collateral and reports are genuine, making you personally liable mainly for fraud or misrepresentation.",
+    fullExplanation: "It's narrower than a full [[personal-guarantee|personal guarantee]]. With a full one, you can owe the debt personally if the business can't pay. With a validity guarantee, you're mostly vouching that things are what you said they are: the work was done, the invoices are real, and money that belongs to the lender gets turned over. If your customer simply goes broke and you did nothing wrong, you're generally not on the hook under this promise. You'll see it most in [[invoice-factoring|factoring]] and [[asset-based-lending-abl|asset-based lending]]. The wording varies a lot, and some versions reach further than the name suggests, so have your attorney read exactly what triggers liability.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Amortization",
+    slug: "amortization",
+    topics: ["Term Sheets and Fees", "Loan Types and Structures"],
+    shortDefinition: "Paying off a loan over time through scheduled payments, with each payment covering interest and some of the principal.",
+    fullExplanation: "Think of the amortization period as how long it would take to pay the balance to zero at the scheduled payment. Early on, more of each payment goes to interest. Later, more goes to principal. A longer schedule gives you a smaller [[debt-service|payment]], and you usually pay more interest overall. The amortization period and the [[term-loan|loan's]] term aren't always the same. A loan might be figured as if you had many years but come due much sooner, leaving a large balloon payment you'll need to pay or refinance. So ask both questions: how long is the schedule, and when is the balance due?",
+    example: "Say your loan payments are calculated over 20 years, but the loan comes due in 5. You make the smaller 20-year payment for 5 years, then owe whatever balance is left all at once.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Interest-Only Payments",
+    slug: "interest-only-payments",
+    topics: ["Term Sheets and Fees", "Loan Types and Structures"],
+    shortDefinition: "Payments that cover only the interest charged on a loan, leaving the amount you borrowed unchanged.",
+    fullExplanation: "During an interest-only period, you're renting the money. Your payment is smaller because none of it goes toward the principal. You see this on many [[bridge-loan|bridge loans]] and lines of credit, and sometimes in the early months of a [[term-loan|term loan]] before [[amortization|amortization]] starts. It helps when cash is tight for a known stretch, for example while you're waiting on a sale or a refinance. The catch is that the full balance is still there at the end. You need a real plan for paying it off, and if that plan slips, you could be facing a large payment you can't make or paying for an extension.",
+    example: "Say you borrow $500,000 at 1% interest per month, interest only. You pay $5,000 a month, and after a year you still owe the full $500,000.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Basis Points",
+    slug: "basis-points",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A unit for measuring rates and fees, where one basis point equals one hundredth of a percentage point.",
+    fullExplanation: "So 100 basis points is 1%, and 50 basis points is half a percent. People in lending often say \"bips,\" which is how they pronounce the abbreviation bps. You'll hear it on interest rates, [[unused-line-fee|unused line fees]] and [[invoice-factoring|factoring]] fees. It's useful because it avoids confusion. If someone says a rate went up 1% from 10%, you could read that two ways, while 100 basis points clearly means 11%. The small-sounding number is what to watch. A fee of 50 basis points charged every few weeks adds up over time, so ask how often it's charged and on what amount, then work it out in dollars.",
+    example: "Say a factoring fee goes up by 50 basis points for every extra stretch an invoice stays unpaid. On a $100,000 invoice, each step costs you another $500.",
+    relatedSolutions: ["invoice-factoring"],
+  },
+  {
+    term: "Unused Line Fee",
+    slug: "unused-line-fee",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A charge some lenders apply to the portion of your credit line that you haven't borrowed.",
+    fullExplanation: "With a [[revolving-line-of-credit|line of credit]], you typically pay interest only on what you've drawn. The unused line fee is separate. The lender is holding money available for you and charges for keeping it there. It's usually a small rate, often quoted in [[basis-points|basis points]], applied to the average amount you didn't use. Not every lender charges one, and some use a minimum usage or minimum interest requirement instead. This is why a bigger line isn't automatically better. Extra room is nice when you're growing, but if you'll never draw it, you're paying for space you don't need. Size the [[facility|facility]] to what you expect to use.",
+    example: "Say you have a $1,000,000 line, you average $400,000 drawn, and the unused fee is 0.5% a year. You'd pay about $3,000 for the year on the $600,000 you didn't use.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Weekly and Daily ACH Repayment",
+    slug: "weekly-and-daily-ach-repayment",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A repayment setup where the lender automatically pulls a payment from your bank account every week or every business day.",
+    fullExplanation: "ACH is just the electronic system that moves money between bank accounts. Instead of one monthly payment, the lender takes smaller ones often. You'll see this with [[merchant-cash-advance-mca|merchant cash advances]] and much [[revenue-based-financing|revenue-based financing]]. The lender likes it because it spreads out the risk and shows trouble early. For you, the math matters less than the timing. If your customers pay in big lumps once or twice a month, steady withdrawals can drain the account between deposits. Check whether the amount is fixed or moves with your sales, and what happens if a pull bounces. Monthly payments are usually easier to manage when you can get them.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Blended Cost of Capital",
+    slug: "blended-cost-of-capital",
+    topics: ["Term Sheets and Fees", "Financial Statements and Ratios"],
+    shortDefinition: "The overall average cost of all your financing combined, weighted by how much money you have from each source.",
+    fullExplanation: "Most businesses don't borrow from just one place. You might have a cheaper loan for the bulk of what you need and a pricier piece on top. The blended number tells you what the whole stack costs together. That's why an expensive slice isn't always a bad idea. If it lets you keep or get a large amount of cheap money, your average can come out lower than one mid-priced loan for everything. This is the logic behind [[layered-capital|layered capital]]. Still, check the payments as well as the average. A short, expensive piece can strain your cash flow even when the blended [[cost-of-capital|cost]] looks good.",
+    example: "Say you borrow $800,000 at 10% and $200,000 at 25%. Your blended cost is about 13%, which beats borrowing the whole $1,000,000 at 16%.",
+  },
+  {
+    term: "Bank-Statement Underwriting",
+    slug: "bank-statement-underwriting",
+    topics: ["Financial Statements and Ratios", "Process and Documents"],
+    shortDefinition: "A way of deciding on financing that relies mainly on your recent business bank statements instead of full financial statements or hard collateral.",
+    fullExplanation: "Some lenders, especially in [[revenue-based-financing|revenue-based financing]], want to see what actually moves through your account. They look at monthly deposits, average balances, how steady the revenue is and what other lenders are already pulling out. [[negative-days|Negative days and bounced items]] hurt. So does a sharp drop in a recent month, because it can shrink your offer or get you turned down. Existing advances count against you too. It's usually faster and lighter on paperwork than bank-style [[underwriting|underwriting]]. The tradeoff is cost. This money is often expensive and repaid over a short period, so make sure your deposits can carry the payment in a slow month.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Personal Financial Statement (PFS)",
+    slug: "personal-financial-statement",
+    topics: ["Financial Statements and Ratios", "Process and Documents"],
+    shortDefinition: "A snapshot of what you personally own and owe on a given date, showing your net worth.",
+    fullExplanation: "A lender asks for this when you, the owner, are part of the [[underwriting|picture]], usually because you're giving a [[personal-guarantee|personal guarantee]]. You list your assets, such as cash, investments and real estate, then your debts, such as mortgages and credit cards. The difference is your net worth. Lenders also look at how much of it is liquid, meaning cash or something you could turn into cash quickly. A large net worth tied up in your house reads differently from money in the bank. Be accurate and don't leave debts out. You're usually signing that it's true, and a lender can check much of it.",
+  },
+  {
+    term: "Debt Schedule",
+    slug: "debt-schedule",
+    topics: ["Financial Statements and Ratios", "Process and Documents"],
+    shortDefinition: "A list of every debt your business owes, with the lender, balance, payment, rate or cost, maturity and collateral for each.",
+    fullExplanation: "It's your whole borrowing picture on one page. Include loans, lines, equipment notes, advances and anything owed to owners or family. Lenders ask for it to see what you're paying now, who has [[lien-and-lien-position|liens]] on what, and whether there's room for more. It's often the first thing needed for a refinance, because you can't decide what to replace until you can see it all. Build it from actual statements, not memory. Note any prepayment penalty or discount, since that changes what a payoff really costs. If something is missing and shows up later in a [[ucc-search|UCC search]] or bank statement, it hurts your credibility.",
+    relatedSolutions: ["debt-refinance"],
+  },
+  {
+    term: "Debt Service",
+    slug: "debt-service",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "The total of the loan payments, both principal and interest, that your business has to make over a given period.",
+    fullExplanation: "When someone asks about your debt service, they're asking what your borrowing costs you in cash each month or year. It's different from interest expense, because the principal you pay back counts too. Lenders compare the cash your business produces with your debt service to see if you can carry it, and that comparison is the [[dscr|debt service coverage ratio]]. The [[amortization|length of a loan]] matters here. A shorter term may save you money overall, but it raises each payment. A longer one eases the monthly hit and usually costs more in total interest. Pick the payment your slow months can handle.",
+    example: "Say your business pays $8,000 a month on a term loan and $2,000 a month on an equipment note. Your debt service is $10,000 a month, or $120,000 a year.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "EBITDA",
+    slug: "ebitda",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "Your company's earnings before interest, taxes, depreciation and amortization, used as a rough measure of the profit your operations produce.",
+    fullExplanation: "EBITDA is just a fancy way of saying: what does the business earn before you count loan interest, income taxes, and the paper expenses for assets wearing down? Lenders use it to estimate how much cash you have to cover [[debt-service|loan payments]], and it often drives how much they will lend on a [[term-loan|term loan]]. Many will consider add-backs, which are one-time or owner-specific costs put back into the number. Expect to document each one. The catch is that EBITDA is not cash in the bank. It ignores equipment you have to replace and money tied up in [[accounts-receivable|receivables]], so you can show a healthy figure and still be short on payroll.",
+    example: "Your business shows $400,000 of net profit. Add back $50,000 of interest, $100,000 of taxes and $50,000 of depreciation and amortization, and EBITDA is $600,000.",
+  },
+  {
+    term: "Fixed Charge Coverage Ratio (FCCR)",
+    slug: "fixed-charge-coverage-ratio",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "A ratio showing whether your business earns enough to cover its fixed obligations, such as loan payments and often leases.",
+    fullExplanation: "Think of FCCR as a stricter relative of [[dscr|DSCR]]. The lender starts with your cash earnings, usually [[ebitda|EBITDA]], often subtracts things like taxes, owner distributions and equipment you paid for out of pocket, then divides by your fixed charges. A result of 1.0 means you are just covering them, with nothing to spare. Lenders usually want some cushion above that. You will often see it as one of the [[covenants|covenants]] on a term loan or an [[asset-based-lending-abl|asset-based line]]. The formula is not standard. Each agreement writes its own, so read the definition before you sign, because a big distribution or equipment purchase can trip it even in a good year.",
+    example: "Say you have $500,000 of cash earnings left after those subtractions and $400,000 of fixed charges for the year. Your FCCR is 1.25.",
+    relatedSolutions: ["asset-based-lending"],
+  },
+  {
+    term: "Cash Conversion Cycle (Float Time)",
+    slug: "cash-conversion-cycle",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "The number of days between paying cash out for a job or product and collecting cash back from your customer.",
+    fullExplanation: "This is your float time: how long your own money is out the door. You pay a supplier, you build or hold the goods, you ship, you invoice, and then you wait to be paid. In simple terms, you add the days inventory sits to your [[days-sales-outstanding|days to collect]], then subtract the days your suppliers give you to pay. The longer the cycle, the more [[working-capital|working capital]] you need, and the faster you grow, the more it takes. It also helps explain why [[po-funding|PO funding]] usually costs more than [[invoice-factoring|factoring]]. The lender is in the deal earlier and longer, before anything has been delivered or billed.",
+    example: "Your inventory sits 45 days, customers pay in 60, and you pay suppliers in 30. Your cycle is 75 days.",
+    relatedSolutions: ["purchase-order-funding"],
+  },
+  {
+    term: "Burn Rate and Runway",
+    slug: "burn-rate-and-runway",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "Burn rate is how much cash your business loses each month, and runway is how many months your cash will last at that pace.",
+    fullExplanation: "Picture water draining from a cup. Burn rate is how fast it drains, and runway is how long before the cup is empty. What usually matters is net burn, meaning cash going out minus cash coming in. A lender looking at a [[bridge-loan|bridge loan]] or [[venture-debt|venture debt]] will ask for both, because they want to know how you get to the next milestone and how they get repaid. New debt adds cash today, but the payments also raise your burn. Start these conversations while you still have months in the bank. With only weeks left, your choices shrink and the money gets more expensive.",
+    example: "You have $600,000 in the bank and you are losing $100,000 a month. Your runway is about six months.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Pro Forma",
+    slug: "pro-forma",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "A financial statement or forecast showing what your numbers are expected to look like, based on assumptions instead of actual results.",
+    fullExplanation: "A pro forma is the what-if version of your books. What if the new contract starts, the new location opens, or the two companies combine? It helps a lender see where you are headed, and some will give it weight when there is a signed contract or another solid reason behind it. But it is a projection, not a result. Expect to be asked for actuals beside it, such as your [[trailing-twelve-months|trailing twelve months]], and to explain every big assumption. This comes up often with [[bridge-loan|bridge lenders]]. A conservative forecast you can defend helps you more than a rosy one. If you borrow against the rosy version and it runs late, the payments still come due on time.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Progress Billing",
+    slug: "progress-billing",
+    topics: ["Industry and Trade Terms"],
+    shortDefinition: "Invoicing a customer in stages as a job moves forward, instead of sending one bill when all the work is done.",
+    fullExplanation: "You see this a lot in construction, manufacturing and larger service contracts. You might bill at set milestones or by percent complete, then send a final bill at the end. It helps your cash flow, but lenders look at these invoices differently. If you have not finished the job, your customer may have a reason to dispute or reduce what they owe. So some lenders that do [[invoice-factoring|factoring]] or lend against [[accounts-receivable|receivables]] will not touch progress bills, while others specialize in them and may advance less. [[retainage|Retainage]], the slice your customer holds back until completion, is usually harder still to borrow against. Signed approvals for each stage help your case.",
+    relatedSolutions: ["government-contracts"],
+  },
+  {
+    term: "Assignment of Claims",
+    slug: "assignment-of-claims",
+    topics: ["Industry and Trade Terms", "Process and Documents"],
+    shortDefinition: "The formal process that lets a lender receive payment directly from the government on your federal contract.",
+    fullExplanation: "With an ordinary [[account-debtor|customer who owes you]], a lender can send a notice saying to pay them instead of you. The federal government has its own rules, under a law called the Assignment of Claims Act. You sign an assignment, and notice goes to the contracting officer (the CO) and the paying office, plus any bonding company on the job. The CO typically acknowledges it in writing, and then payments go to the lender's account. Lenders that advance against government [[accounts-receivable|receivables]] often want this in place, because it protects their repayment. The tradeoff is time and paperwork. Some contracts restrict it, and state and local agencies follow their own rules, so check early.",
+    relatedSolutions: ["government-contracts"],
+  },
+  {
+    term: "WIP (Work-in-Progress) Financing",
+    slug: "wip-financing",
+    topics: ["Loan Types and Structures", "Industry and Trade Terms"],
+    shortDefinition: "Funding against work you have started but not yet finished or billed, so you can keep paying for labor and materials.",
+    fullExplanation: "WIP sits in the gap between the order and the invoice. It is a cousin of [[po-funding|PO funding]], but PO funding usually pays a supplier for finished goods headed to your customer. Here, you are still building the thing. A lender looks at the contract, your track record of finishing jobs and how far along the work is. Because there is no finished product and no invoice yet, there is less to collect on if something goes wrong. That is why fewer lenders do it, they tend to advance conservatively, and it usually costs more than borrowing against [[accounts-receivable|receivables]]. Once you bill, cheaper money can often take over.",
+    relatedSolutions: ["purchase-order-funding"],
+  },
+  {
+    term: "Floor Plan Financing",
+    slug: "floor-plan-financing",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A revolving credit line used to buy inventory for sale, where each item is paid off as you sell it.",
+    fullExplanation: "It works like a [[revolving-line-of-credit|revolving line]] built around single items. It is most common with dealers of big ticket items that can be tracked one by one, like vehicles, boats, trailers or equipment. The lender pays the manufacturer or seller, the unit sits on your lot or showroom, and when it sells you pay off that unit. That frees up room to bring in the next one. The inventory is the [[collateral|collateral]], so expect the lender to check that the units are still there. If something sits too long, you may have to start paying it down anyway (often called a curtailment). It lets you stock far more than your own cash would allow, but slow sales get expensive quickly.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Inventory Financing",
+    slug: "inventory-financing",
+    topics: ["Loan Types and Structures", "Collateral and Borrowing Base"],
+    shortDefinition: "A loan or credit line secured by the goods you hold for sale or use in production.",
+    fullExplanation: "Your inventory is cash sitting on shelves, and this lets you borrow against part of it. The lender cares about what it could get if it had to sell the goods itself, often measured as [[net-orderly-liquidation-value|orderly liquidation value]]. That is usually well below what you paid. Common, finished products tend to borrow better than custom, perishable or half-built ones. Many lenders will not lend on inventory alone and instead fold it into a broader [[asset-based-lending-abl|asset-based line]] alongside your receivables, which can give you more room. Expect regular inventory reports. It helps you buy ahead of a busy season, but if goods stop moving, your availability can shrink right when you need it.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Equipment Financing (Loan vs Lease)",
+    slug: "equipment-financing",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "Borrowing or leasing to get business equipment, with the equipment itself usually serving as the main security.",
+    fullExplanation: "The equipment is usually the [[collateral|collateral]]. With a loan, you buy the machine, you own it, and you pay the lender back over time, much like any [[term-loan|term loan]]. With a lease, the leasing company owns it and you pay to use it, sometimes with an option to buy at the end. Loans are often cheaper overall if you plan to keep the equipment for years. Leases can ask for less cash up front and make it easier to swap out gear that goes out of date. Timing and terms vary by lender. Compare the total dollars you will pay, including the end of lease buyout, not just the monthly payment. Ask your accountant about the tax treatment.",
+    relatedSolutions: ["equipment-leasing"],
+  },
+  {
+    term: "Revenue-Based Line of Credit",
+    slug: "revenue-based-line-of-credit",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A revolving credit line sized and approved mainly on your business's sales and cash flow, not on a specific asset.",
+    fullExplanation: "Most lines are tied to something a lender can count, like invoices or inventory. This one looks mostly at the money coming through your business, often by reviewing [[bank-statement-underwriting|bank statements]] and recurring revenue. You draw what you need, pay it back, and draw again. It can fit service, software and other companies that do not have much [[collateral|collateral]]. Don't confuse it with [[revenue-based-financing|revenue-based financing]], which is usually a lump sum repaid from your sales. The tradeoff is that the lender has less to fall back on, so it usually costs more than an asset-backed line, limits tend to be smaller, and a few slow months can get your line cut.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "Venture Debt",
+    slug: "venture-debt",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "A loan to a growth company, usually one backed by equity investors, that may not yet be profitable.",
+    fullExplanation: "A normal lender wants to see profit or hard assets. A venture lender is looking at your growth, your revenue, who has invested and whether you can raise more. Companies often use it next to an equity round to stretch their [[burn-rate-and-runway|runway]] without selling as much ownership. It is not free of strings. You pay interest and fees, the lender often gets warrants (rights to buy a little stock later), and it usually takes a [[blanket-lien|lien on the whole business]]. It has to be repaid whether or not the next round shows up. Debt can buy you time, but it will not fix a business model that is not working.",
+    relatedSolutions: ["working-capital-loans"],
+  },
+  {
+    term: "HELOC and Home Equity Advance",
+    slug: "heloc-and-home-equity-advance",
+    topics: ["Loan Types and Structures"],
+    shortDefinition: "Two ways to pull cash from your home: a HELOC is a revolving credit line, and a home equity advance is usually a lump sum.",
+    fullExplanation: "A HELOC works like a credit card secured by your house. You draw, repay and pay interest on what you use, often at a variable rate. A home equity advance can be structured differently, sometimes with no monthly payment in exchange for a share of your home's future value. Owners sometimes look at these to pay off expensive [[merchant-cash-advance-mca|merchant cash advances]], because the cost is often much lower and the payments easier on cash flow. Be clear about the trade. You are moving business risk onto your house, and if things go wrong you could lose it. It only helps if the business problem is fixed and you do not go borrow the same way again.",
+    relatedSolutions: ["debt-refinance"],
+  },
+  {
+    term: "Capital Stack",
+    slug: "capital-stack",
+    topics: ["Loan Types and Structures", "Liens and UCCs"],
+    shortDefinition: "All the debt and equity funding a business or property, arranged in order of who gets paid first.",
+    fullExplanation: "Picture a stack of layers. At the bottom is senior debt, which has first claim and usually the lowest cost. Above it sits [[subordinated-debt-mezzanine|subordinated or mezzanine debt]], which waits its turn and charges more for it. On top is equity, your money and your investors', which gets paid last and keeps the upside. The higher a layer sits, the more risk it carries and the more it expects to earn. [[layered-capital|Layering capital]] can get you more money than one lender would give alone. It also means more payments, more agreements between lenders and less room for a bad month. Look at the [[blended-cost-of-capital|blended cost]], not just the cheapest piece.",
+  },
+  {
+    term: "Covenants",
+    slug: "covenants",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "Promises in a loan agreement about what your business must do, must not do, or must maintain while you owe the money.",
+    fullExplanation: "These are the house rules that come with the money. Some are things you must do, like send financial statements on time. Some are things you cannot do without permission, like take on more debt, pay yourself a large distribution or sell major assets. Others are financial tests, such as a minimum [[dscr|DSCR]]. Breaking one is a default even if you have never missed a payment. The lender may waive it, charge a fee, raise your rate or call the loan. Read them before you sign and run them against a bad year, not just your plan. Looser covenants often come with a higher price.",
+  },
+  {
+    term: "Loan-to-Cost (LTC)",
+    slug: "loan-to-cost",
+    topics: ["Commercial Real Estate", "Financial Statements and Ratios"],
+    shortDefinition: "The loan amount divided by the total cost of a project or purchase, shown as a percentage.",
+    fullExplanation: "LTC answers a simple question: of everything this is going to cost, how much is the lender putting up? The rest comes from you. It shows up most in construction, renovation, acquisition and [[bridge-loan|bridge]] deals, where cost can include the price, the build and certain closing expenses. Its companion is [[loan-to-value|loan-to-value]], which compares the loan to what the property is worth. Lenders often check both and lend the lower amount. A higher LTC means less cash out of your pocket, but usually a higher price and tighter terms. Keep a cushion for overruns, because the lender may not increase the loan when costs run over.",
+    example: "A project costs $1,000,000 all in and the lender offers $750,000. That is 75% loan-to-cost, and you bring the other $250,000.",
+    relatedSolutions: ["real-estate-lending"],
+  },
+  {
+    term: "Net Operating Income (NOI)",
+    slug: "net-operating-income",
+    topics: ["Commercial Real Estate", "Financial Statements and Ratios"],
+    shortDefinition: "The income a property produces after operating expenses, before loan payments, income taxes and depreciation.",
+    fullExplanation: "Start with the rent and other income the property brings in, allow for vacancies, then subtract what it takes to run it: property taxes, insurance, repairs, management and utilities you pay. What is left is NOI. A real estate lender usually starts here, because this is the money available to make the loan payments, which is what [[dscr|DSCR]] measures. It also drives value through the [[capitalization-rate|cap rate]]. Sellers sometimes show NOI based on full occupancy or lower expenses than reality. Lenders tend to rebuild the number from actual results, so your loan may be sized on less than the sales flyer suggests.",
+    example: "A building collects $200,000 a year and costs $80,000 to operate. Its NOI is $120,000, even before you look at the mortgage.",
+    relatedSolutions: ["real-estate-lending"],
+  },
+  {
+    term: "Capitalization Rate (Cap Rate)",
+    slug: "capitalization-rate",
+    topics: ["Commercial Real Estate", "Financial Statements and Ratios"],
+    shortDefinition: "A property's yearly net operating income divided by its price or value, used to compare and price income property.",
+    fullExplanation: "The cap rate tells you what a property would earn on its price if you paid all cash. It comes straight from [[net-operating-income|NOI]]. Flip it around and you can estimate value: divide NOI by the cap rate buyers are paying for similar buildings. A higher cap rate means a lower price for the same income, usually because the market sees more risk. A lower one means buyers are paying up. Small changes move value a lot, which affects how much a lender will lend against it. It is a snapshot, not your return. It leaves out your loan, future repairs and rent changes.",
+    example: "A property with $100,000 of NOI sells at an 8% cap rate, which puts its value around $1,250,000.",
+    relatedSolutions: ["real-estate-lending"],
+  },
+  {
+    term: "Rent Roll",
+    slug: "rent-roll",
+    topics: ["Commercial Real Estate", "Process and Documents"],
+    shortDefinition: "A current list of a property's units or tenants, showing what each one pays and when each lease ends.",
+    fullExplanation: "It is the property's roster. A good one shows each space, the tenant, the monthly rent, lease dates, deposits and anything vacant or past due. A lender uses it to see how steady the income is and whether one tenant or a cluster of expiring leases could leave a hole. But a rent roll shows what is supposed to come in, not what actually did. That is why you will often be asked for a [[trailing-twelve-months|trailing twelve month]] statement next to it. If the two do not match, expect questions. If you are buying, ask for both before you trust the seller's [[pro-forma|pro forma]].",
+    relatedSolutions: ["real-estate-lending"],
+  },
+  {
+    term: "Financing Contingency and As-Is Purchases",
+    slug: "financing-contingency-and-as-is-purchases",
+    topics: ["Commercial Real Estate", "Term Sheets and Fees"],
+    shortDefinition: "A financing contingency lets a buyer back out if the loan falls through, while an as-is purchase takes the property in its current condition.",
+    fullExplanation: "With a financing contingency, if you cannot get the loan within the agreed window, you can usually walk away and keep your deposit. Auctions and many as-is sales give you no such exit. The deposit is often non-refundable, the closing is short and what you see is what you get. Miss the date and you can lose the money, or worse. That is why these buyers often pay cash or line up a [[bridge-loan|bridge loan]] before bidding, then refinance into cheaper long term debt later. Bridge money costs more, and the refinance is never guaranteed. Do your inspection and talk to lenders before you bid, not after.",
+    relatedSolutions: ["bridge-funding"],
+  },
+  {
+    term: "Owner-Occupied Commercial Real Estate",
+    slug: "owner-occupied-commercial-real-estate",
+    topics: ["Commercial Real Estate", "Loan Types and Structures"],
+    shortDefinition: "Business property where your own company uses a large share of the space, often more than half.",
+    fullExplanation: "If your business works out of the building it owns, lenders see it differently from a property you rent out to others. The repayment mostly comes from your operating business, so they look hard at your company's cash flow. That can open doors to programs such as [[sba-loan|SBA loans]] and to bank loans with longer terms or a higher [[loan-to-value|loan-to-value]]. The share you must occupy varies by program and lender. The tradeoff is that your building and your business are now tied together. A rough stretch in one puts the other at risk, and many lenders will want your [[personal-guarantee|personal guarantee]].",
+    relatedSolutions: ["real-estate-lending"],
+  },
+  {
+    term: "Soft Quote",
+    slug: "soft-quote",
+    topics: ["Lender Lingo", "Process and Documents"],
+    shortDefinition: "An early, non-binding look at the terms a lender might offer, based on limited information.",
+    fullExplanation: "Think of it as a ballpark. A lender reviews a summary of your business and says roughly what amount, price and structure could work. It helps you compare directions before you spend time and money on a full package. It is not an approval and nobody is committed. A [[term-sheet|term sheet]] is usually more detailed, and even that is typically subject to [[underwriting|underwriting]]. A soft quote is also not the same thing as a soft credit pull, which is a type of credit check. Numbers can move once the lender sees your financials, so do not plan payroll or a closing date around one.",
+  },
+  {
+    term: "Debt-to-Income (DTI)",
+    slug: "debt-to-income",
+    topics: ["Financial Statements and Ratios"],
+    shortDefinition: "The share of a person's gross monthly income that goes to monthly debt payments, shown as a percentage.",
+    fullExplanation: "DTI is a personal measure, not a business one. Add up your monthly payments, such as your mortgage, car and credit cards, and divide by what you earn before taxes. It comes up when a lender is leaning on you personally, for example with a [[personal-guarantee|personal guarantee]], an owner loan or a home equity line. A high number tells them your guarantee may not add much, because your income is already spoken for. The business side of the same question is usually [[dscr|DSCR]]. Limits vary by lender and loan type. Paying down personal balances before you apply can help.",
+    example: "You earn $20,000 a month before taxes and your debt payments total $7,000. Your DTI is 35%.",
+  },
+  {
+    term: "Breakup Fee (Early-Termination Fee)",
+    slug: "breakup-fee",
+    topics: ["Term Sheets and Fees"],
+    shortDefinition: "A charge for ending a financing agreement before its committed term is up.",
+    fullExplanation: "The lender spent time and money setting up your [[facility|facility]] and expected to earn on it for a while. If you leave early, this fee makes up part of that. You will see it often on [[invoice-factoring|factoring]] and [[asset-based-lending-abl|asset-based lines]], frequently as a percentage of the facility size, sometimes stepping down the longer you stay. Also check the notice rules, because many agreements renew automatically unless you give notice in a set window. Before you sign, ask what it costs to leave in month six and in month eighteen. If you plan to move to cheaper bank money soon, a lower rate with a stiff exit fee may not be the better deal.",
   },
 ]
 
@@ -456,16 +915,29 @@ export const glossaryTerms: GlossaryTerm[] = [
 // HELPERS
 // ============================================================================
 
-/** Helper: terms grouped by category, for rendering. */
-export function getTermsByCategory(): Record<string, GlossaryTerm[]> {
-  return glossaryTerms.reduce(
-    (acc, t) => {
-      if (!acc[t.category]) acc[t.category] = []
-      acc[t.category].push(t)
-      return acc
-    },
-    {} as Record<string, GlossaryTerm[]>,
-  )
+const LINK_MARKUP = /\[\[([^|\]]+)\|([^\]]+)\]\]/g
+
+/** Plain text: [[slug|words]] becomes words. */
+export function stripGlossaryMarkup(text: string): string {
+  return text.replace(LINK_MARKUP, '$2')
+}
+
+export function topicId(topic: string): string {
+  return topic.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+}
+
+/** Terms grouped by primary topic, A to Z within each topic. */
+export function getTermsByTopic(): Record<string, GlossaryTerm[]> {
+  const byTopic: Record<string, GlossaryTerm[]> = {}
+  for (const t of glossaryTerms) {
+    const primary = t.topics[0]
+    if (!byTopic[primary]) byTopic[primary] = []
+    byTopic[primary].push(t)
+  }
+  for (const list of Object.values(byTopic)) {
+    list.sort((a, b) => a.term.localeCompare(b.term, 'en', { numeric: true }))
+  }
+  return byTopic
 }
 
 export function getGlossaryTerm(slug: string): GlossaryTerm | undefined {
