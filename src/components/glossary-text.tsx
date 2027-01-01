@@ -13,7 +13,7 @@ export function GlossaryText({ text }: { text: string }) {
       <a
         key={start}
         href={`#${m[1]}`}
-        className="text-[#65773d] underline decoration-[#d3ce75] underline-offset-2 hover:text-[#323b1e]"
+        className="text-brand-primary underline decoration-brand-secondary underline-offset-2 hover:text-brand-dark"
       >
         {m[2]}
       </a>,
