@@ -6,7 +6,6 @@ import {
   Heading,
   Text,
   FadeIn,
-  Card,
 } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
@@ -172,11 +171,11 @@ export default function GlossaryPage() {
                         <GlossaryText text={term.fullExplanation} />
                       </Text>
                       {term.example && (
-                        <Card padding="sm" noHover className="mb-4 bg-gold-50 border-l-4 border-l-gold-500">
+                        <div className="mb-4 rounded-md border border-gray-200 bg-gray-50 px-4 py-3">
                           <Text size="sm" className="text-gray-800">
                             <strong>Example:</strong> <GlossaryText text={term.example} />
                           </Text>
-                        </Card>
+                        </div>
                       )}
                       <div className="flex flex-wrap items-center gap-2 text-sm">
                         {term.topics.slice(1).map(t => (
