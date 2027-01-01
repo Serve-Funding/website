@@ -8,6 +8,7 @@ import {
   FadeIn,
 } from '@/components/ui'
 import { Breadcrumb } from '@/components/breadcrumb'
+import { BackToTopButton } from '@/components/back-to-top-button'
 import { SchemaRenderer } from '@/components/SchemaRenderer'
 import { getWebPageSchema } from '@/lib/schema-generators'
 import { lastUpdated } from '@/data/last-updated.generated'
@@ -212,6 +213,7 @@ export default function GlossaryPage() {
         buttonText="Start a Conversation"
         useBG
       />
+      <BackToTopButton />
     </>
   )
 }
