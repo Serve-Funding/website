@@ -94,15 +94,15 @@ export default function BlogPage() {
               <Link key={post.id} href={`/blog/${post.id}`}>
                 <Card className="cursor-pointer group">
                   <div className="flex items-center gap-4 mb-4 text-sm text-gray-600">
-                    <Calendar size={16} className="text-gold-500" />
+                    <Calendar size={16} />
                     <span>{formatDate(post.date)}</span>
                   </div>
 
-                  <span className="inline-block mb-4 px-3 py-1 bg-gold-100 text-gold-700 text-xs font-semibold rounded-full w-fit">
+                  <span className="inline-block mb-4 px-3 py-1 text-xs font-semibold rounded-full w-fit">
                     {post.category}
                   </span>
 
-                  <Heading size="h3" className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors">
+                  <Heading size="h3" className="mb-2 transition-colors">
                     {post.title}
                   </Heading>
 
@@ -114,7 +114,7 @@ export default function BlogPage() {
                     {post.excerpt}
                   </Text>
 
-                  <Button variant="link" className="text-gold-500 hover:text-gold-600 p-0 flex items-center gap-2 w-fit">
+                  <Button variant="link" className="p-0 flex items-center gap-2 w-fit">
                     Read More <ArrowRight size={16} />
                   </Button>
                 </Card>

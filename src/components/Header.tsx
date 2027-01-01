@@ -262,7 +262,7 @@ export function Header() {
             <a
               href={`tel:${companyInfo.contact.phone.replace(/[^\d+]/g, '')}`}
               onClick={() => trackEvent('phone_click', { location: 'header' })}
-              className="hidden lg:flex items-center gap-2 text-sm font-medium text-olive-900 hover:text-gold-500 transition-colors whitespace-nowrap"
+              className="hidden lg:flex items-center gap-2 text-sm font-medium transition-colors whitespace-nowrap"
             >
               <Phone size={16} />
               {companyInfo.contact.phone.replace(/^\+1\s*/, '')}
@@ -380,7 +380,7 @@ export function Header() {
               <a
                 href={`tel:${companyInfo.contact.phone.replace(/[^\d+]/g, '')}`}
                 onClick={() => { trackEvent('phone_click', { location: 'mobile_menu' }); setIsMenuOpen(false) }}
-                className="w-full flex items-center justify-center gap-2 pt-4 text-base font-medium text-olive-900"
+                className="w-full flex items-center justify-center gap-2 pt-4 text-base font-medium"
               >
                 <Phone size={18} />
                 {companyInfo.contact.phone.replace(/^\+1\s*/, '')}

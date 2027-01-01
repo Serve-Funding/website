@@ -422,7 +422,7 @@ export function DealInquiryForm({
                     type="checkbox"
                     checked={smsConsent}
                     onChange={(e) => setFieldValue('sms_consent', e.currentTarget.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-olive-900 cursor-pointer"
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
                   />
                   <Text className="text-xs text-gray-500">
                     I agree to receive text messages from Serve Funding about my inquiry. Message
@@ -527,7 +527,7 @@ export function NewsletterForm() {
               />
             </div>
 
-            <Text className="text-olive-800/80 max-w-md text-lg">
+            <Text className="max-w-md text-lg">
               Receive exclusive access to monthly client success stories and detailed credit criteria from our preferred lender network.
             </Text>
           </div>

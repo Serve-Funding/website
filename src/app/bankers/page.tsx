@@ -91,7 +91,7 @@ const bankerFaqs = [
   },
   {
     q: "How fast do you fund?",
-    a: "Depends on the product. Working capital loans and bridge capital fund in 2 to 10 business days. Invoice factoring closes in 2 to 3 weeks (then 24–48 hours per invoice after). Asset-based lending takes 4 to 8 weeks. Government contract financing 10 to 20 business days. SBA 4 to 12 weeks (we refer those to non-bank SBA lenders). When timing is genuinely critical we can usually find a bridge structure that funds in days while a permanent facility closes in the background.",
+    a: "Depends on the product. Working capital loans and bridge capital fund in 2–10 business days. Invoice factoring closes in 2–3 weeks (then 24–48 hours per invoice after). Asset-based lending takes 4–8 weeks. Government contract financing 10–20 business days. SBA 4 to 12 weeks (we refer those to non-bank SBA lenders). When timing is genuinely critical we can usually find a bridge structure that funds in days while a permanent facility closes in the background.",
   },
   {
     q: "Who actually works the deal, the founders or an intake team?",
@@ -154,7 +154,7 @@ export default function ForBankersPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-5xl mx-auto">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               When You Have to Decline the Deal,{' '}<br className="hidden md:inline" />
               Stay the Hero
             </Heading>
@@ -172,7 +172,7 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               You stay the relationship.{' '}<br className="hidden md:inline" />
               We extend your reach.
             </Heading>
@@ -206,14 +206,14 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               Why Michael built{' '}<br className="hidden md:inline" />
               Serve Funding this way
             </Heading>
             <Text className="text-gray-700 mb-6">
               Before Serve Funding, Michael Kodinsky spent years on the direct-lender side, running asset-based deals. Most of that business came from bankers: a client the bank couldn&apos;t approve, and a banker who made the introduction.
             </Text>
-            <Card padding="md" noHover className="bg-gray-50 border-l-4 border-l-gold-500 mb-6">
+            <Card padding="md" noHover className="bg-gray-50 border-l-4 mb-6">
               <Text className="text-gray-800 italic mb-3">
                 &ldquo;I did a study at one point. I looked back two years and found we were closing one deal out of every fifteen or sixteen we looked at. The problem wasn&apos;t the closing ratio. Sales is a numbers game. The problem was that on so many of the others, we thought we had a deal. We spent weeks, the client&apos;s time and our own, only to hit a wall.&rdquo;
               </Text>
@@ -235,30 +235,30 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               What we do,{' '}<br className="hidden md:inline" />
               and what we don&apos;t
             </Heading>
 
             <div className="grid md:grid-cols-2 gap-6">
               <Card padding="md" noHover>
-                <Heading size="h3" className="mb-3 text-olive-900">We do</Heading>
+                <Heading size="h3" className="mb-3">We do</Heading>
                 <ul className="space-y-2 text-gray-700 text-sm">
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Invoice factoring and asset-based lending</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Working capital loans and lines of credit</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Equipment financing and sale-leaseback</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Purchase-order funding (domestic + international)</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Government contract financing (federal, state, local)</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Bridge capital for timing gaps and M&amp;A</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Non-bank SBA placement (referred to specialty lenders)</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Real estate cash-out for working capital</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>MCA consolidation refinances</span></li>
-                  <li className="flex gap-2"><span className="text-gold-500 font-bold">•</span><span>Layered capital stacks (multiple products simultaneously)</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Invoice factoring and asset-based lending</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Working capital loans and lines of credit</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Equipment financing and sale-leaseback</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Purchase-order funding (domestic + international)</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Government contract financing (federal, state, local)</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Bridge capital for timing gaps and M&amp;A</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Non-bank SBA placement (referred to specialty lenders)</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Real estate cash-out for working capital</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>MCA consolidation refinances</span></li>
+                  <li className="flex gap-2"><span className="font-bold">•</span><span>Layered capital stacks (multiple products simultaneously)</span></li>
                 </ul>
               </Card>
 
               <Card padding="md" noHover>
-                <Heading size="h3" className="mb-3 text-olive-900">We don&apos;t</Heading>
+                <Heading size="h3" className="mb-3">We don&apos;t</Heading>
                 <ul className="space-y-2 text-gray-700 text-sm">
                   <li className="flex gap-2"><span className="text-gray-400 font-bold">•</span><span>Take deposits or open operating accounts</span></li>
                   <li className="flex gap-2"><span className="text-gray-400 font-bold">•</span><span>Compete with your bank for the depository relationship</span></li>
@@ -278,7 +278,7 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               What kind of clients fit
             </Heading>
             <Text className="text-gray-700 mb-6">
@@ -286,7 +286,7 @@ export default function ForBankersPage() {
             </Text>
             <div className="overflow-x-auto rounded-xl border border-gray-200 mb-6">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-olive-900">
+                <thead className="bg-gray-50">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Criterion</th>
                     <th className="px-4 py-3 font-semibold">Range</th>
@@ -294,12 +294,12 @@ export default function ForBankersPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Annual revenue</td><td className="px-4 py-3 text-gray-700">$500K – $100MM+</td><td className="px-4 py-3 text-gray-700">$2MM – $50MM</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Deal size</td><td className="px-4 py-3 text-gray-700">$250K – $100MM+</td><td className="px-4 py-3 text-gray-700">$500K – $10MM</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Time in business</td><td className="px-4 py-3 text-gray-700">2+ years preferred</td><td className="px-4 py-3 text-gray-700">3+ years</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Why bank declined</td><td className="px-4 py-3 text-gray-700">Almost any credit-box reason</td><td className="px-4 py-3 text-gray-700">Thin DSCR, tax-return lag, leverage, industry concentration</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Customer type</td><td className="px-4 py-3 text-gray-700">B2B, B2G; some B2C with the right structure</td><td className="px-4 py-3 text-gray-700">B2B with strong commercial customers</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold text-olive-900">Industries</td><td className="px-4 py-3 text-gray-700">Most</td><td className="px-4 py-3 text-gray-700">Staffing, manufacturing, healthcare supply, gov contractors, construction, distribution</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Annual revenue</td><td className="px-4 py-3 text-gray-700">$500K – $100MM+</td><td className="px-4 py-3 text-gray-700">$2MM – $50MM</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Deal size</td><td className="px-4 py-3 text-gray-700">$250K – $100MM+</td><td className="px-4 py-3 text-gray-700">$500K – $10MM</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Time in business</td><td className="px-4 py-3 text-gray-700">2+ years preferred</td><td className="px-4 py-3 text-gray-700">3+ years</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Why bank declined</td><td className="px-4 py-3 text-gray-700">Almost any credit-box reason</td><td className="px-4 py-3 text-gray-700">Thin DSCR, tax-return lag, leverage, industry concentration</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Customer type</td><td className="px-4 py-3 text-gray-700">B2B, B2G; some B2C with the right structure</td><td className="px-4 py-3 text-gray-700">B2B with strong commercial customers</td></tr>
+                  <tr><td className="px-4 py-3 font-semibold">Industries</td><td className="px-4 py-3 text-gray-700">Most</td><td className="px-4 py-3 text-gray-700">Staffing, manufacturing, healthcare supply, gov contractors, construction, distribution</td></tr>
                 </tbody>
               </table>
             </div>
@@ -314,51 +314,51 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               What happens after the referral
             </Heading>
             <ol className="space-y-6">
               <li>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">1</div>
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">1</div>
                   <div>
-                    <Heading size="h4" className="mb-1 text-olive-900">Discovery call (20 minutes)</Heading>
+                    <Heading size="h4" className="mb-1">Discovery call (20 minutes)</Heading>
                     <Text className="text-gray-700">We map the situation (collateral position, revenue trajectory, use of funds, timing) and identify which two or three products fit. If nothing fits, we say so on this call.</Text>
                   </div>
                 </div>
               </li>
               <li>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">2</div>
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">2</div>
                   <div>
-                    <Heading size="h4" className="mb-1 text-olive-900">Diligence and lender shopping</Heading>
+                    <Heading size="h4" className="mb-1">Diligence and lender shopping</Heading>
                     <Text className="text-gray-700">Serve Funding builds a data room with the client, shops the deal across the relevant subset of our extensive lender network, and returns with two or three real options, not just one quoted rate but actual term sheets the client can compare.</Text>
                   </div>
                 </div>
               </li>
               <li>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">3</div>
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">3</div>
                   <div>
-                    <Heading size="h4" className="mb-1 text-olive-900">Delivery: closing the facility</Heading>
+                    <Heading size="h4" className="mb-1">Delivery: closing the facility</Heading>
                     <Text className="text-gray-700">We negotiate terms on the client&apos;s behalf, coordinate underwriting, and guide closing. You&apos;re kept in the loop on closing timing and any material structural changes. We don&apos;t run separately from the banking relationship.</Text>
                   </div>
                 </div>
               </li>
               <li>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">4</div>
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">4</div>
                   <div>
-                    <Heading size="h4" className="mb-1 text-olive-900">Ongoing advisory, and graduation back to the bank</Heading>
+                    <Heading size="h4" className="mb-1">Ongoing advisory, and graduation back to the bank</Heading>
                     <Text className="text-gray-700">Most clients stay engaged with us through one or two refinances as the business matures. The endpoint of a well-built engagement is often a hand-back to the original banker once the financials qualify for a bank line again, typically 12 to 36 months depending on what got them declined in the first place.</Text>
                   </div>
                 </div>
               </li>
               <li>
                 <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">5</div>
+                  <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">5</div>
                   <div>
-                    <Heading size="h4" className="mb-1 text-olive-900">The warm hand-back to your credit team</Heading>
+                    <Heading size="h4" className="mb-1">The warm hand-back to your credit team</Heading>
                     <Text className="text-gray-700">When a client looks ready for bank credit again, we reach back out to you with where the business stands, so your credit team can pick the conversation up cleanly. You decide whether and when to reopen it. And if we can&apos;t place a deal you referred, we&apos;ll tell you that too, so you know where your client landed.</Text>
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Card padding="md" noHover className="bg-gray-50 border-l-4 border-l-gold-500">
+            <Card padding="md" noHover className="bg-gray-50 border-l-4">
               <Text className="text-gray-800 italic mb-3">
                 &ldquo;Time is our most valuable resource. It&apos;s the only one that&apos;s truly finite. Everything else in the world, you can make more of, but not time.&rdquo;
               </Text>
@@ -388,14 +388,14 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               What to say to your client{' '}<br className="hidden md:inline" />
               when you make the referral
             </Heading>
             <Text className="text-gray-700 mb-6">
               You know your client better than we do. The framing below is just a starting point. Adapt it to how the two of you actually talk.
             </Text>
-            <Card padding="md" noHover className="border-l-4 border-l-olive-500">
+            <Card padding="md" noHover className="border-l-4">
               <Text className="text-gray-800 italic">
                 &ldquo;Our credit team can&apos;t get this done in our box — it&apos;s a structural fit issue, not a question of whether your business is sound. I want to introduce you to a financing advisory we&apos;ve worked with before. They&apos;re channel-neutral and they shop deals across a wide network of alternative lenders to find what actually fits. They don&apos;t take deposits, so your accounts stay with us. They&apos;re straight with people: if they can&apos;t help, they&apos;ll tell you on the first call. It&apos;s about 20 minutes. Here&apos;s the link.&rdquo;
               </Text>
@@ -420,7 +420,7 @@ export default function ForBankersPage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               Useful links to send your clients
             </Heading>
             <Text className="text-gray-700 mb-6">
@@ -429,37 +429,37 @@ export default function ForBankersPage() {
             <div className="grid md:grid-cols-2 gap-4">
               <Link href="/solutions/compare" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">All 12 funding solutions compared</div>
+                  <div className="font-semibold mb-1">All 12 funding solutions compared</div>
                   <Text size="sm" className="text-gray-600">For clients who want to see the full menu first.</Text>
                 </Card>
               </Link>
               <Link href="/compare" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">Head-to-head comparisons</div>
+                  <div className="font-semibold mb-1">Head-to-head comparisons</div>
                   <Text size="sm" className="text-gray-600">For clients weighing two specific products.</Text>
                 </Card>
               </Link>
               <Link href="/industries" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">Industry-specific guides</div>
+                  <div className="font-semibold mb-1">Industry-specific guides</div>
                   <Text size="sm" className="text-gray-600">Send a manufacturing or staffing client straight to their industry page.</Text>
                 </Card>
               </Link>
               <Link href="/blog/the-two-underwriting-buckets" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">The Two Underwriting Buckets</div>
+                  <div className="font-semibold mb-1">The Two Underwriting Buckets</div>
                   <Text size="sm" className="text-gray-600">For clients who need a conceptual frame before our call.</Text>
                 </Card>
               </Link>
               <Link href="/blog/mca-vs-revenue-based-financing" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">MCA vs Revenue-Based Financing</div>
+                  <div className="font-semibold mb-1">MCA vs Revenue-Based Financing</div>
                   <Text size="sm" className="text-gray-600">For clients already in stacked MCAs: the consolidation arc.</Text>
                 </Card>
               </Link>
               <Link href="/glossary" className="block">
                 <Card padding="sm">
-                  <div className="font-semibold text-olive-900 mb-1">Glossary</div>
+                  <div className="font-semibold mb-1">Glossary</div>
                   <Text size="sm" className="text-gray-600">33 plain-English definitions of terms your client might encounter on a term sheet.</Text>
                 </Card>
               </Link>

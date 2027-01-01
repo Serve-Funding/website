@@ -100,19 +100,19 @@ export default function SolutionsComparePage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-4xl mx-auto">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               Working Capital Alternatives Compared
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-6">
               12 funding solutions for growing businesses, side-by-side, with the trade-offs that actually decide which one is right for you.
             </Text>
-            <Card className="p-6 bg-white border-l-4 border-l-gold-500">
+            <Card className="p-6 bg-white border-l-4">
               <Text className="text-gray-800">
                 <strong>Quick answer:</strong> growing companies that can&apos;t get a bank line have twelve real alternatives. They split along three axes: <strong>speed</strong> (days vs. weeks vs. months), <strong>cost</strong> (Prime + 2% on the cheap end, ~4% per month on the expensive end), and <strong>collateral</strong> (some products want AR, some want inventory, some want nothing). Serve Funding has placed $50MM+ across 100+ clients since 2021 by matching each business to the right combination across our extensive lender network. The right answer is almost never one product. It&apos;s two or three layered together.
               </Text>
             </Card>
             <Text size="sm" className="text-gray-500 mt-3">
-              Last reviewed: May 2026 · Founder: <Link href="/about-us" className="text-gold-500 hover:underline">Michael Kodinsky</Link> · {solutionComparisons.length} solutions compared
+              Last reviewed: May 2026 · Founder: <Link href="/about-us" className="hover:underline">Michael Kodinsky</Link> · {solutionComparisons.length} solutions compared
             </Text>
           </FadeIn>
         </Container>
@@ -122,7 +122,7 @@ export default function SolutionsComparePage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-6xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               The 12 alternatives at a glance
             </Heading>
             <Text className="text-gray-700 mb-8 max-w-3xl">
@@ -130,7 +130,7 @@ export default function SolutionsComparePage() {
             </Text>
             <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-olive-900">
+                <thead className="bg-gray-50">
                   <tr>
                     <th className="px-4 py-3 font-semibold">#</th>
                     <th className="px-4 py-3 font-semibold">Solution</th>
@@ -147,7 +147,7 @@ export default function SolutionsComparePage() {
                       <td className="px-4 py-3">
                         <Link
                           href={`#${s.id}`}
-                          className="font-semibold text-olive-900 hover:text-gold-500"
+                          className="font-semibold"
                         >
                           {s.name}
                         </Link>
@@ -169,7 +169,7 @@ export default function SolutionsComparePage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               How to pick: the three questions that actually decide it
             </Heading>
             <Text className="text-gray-700 mb-4">
@@ -199,10 +199,10 @@ export default function SolutionsComparePage() {
               const next = solutionComparisons[i + 1]
               return (
                 <article key={s.id} id={s.id} className="scroll-mt-32">
-                  <div className="text-gold-500 font-semibold uppercase tracking-wider text-sm mb-2">
+                  <div className="font-semibold uppercase tracking-wider text-sm mb-2">
                     Option {i + 1} of {solutionComparisons.length}
                   </div>
-                  <Heading size="h2" className="mb-2 text-olive-900">
+                  <Heading size="h2" className="mb-2">
                     {s.name}
                   </Heading>
                   <Text size="lg" className="text-gray-600 italic mb-6">
@@ -213,19 +213,19 @@ export default function SolutionsComparePage() {
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
                     <div>
                       <div className="text-xs uppercase tracking-wider text-gray-500">Speed</div>
-                      <div className="font-semibold text-olive-900">{s.speed}</div>
+                      <div className="font-semibold">{s.speed}</div>
                     </div>
                     <div>
                       <div className="text-xs uppercase tracking-wider text-gray-500">Cost</div>
-                      <div className="font-semibold text-olive-900">{s.cost}</div>
+                      <div className="font-semibold">{s.cost}</div>
                     </div>
                     <div>
                       <div className="text-xs uppercase tracking-wider text-gray-500">Range</div>
-                      <div className="font-semibold text-olive-900">{s.range}</div>
+                      <div className="font-semibold">{s.range}</div>
                     </div>
                     <div>
                       <div className="text-xs uppercase tracking-wider text-gray-500">Collateral</div>
-                      <div className="font-semibold text-olive-900">{s.collateral}</div>
+                      <div className="font-semibold">{s.collateral}</div>
                     </div>
                   </div>
 
@@ -233,20 +233,20 @@ export default function SolutionsComparePage() {
 
                   <div className="grid md:grid-cols-2 gap-6 mb-6">
                     <div>
-                      <Heading size="h4" className="text-olive-900 mb-2">
+                      <Heading size="h4" className="mb-2">
                         Pick this if
                       </Heading>
                       <ul className="space-y-2 text-gray-700">
                         {s.pickIf.map((b, idx) => (
                           <li key={idx} className="flex gap-2">
-                            <span className="text-gold-500 font-bold">•</span>
+                            <span className="font-bold">•</span>
                             <span>{b}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <Heading size="h4" className="text-olive-900 mb-2">
+                      <Heading size="h4" className="mb-2">
                         Skip this if
                       </Heading>
                       <ul className="space-y-2 text-gray-700">
@@ -260,7 +260,7 @@ export default function SolutionsComparePage() {
                     </div>
                   </div>
 
-                  <Card className="p-4 mb-6 bg-gold-50 border-l-4 border-l-gold-500">
+                  <Card className="p-4 mb-6 border-l-4">
                     <Text className="text-gray-800">
                       <strong>Real outcome:</strong> {s.proof}
                     </Text>
@@ -271,7 +271,7 @@ export default function SolutionsComparePage() {
                       <strong>Closest alternatives:</strong>{' '}
                       {alternatives.map((alt, idx) => (
                         <span key={alt.id}>
-                          <Link href={`#${alt.id}`} className="text-gold-500 hover:underline">
+                          <Link href={`#${alt.id}`} className="hover:underline">
                             {alt.name}
                           </Link>
                           {idx < alternatives.length - 1 ? ', ' : ''}
@@ -284,14 +284,14 @@ export default function SolutionsComparePage() {
                   <div className="flex flex-wrap gap-3 text-sm">
                     <Link
                       href={`/solutions/${s.id}`}
-                      className="inline-flex items-center text-gold-500 font-semibold hover:underline"
+                      className="inline-flex items-center font-semibold hover:underline"
                     >
                       Full {s.name} detail →
                     </Link>
                     {next && (
                       <Link
                         href={`#${next.id}`}
-                        className="inline-flex items-center text-gray-500 hover:text-olive-900"
+                        className="inline-flex items-center text-gray-500"
                       >
                         Next: {next.name} ↓
                       </Link>
@@ -308,13 +308,13 @@ export default function SolutionsComparePage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               Comparison FAQ
             </Heading>
             <div className="space-y-6">
               {solutionComparisonFAQs.map(faq => (
                 <div key={faq.id} className="border-b border-gray-200 pb-6 last:border-b-0">
-                  <Heading size="h4" className="mb-2 text-olive-900">
+                  <Heading size="h4" className="mb-2">
                     {faq.q}
                   </Heading>
                   <Text className="text-gray-700">{faq.a}</Text>
@@ -330,7 +330,7 @@ export default function SolutionsComparePage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               Head-to-Head Comparisons
             </Heading>
             <Text className="text-gray-700 mb-8">
@@ -340,7 +340,7 @@ export default function SolutionsComparePage() {
               {comparisons.map(comparison => (
                 <Link key={comparison.id} href={`/compare/${comparison.id}`} className="group h-full block">
                   <Card>
-                    <Heading size="h3" className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors">
+                    <Heading size="h3" className="mb-2 transition-colors">
                       {comparison.title}
                     </Heading>
                     <Text size="sm" className="text-gray-700">

@@ -42,7 +42,7 @@ export function TermsTable({
     <Section className={className}>
       <Container>
         <div className="max-w-4xl mx-auto">
-          <Heading size="h2" className="mb-6 text-olive-900">
+          <Heading size="h2" className="mb-6">
             {heading}
           </Heading>
           <div className="overflow-x-auto">
@@ -50,7 +50,7 @@ export function TermsTable({
               <tbody>
                 {terms.map((t, i) => (
                   <tr key={i} className="border-b border-gray-200 align-top">
-                    <th scope="row" className="py-3 pr-6 font-semibold text-olive-900 w-1/3">
+                    <th scope="row" className="py-3 pr-6 font-semibold w-1/3">
                       {t.label}
                     </th>
                     <td className="py-3 text-gray-700">{t.value}</td>
@@ -86,14 +86,14 @@ export function NotForList({
     <Section className={className}>
       <Container>
         <div className="max-w-4xl mx-auto">
-          <Heading size="h2" className="mb-4 text-olive-900">
+          <Heading size="h2" className="mb-4">
             {heading}
           </Heading>
           {intro && <Text className="text-gray-600 mb-6">{intro}</Text>}
           <div className="space-y-4">
             {items.map((item, i) => (
               <Card key={i} padding="md" noHover>
-                <div className="font-semibold text-olive-900 mb-1">{item.who}</div>
+                <div className="font-semibold mb-1">{item.who}</div>
                 <Text size="sm" className="text-gray-700">
                   {item.instead}
                 </Text>
@@ -125,7 +125,7 @@ export function WorkedExample({
     <Section className={className}>
       <Container>
         <div className="max-w-4xl mx-auto">
-          <Heading size="h2" className="mb-6 text-olive-900">
+          <Heading size="h2" className="mb-6">
             {heading}
           </Heading>
           <Text className="text-gray-700 whitespace-pre-line">{text}</Text>

@@ -125,6 +125,26 @@ const nextConfig: NextConfig = {
       { source: '/funding/asset-based-lending-staffing', destination: '/industries/staffing', permanent: true },
       { source: '/funding/asset-based-lending-construction', destination: '/industries/construction', permanent: true },
       { source: '/funding', destination: '/solutions/compare', permanent: true },
+      // 2026-12: one calculator, how a factor rate works. Every retired calculator page lands on it.
+      { source: '/calculators/alternative-funding-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/merchant-cash-advance-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/revenue-based-financing-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/invoice-factoring-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/asset-based-lending-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/equipment-financing-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/purchase-order-financing-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/bridge-loan-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/sba-loan-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/business-line-of-credit-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/inventory-financing-roi-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/bank-loan-vs-merchant-cash-advance-calculator', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/total-cost-of-a-loan', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/compare-offers', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/invoice-factoring-cost', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators/will-the-money-pay-for-itself', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      { source: '/calculators', destination: '/calculators/factor-rate-to-apr', permanent: true },
+      // The how-we-get-paid page was removed: how Serve is paid is not public.
+      { source: '/how-we-get-paid', destination: '/', permanent: true },
 
       // www redirect - SEO best practice to prevent duplicate content
       {

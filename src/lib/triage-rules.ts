@@ -20,7 +20,7 @@ export const triageRules: TriageRule[] = [
   // form's first question, so revenue is the later of the two and is what
   // completes the pair these rules need. Reordering the questions without
   // re-keying these would leave both rules permanently unmatched.
-  // After annual_revenue: Route to Mike if revenue >= $10M
+  // After annual_revenue: Route to Mike if revenue >= $10MM
   {
     question_id: 'annual_revenue',
     if: {
@@ -32,7 +32,7 @@ export const triageRules: TriageRule[] = [
     }
   },
 
-  // After annual_revenue: Route to Mike if revenue >= $3M AND funding >= $1M
+  // After annual_revenue: Route to Mike if revenue >= $3MM AND funding >= $1MM
   {
     question_id: 'annual_revenue',
     if: {
@@ -45,7 +45,7 @@ export const triageRules: TriageRule[] = [
     }
   },
 
-  // After financing_needs: Route to Mike if revenue >= $3M AND funding >= $250K AND 2+ years in business AND priority industry
+  // After financing_needs: Route to Mike if revenue >= $3MM AND funding >= $250K AND 2+ years in business AND priority industry
   {
     question_id: 'financing_needs',
     if: {
@@ -60,7 +60,7 @@ export const triageRules: TriageRule[] = [
     }
   },
 
-  // After financing_needs: Route to Kyler if revenue < $1M OR funding < $250K OR time_in_business < 1yr
+  // After financing_needs: Route to Kyler if revenue < $1MM OR funding < $250K OR time_in_business < 1yr
   {
     question_id: 'financing_needs',
     if: {

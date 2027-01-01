@@ -27,14 +27,14 @@ import { COLORS } from '@/lib/colors'
 
 // Comparison data derived from fundingSolutions
 const comparisonData = [
-  { name: 'Revenue-Based Financing', id: 'working-capital-loans', speed: '2-10 days', collateral: 'No specific assets (blanket lien typical)', amount: '$100K - $10M+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
-  { name: 'Invoice Factoring', id: 'invoice-factoring', speed: '3 weeks setup, then 24-48 hrs', collateral: 'Unpaid invoices (AR)', amount: '$250K - $100MM', bestFor: 'Slow-paying customers, strong AR' },
-  { name: 'Asset-Based Lending', id: 'asset-based-lending', speed: '6-8 weeks', collateral: 'AR, inventory, equipment', amount: '$250K - $25M', bestFor: 'Growing companies with strong assets' },
-  { name: 'Equipment Financing', id: 'equipment-leasing', speed: '2-4 weeks', collateral: 'Equipment being financed', amount: '$100K - $50M+', bestFor: 'Machinery, vehicles, technology' },
-  { name: 'PO Funding', id: 'purchase-order-funding', speed: '2-4 weeks', collateral: 'Purchase orders', amount: '$250K - $50M', bestFor: 'Large orders, international sourcing' },
-  { name: 'Bridge Funding', id: 'bridge-funding', speed: '3-5 days', collateral: 'Varies (often unsecured)', amount: '$50K - $5M+', bestFor: 'Timing gaps, seasonal needs' },
-  { name: 'SBA Loans', id: 'sba-loans', speed: '4-12 weeks', collateral: 'Cash flow + assets', amount: '$250K - $5M+', bestFor: 'Lowest rates, established businesses' },
-  { name: 'Debt Refinance', id: 'debt-refinance', speed: '10-20 days', collateral: 'Existing assets or cash flow', amount: '$250K - $10M+', bestFor: 'MCA escape, payment reduction' },
+  { name: 'Revenue-Based Financing', id: 'working-capital-loans', speed: '2–10 days', collateral: 'No specific assets (blanket lien typical)', amount: '$100K – $10MM+', bestFor: 'Payroll, seasonal gaps, rapid growth' },
+  { name: 'Invoice Factoring', id: 'invoice-factoring', speed: '3 weeks setup, then 24–48 hours', collateral: 'Unpaid invoices (AR)', amount: '$250K – $100MM', bestFor: 'Slow-paying customers, strong AR' },
+  { name: 'Asset-Based Lending', id: 'asset-based-lending', speed: '6–8 weeks', collateral: 'AR, inventory, equipment', amount: '$250K – $25MM', bestFor: 'Growing companies with strong assets' },
+  { name: 'Equipment Financing', id: 'equipment-leasing', speed: '2-4 weeks', collateral: 'Equipment being financed', amount: '$100K – $50MM+', bestFor: 'Machinery, vehicles, technology' },
+  { name: 'PO Funding', id: 'purchase-order-funding', speed: '2-4 weeks', collateral: 'Purchase orders', amount: '$250K – $50MM', bestFor: 'Large orders, international sourcing' },
+  { name: 'Bridge Funding', id: 'bridge-funding', speed: '3-5 days', collateral: 'Varies (often unsecured)', amount: '$50K – $5MM+', bestFor: 'Timing gaps, seasonal needs' },
+  { name: 'SBA Loans', id: 'sba-loans', speed: '4-12 weeks', collateral: 'Cash flow + assets', amount: '$250K – $5MM+', bestFor: 'Lowest rates, established businesses' },
+  { name: 'Debt Refinance', id: 'debt-refinance', speed: '10–20 days', collateral: 'Existing assets or cash flow', amount: '$250K – $10MM+', bestFor: 'MCA escape, payment reduction' },
 ]
 
 export function SolutionsClient() {
@@ -67,11 +67,11 @@ export function SolutionsClient() {
                   className="group cursor-pointer block h-full"
                 >
                   <Card color='background'>
-                    <Heading size="h3" color='primary' className="mb-3 group-hover:text-gold-500 transition-colors">
+                    <Heading size="h3" color='primary' className="mb-3 transition-colors">
                       {solution.title}
                     </Heading>
                     {/* Answer Capsule - AI Optimized */}
-                    <Text color='dark' className="text-sm leading-relaxed mb-3 italic border-l-2 border-gold-500 pl-4">
+                    <Text color='dark' className="text-sm leading-relaxed mb-3 italic border-l-2 pl-4">
                       {solution.whatIs}
                     </Text>
                     <Text color='dark' className="text-sm leading-relaxed">
@@ -90,7 +90,7 @@ export function SolutionsClient() {
         <Container>
           <FadeIn className="text-center mb-12">
             <Heading size="h2">
-              Compare <span className="text-gold-500">Funding Solutions</span>
+              Compare <span>Funding Solutions</span>
             </Heading>
             <Text size="2xl" className="text-gray-700">
               Find the right fit based on speed, collateral, and funding amount
@@ -111,9 +111,9 @@ export function SolutionsClient() {
               </thead>
               <tbody>
                 {comparisonData.map((item, index) => (
-                  <tr key={item.id} className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-gold-500/5 transition-colors`}>
-                    <td className="p-4 font-semibold text-olive-900">
-                      <Link href={`/solutions/${item.id}`} className="hover:text-gold-500 transition-colors">
+                  <tr key={item.id} className={`${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} transition-colors`}>
+                    <td className="p-4 font-semibold">
+                      <Link href={`/solutions/${item.id}`} className="transition-colors">
                         {item.name}
                       </Link>
                     </td>
@@ -132,24 +132,24 @@ export function SolutionsClient() {
             {comparisonData.map((item) => (
               <Link key={item.id} href={`/solutions/${item.id}`} className="block group">
                 <Card color="background" padding="md">
-                  <Heading size="h4" className="mb-3 text-olive-900 group-hover:text-gold-500 transition-colors">
+                  <Heading size="h4" className="mb-3 transition-colors">
                     {item.name}
                   </Heading>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="font-semibold text-olive-900">Speed:</span>
+                      <span className="font-semibold">Speed:</span>
                       <span className="text-gray-700">{item.speed}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-semibold text-olive-900">Collateral:</span>
+                      <span className="font-semibold">Collateral:</span>
                       <span className="text-gray-700 text-right ml-2">{item.collateral}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="font-semibold text-olive-900">Amount:</span>
+                      <span className="font-semibold">Amount:</span>
                       <span className="text-gray-700">{item.amount}</span>
                     </div>
                     <div className="pt-2 border-t border-gray-200">
-                      <span className="font-semibold text-olive-900">Best For: </span>
+                      <span className="font-semibold">Best For: </span>
                       <span className="text-gray-700">{item.bestFor}</span>
                     </div>
                   </div>
@@ -179,13 +179,13 @@ export function SolutionsClient() {
         <Container>
           <FadeIn className="text-center mb-12">
             <Heading size="h2">
-              Why Choose <span className="text-gold-500">Serve Funding?</span>
+              Why Choose <span>Serve Funding?</span>
             </Heading>
           </FadeIn>
 
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <Card>
-              <Heading size="h4" className="mb-4 text-olive-900">
+              <Heading size="h4" className="mb-4">
                 Tailored Solutions
               </Heading>
               <Text className="text-gray-700">
@@ -194,7 +194,7 @@ export function SolutionsClient() {
             </Card>
 
             <Card>
-              <Heading size="h4" className="mb-4 text-olive-900">
+              <Heading size="h4" className="mb-4">
                 Expert Guidance
               </Heading>
               <Text className="text-gray-700">
@@ -203,7 +203,7 @@ export function SolutionsClient() {
             </Card>
 
             <Card>
-              <Heading size="h4" className="mb-4 text-olive-900">
+              <Heading size="h4" className="mb-4">
                 Flexible Terms
               </Heading>
               <Text className="text-gray-700">
@@ -231,8 +231,8 @@ export function SolutionsClient() {
               <div key={solution.id} id={solution.id} style={{ scrollMarginTop: LAYOUT.scrollMarginTop }} className={`flex flex-col lg:flex-row gap-12 w-full lg:items-stretch ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
                 {/* Text Content */}
                 <div className={`lg:flex-[0.6] ${index % 2 === 1 ? 'lg:[direction:ltr]' : ''}`}>
-                  <Heading size="h2" className="mb-6 text-olive-900">
-                    <span className="text-olive-900">{solution.title}</span>
+                  <Heading size="h2" className="mb-6">
+                    <span>{solution.title}</span>
                   </Heading>
                   <Text className="text-gray-700 mb-6 leading-relaxed text-lg">
                     {solution.whatIs}
@@ -254,7 +254,7 @@ export function SolutionsClient() {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 33vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-olive-900/40 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t to-transparent"></div>
                 </div>
               </div>
             ))}

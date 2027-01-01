@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Brand palette as Tailwind tokens (bg-brand-primary, text-brand-dark, ...).
+   Values mirror src/lib/colors.ts. Tailwind v4 ignores tailwind.config.ts. */
+@theme {
+  --color-brand-primary: #65773d;
+  --color-brand-secondary: #d3ce75;
+  --color-brand-tertiary: #bcb450;
+  --color-brand-highlight: #efe073;
+  --color-brand-dark: #323b1e;
+  --color-brand-background: #f1f0d5;
+}
+
 /* Temporary: Debug layout shifts - Remove after debugging */
 /* Uncomment to see which elements are causing layout shifts */
 /*

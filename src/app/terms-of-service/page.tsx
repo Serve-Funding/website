@@ -5,12 +5,12 @@ import { COLORS as BRAND_COLORS } from '@/lib/colors'
 
 export const metadata: Metadata = {
   title: 'Terms of Service | Serve Funding',
-  description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated July 2026.',
+  description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated December 2026.',
   robots: 'index, follow',
   alternates: { canonical: 'https://servefunding.com/terms-of-service' },
   openGraph: {
     title: 'Terms of Service | Serve Funding',
-    description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated July 2026.',
+    description: 'Terms and conditions governing your use of Serve Funding\'s website, services, and financial advisory offerings. Last updated December 2026.',
     url: 'https://servefunding.com/terms-of-service',
     type: 'website',
     images: [
@@ -38,7 +38,7 @@ export default function TermsOfService() {
               Terms of Service
             </Heading>
             <Text size="2xl" className="text-white/90 max-w-3xl">
-              Last Updated: July 22, 2026
+              Last Updated: December 18, 2026
             </Text>
           </div>
         </Container>
@@ -50,7 +50,7 @@ export default function TermsOfService() {
           <div className="max-w-3xl mx-auto prose prose-lg">
             {/* Acceptance & Eligibility */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Acceptance & Eligibility
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -66,7 +66,7 @@ export default function TermsOfService() {
 
             {/* Services Offered */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Services Offered
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -78,14 +78,17 @@ export default function TermsOfService() {
                 <li>Lender liaison and coordination services</li>
                 <li>Financial guidance and education</li>
               </ul>
-              <Text className="text-gray-700">
+              <Text className="text-gray-700 mb-4">
                 Please note: Serve Funding is not a direct lender. We act as an advisory firm connecting clients with appropriate lending partners.
+              </Text>
+              <Text className="text-gray-700">
+                <strong>Client Engagements:</strong> If you engage Serve Funding, the scope and terms of our advisory services are set out in a written Client Engagement Agreement between you and Serve Funding.
               </Text>
             </div>
 
             {/* User Obligations */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 User Obligations
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -102,7 +105,7 @@ export default function TermsOfService() {
 
             {/* Important Disclaimers */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Important Disclaimers
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -116,14 +119,11 @@ export default function TermsOfService() {
               </Text>
             </div>
 
-            {/* Liability & Compensation */}
+            {/* Liability & Indemnification */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
-                Compensation & Liability
+              <Heading size="h2" className="mb-4">
+                Liability & Indemnification
               </Heading>
-              <Text className="text-gray-700 mb-4">
-                <strong>How We Are Compensated:</strong> Serve Funding receives commissions from lenders upon successful completion of transactions. We do not charge clients directly for advisory services unless otherwise agreed to in writing. Our compensation is contingent on successful funding outcomes.
-              </Text>
               <Text className="text-gray-700 mb-4">
                 <strong>Limitation of Liability:</strong> To the fullest extent permitted by applicable law, Serve Funding, its owners, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or loss of profits, arising out of or relating to your use of our services, even if we have been advised of the possibility of such damages.
               </Text>
@@ -134,7 +134,7 @@ export default function TermsOfService() {
 
             {/* SMS/Text Messaging */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 SMS/Text Messaging
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -142,14 +142,14 @@ export default function TermsOfService() {
               </Text>
               <Text className="text-gray-700">
                 Consent to receive text messages is not a condition of receiving our services. Mobile phone numbers and SMS opt-in consent are never sold, rented, or shared with third parties or affiliates for marketing or promotional purposes. For complete details, please review our{' '}
-                <a href="/sms-terms" className="text-olive-900 underline hover:text-olive-700">SMS Terms of Service</a>
-                {' '}and <a href="/privacy-policy" className="text-olive-900 underline hover:text-olive-700">Privacy Policy</a>.
+                <a href="/sms-terms" className="underline">SMS Terms of Service</a>
+                {' '}and <a href="/privacy-policy" className="underline">Privacy Policy</a>.
               </Text>
             </div>
 
             {/* Data Protection & Privacy */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Data Protection & Privacy
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -162,7 +162,7 @@ export default function TermsOfService() {
 
             {/* Intellectual Property */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Intellectual Property Rights
               </Heading>
               <Text className="text-gray-700">
@@ -172,7 +172,7 @@ export default function TermsOfService() {
 
             {/* Termination & Modifications */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Termination & Modifications
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -185,7 +185,7 @@ export default function TermsOfService() {
 
             {/* Governing Law */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Governing Law & Jurisdiction
               </Heading>
               <Text className="text-gray-700">
@@ -195,7 +195,7 @@ export default function TermsOfService() {
 
             {/* Contact */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Contact Us
               </Heading>
               <Text className="text-gray-700 mb-2">

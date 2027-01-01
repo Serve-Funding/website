@@ -28,6 +28,7 @@ function generateSlug(text: string): string {
 
 const caseStudies = fundingCases.map(c => ({
   amount: c.amount,
+  fundingType: c.fundingType,
   title: c.title,
   company: c.company,
   description: c.description,
@@ -133,7 +134,7 @@ export default function Fundings() {
                   className="w-full h-full text-left focus:outline-none scroll-mt-32"
                 >
                   <Card className="cursor-pointer group">
-                    <Heading size="h4" className="mb-4 text-olive-900 group-hover:text-gold-500 transition-colors">
+                    <Heading size="h4" className="mb-4 transition-colors">
                       <span
                         className="bg-gradient-to-b bg-clip-text text-transparent"
                         style={{ backgroundImage: `linear-gradient(to bottom, ${BRAND_COLORS.secondary}, ${BRAND_COLORS.dark})` }}
@@ -153,7 +154,7 @@ export default function Fundings() {
                       </Text>
                     </div>
 
-                    <div className="flex items-center gap-2 mt-6 text-gold-500 group-hover:text-olive-900 transition-colors font-semibold">
+                    <div className="flex items-center gap-2 mt-6 transition-colors font-semibold">
                       Read More
                       <ChevronRight size={18} />
                     </div>

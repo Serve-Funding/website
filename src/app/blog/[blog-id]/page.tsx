@@ -188,13 +188,13 @@ export default async function BlogPost({ params }: Props) {
                 return solution ? (
                   <Link key={solutionId} href={`/solutions/${solutionId}`} className="group">
                     <Card padding="md">
-                      <Heading size="h3" className="mb-3 text-olive-900 group-hover:text-gold-500 transition-colors">
+                      <Heading size="h3" className="mb-3 transition-colors">
                         {solution.title}
                       </Heading>
                       <Text className="text-gray-600 text-sm mb-4">
                         {solution.shortDesc}
                       </Text>
-                      <div className="text-gold-500 font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
+                      <div className="font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
                         Learn More <ChevronRight size={16} />
                       </div>
                     </Card>

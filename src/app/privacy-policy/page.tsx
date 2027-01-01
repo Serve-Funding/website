@@ -60,11 +60,11 @@ export default function PrivacyPolicy() {
 
             {/* Information We Collect */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 1. Information We Collect
               </Heading>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Personal Information
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -87,7 +87,7 @@ export default function PrivacyPolicy() {
                 <li>Any other information you choose to provide</li>
               </ul>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Automatically Collected Information
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -103,7 +103,7 @@ export default function PrivacyPolicy() {
                 <li>Device information</li>
               </ul>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Cookies and Tracking Technology
               </Heading>
               <Text className="text-gray-700">
@@ -113,7 +113,7 @@ export default function PrivacyPolicy() {
 
             {/* How We Use Information */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 2. How We Use Your Information
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -133,35 +133,35 @@ export default function PrivacyPolicy() {
 
             {/* Information Sharing */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 3. How We Share Your Information
               </Heading>
               <Text className="text-gray-700 mb-4">
                 We may share your information in the following circumstances:
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Service Providers
               </Heading>
               <Text className="text-gray-700 mb-6">
                 We share information with third-party service providers who assist us in operating our website and conducting our business, such as hosting providers, analytics services, and customer support platforms.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Lenders and Financial Institutions
               </Heading>
               <Text className="text-gray-700 mb-6">
                 To facilitate funding opportunities, we share your information with lenders, financial institutions, and other funding partners who are involved in evaluating your application.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Legal Requirements
               </Heading>
               <Text className="text-gray-700 mb-6">
                 We may disclose your information when required by law, such as to comply with subpoenas, court orders, or other legal processes.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Business Transfers
               </Heading>
               <Text className="text-gray-700 mb-6">
@@ -175,7 +175,7 @@ export default function PrivacyPolicy() {
 
             {/* Mobile Information & SMS Messaging */}
             <div className="mb-12" id="sms-terms">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 4. Mobile Information &amp; SMS Messaging
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -186,13 +186,13 @@ export default function PrivacyPolicy() {
               </Text>
               <Text className="text-gray-700">
                 Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out of text messages at any time, or <strong>HELP</strong> for assistance. For full details, see our{' '}
-                <a href="/sms-terms" className="text-olive-900 underline hover:text-olive-700">SMS Terms of Service</a>.
+                <a href="/sms-terms" className="underline">SMS Terms of Service</a>.
               </Text>
             </div>
 
             {/* Data Security */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 5. Data Security
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -211,35 +211,35 @@ export default function PrivacyPolicy() {
 
             {/* Your Privacy Rights */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 6. Your Privacy Rights
               </Heading>
               <Text className="text-gray-700 mb-4">
                 Depending on your location and applicable laws, you may have the following rights regarding your personal information:
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Right to Access
               </Heading>
               <Text className="text-gray-700 mb-4">
                 You can request access to the personal information we hold about you.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Right to Correction
               </Heading>
               <Text className="text-gray-700 mb-4">
                 You can request that we correct inaccuracies in your personal information.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Right to Opt-Out
               </Heading>
               <Text className="text-gray-700 mb-4">
                 You can opt out of receiving marketing communications by clicking the "unsubscribe" link in our emails or by contacting us directly.
               </Text>
 
-              <Heading size="h4" className="text-olive-800 mb-3">
+              <Heading size="h4" className="mb-3">
                 Right to Deletion
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -253,7 +253,7 @@ export default function PrivacyPolicy() {
 
             {/* Cookies & Tracking */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 7. Cookies & Tracking Technologies
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -272,7 +272,7 @@ export default function PrivacyPolicy() {
 
             {/* Third-Party Links */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 8. Third-Party Links
               </Heading>
               <Text className="text-gray-700">
@@ -282,7 +282,7 @@ export default function PrivacyPolicy() {
 
             {/* Children's Privacy */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 9. Children's Privacy
               </Heading>
               <Text className="text-gray-700">
@@ -292,7 +292,7 @@ export default function PrivacyPolicy() {
 
             {/* Policy Updates */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 10. Updates to This Privacy Policy
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -305,7 +305,7 @@ export default function PrivacyPolicy() {
 
             {/* Contact Us */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 11. Contact Us
               </Heading>
               <Text className="text-gray-700 mb-4">
