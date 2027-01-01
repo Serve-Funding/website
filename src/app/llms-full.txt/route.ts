@@ -25,7 +25,7 @@ import {
 import { fundingCases } from '@/data/fundingData'
 import { comparisons } from '@/data/comparisons'
 import { industries } from '@/data/industries'
-import { glossaryTerms } from '@/data/glossary'
+import { glossaryTerms, stripGlossaryMarkup } from '@/data/glossary'
 import { calculators } from '@/data/calculators'
 import { getBlogPosts } from '@/lib/blog-utils'
 import { getTitleAsString } from '@/lib/solution-helpers'
@@ -213,12 +213,12 @@ function renderGlossary(): string {
   const blocks = glossaryTerms.map(t => [
     `### ${t.term}`,
     `${SITE}/glossary#${t.slug}`,
-    `**Category:** ${t.category}`,
+    `**Topics:** ${t.topics.join(', ')}`,
     '',
-    `**Definition:** ${t.shortDefinition}`,
+    `**Definition:** ${stripGlossaryMarkup(t.shortDefinition)}`,
     '',
-    t.fullExplanation,
-    t.example ? `\n**Example:** ${t.example}` : '',
+    stripGlossaryMarkup(t.fullExplanation),
+    t.example ? `\n**Example:** ${stripGlossaryMarkup(t.example)}` : '',
   ].filter(Boolean).join('\n'))
   return `## Glossary\n\n${blocks.join('\n\n---\n\n')}\n`
 }
