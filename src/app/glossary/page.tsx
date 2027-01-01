@@ -122,20 +122,20 @@ export default function GlossaryPage() {
               <a
                 key={topic.name}
                 href={`#${topicId(topic.name)}`}
-                className="px-4 py-2 rounded-full bg-gray-100 hover:bg-[#65773d] hover:text-white transition-colors text-sm font-medium text-[#323b1e]"
+                className="px-4 py-2 rounded-full bg-gray-100 hover:bg-brand-primary hover:text-white transition-colors text-sm font-medium text-brand-dark"
               >
                 {topic.name} ({byTopic[topic.name].length})
               </a>
             ))}
           </div>
           <details className="max-w-4xl mx-auto mt-4 group">
-            <summary className="cursor-pointer text-center text-sm font-medium text-[#65773d] hover:text-[#65773d]">
+            <summary className="cursor-pointer text-center text-sm font-medium text-brand-primary hover:text-brand-primary">
               Jump to a term (A to Z)
             </summary>
             <ul className="mt-4 columns-1 sm:columns-2 md:columns-3 gap-6 text-sm">
               {termsAtoZ.map(t => (
                 <li key={t.slug} className="mb-1.5 break-inside-avoid">
-                  <a href={`#${t.slug}`} className="text-[#65773d] hover:text-[#65773d] hover:underline">
+                  <a href={`#${t.slug}`} className="text-brand-primary hover:text-brand-primary hover:underline">
                     {t.term}
                   </a>
                 </li>
@@ -183,7 +183,7 @@ export default function GlossaryPage() {
                           <a
                             key={t}
                             href={`#${topicId(t)}`}
-                            className="px-2.5 py-0.5 rounded-full bg-gray-100 text-[#323b1e] hover:bg-[#65773d] hover:text-white transition-colors"
+                            className="px-2.5 py-0.5 rounded-full bg-gray-100 text-brand-dark hover:bg-brand-primary hover:text-white transition-colors"
                           >
                             {t}
                           </a>
@@ -192,7 +192,7 @@ export default function GlossaryPage() {
                           <Link
                             key={sid}
                             href={`/solutions/${sid}`}
-                            className="text-[#65773d] hover:underline"
+                            className="text-brand-primary hover:underline"
                           >
                             → {sid.replace(/-/g, ' ')}
                           </Link>
