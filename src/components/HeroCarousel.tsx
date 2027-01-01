@@ -107,14 +107,14 @@ export function HeroCarousel({ slides, cta }: HeroCarouselProps) {
           <div className="flex h-14 items-center gap-3">
             <button
               onClick={handlePrev}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center hover:bg-olive-900 hover:text-white transition-all duration-300 flex-shrink-0"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center hover:text-white transition-all duration-300 flex-shrink-0"
               aria-label="Previous slide"
             >
               <ChevronLeft size={20} className="sm:w-6 sm:h-6" />
             </button>
             <button
               onClick={handleNext}
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center hover:bg-olive-900 hover:text-white transition-all duration-300 flex-shrink-0"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center hover:text-white transition-all duration-300 flex-shrink-0"
               aria-label="Next slide"
             >
               <ChevronRight size={20} className="sm:w-6 sm:h-6" />

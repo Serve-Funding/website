@@ -141,7 +141,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ isOpen, onClose,
                           funding_type: caseStudy.fundingType ?? '',
                         })
                       }
-                      className="inline-flex items-center gap-1 font-semibold text-olive-900 underline underline-offset-4 decoration-gold-500 hover:text-gold-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 rounded-sm"
+                      className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 rounded-sm"
                     >
                       See what a funding like this could look like for you
                       <ArrowRight size={16} aria-hidden="true" />

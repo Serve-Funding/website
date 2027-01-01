@@ -150,7 +150,7 @@ export default function AboutUs() {
                   We are committed to saving you time and prioritizing your growth. By leveraging our strong network of lender partners, we will find you the right funding solutions tailored to your business needs, allowing you to focus on building and growing your company.
                 </Text>
 
-                <Text size="lg" className="text-olive-900 font-semibold italic">
+                <Text size="lg" className="font-semibold italic">
                   We are here to serve you, the visionary entrepreneur, even as we are living out our dream by serving you!
                 </Text>
               </div>
@@ -172,7 +172,7 @@ export default function AboutUs() {
                 <span className="font-extrabold text-5xl mb-6 block" style={{ color: COLORS.primary }}>
                   {value.title.charAt(0)}
                 </span>
-                <Heading size="h4" className="mb-3 text-olive-900 group-hover:text-olive-900 transition-colors">
+                <Heading size="h4" className="mb-3 transition-colors">
                   {value.title}
                 </Heading>
                 <Text className="text-gray-600 group-hover:text-gray-700 transition-colors text-sm">

@@ -20,31 +20,31 @@ export function Footer() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
               {/* Menu */}
               <div>
-                <Heading size="h3" className="text-olive-900 font-bold mb-6">Menu</Heading>
+                <Heading size="h3" className="font-bold mb-6">Menu</Heading>
                 <div className="space-y-3 flex flex-col">
-                  <Link href="/" className="text-olive-900 hover:text-gold-500 transition-colors">Home</Link>
-                  <Link href="/solutions" className="text-olive-900 hover:text-gold-500 transition-colors">Solutions</Link>
-                  <Link href="/fundings" className="text-olive-900 hover:text-gold-500 transition-colors">Fundings</Link>
-                  <Link href="/partners" className="text-olive-900 hover:text-gold-500 transition-colors">Partners</Link>
-                  <Link href="/bankers" className="text-olive-900 hover:text-gold-500 transition-colors">Bankers</Link>
-                  <Link href="/advisors" className="text-olive-900 hover:text-gold-500 transition-colors">Advisors</Link>
-                  <Link href="/about-us" className="text-olive-900 hover:text-gold-500 transition-colors">About Us</Link>
-                  <Link href="/discover" className="text-olive-900 hover:text-gold-500 transition-colors">Discover</Link>
-                  <Link href="/faq" className="text-olive-900 hover:text-gold-500 transition-colors">FAQ</Link>
+                  <Link href="/" className="transition-colors">Home</Link>
+                  <Link href="/solutions" className="transition-colors">Solutions</Link>
+                  <Link href="/fundings" className="transition-colors">Fundings</Link>
+                  <Link href="/partners" className="transition-colors">Partners</Link>
+                  <Link href="/bankers" className="transition-colors">Bankers</Link>
+                  <Link href="/advisors" className="transition-colors">Advisors</Link>
+                  <Link href="/about-us" className="transition-colors">About Us</Link>
+                  <Link href="/discover" className="transition-colors">Discover</Link>
+                  <Link href="/faq" className="transition-colors">FAQ</Link>
                 </div>
               </div>
 
               {/* Solutions */}
               <div>
-                <Heading size="h3" className="text-olive-900 font-bold mb-6">Solutions</Heading>
+                <Heading size="h3" className="font-bold mb-6">Solutions</Heading>
                 <div className="space-y-3 flex flex-col">
-                  <Link href="/solutions/working-capital-loans" className="text-olive-900 hover:text-gold-500 transition-colors">Revenue-Based Financing</Link>
-                  <Link href="/solutions/invoice-factoring" className="text-olive-900 hover:text-gold-500 transition-colors">Invoice Factoring</Link>
-                  <Link href="/solutions/asset-based-lending" className="text-olive-900 hover:text-gold-500 transition-colors">Asset-Based Lending</Link>
-                  <Link href="/solutions/equipment-leasing" className="text-olive-900 hover:text-gold-500 transition-colors">Equipment Leasing</Link>
-                  <Link href="/solutions/purchase-order-funding" className="text-olive-900 hover:text-gold-500 transition-colors">Purchase Order Funding</Link>
-                  <Link href="/solutions/compare" className="text-olive-900 hover:text-gold-500 transition-colors">Compare All Options</Link>
-                  <Link href="/solutions" className="text-gold-500 hover:text-gold-600 transition-colors font-semibold mt-2">
+                  <Link href="/solutions/working-capital-loans" className="transition-colors">Revenue-Based Financing</Link>
+                  <Link href="/solutions/invoice-factoring" className="transition-colors">Invoice Factoring</Link>
+                  <Link href="/solutions/asset-based-lending" className="transition-colors">Asset-Based Lending</Link>
+                  <Link href="/solutions/equipment-leasing" className="transition-colors">Equipment Leasing</Link>
+                  <Link href="/solutions/purchase-order-funding" className="transition-colors">Purchase Order Funding</Link>
+                  <Link href="/solutions/compare" className="transition-colors">Compare All Options</Link>
+                  <Link href="/solutions" className="transition-colors font-semibold mt-2">
                     View All Solutions →
                   </Link>
                 </div>
@@ -52,22 +52,22 @@ export function Footer() {
 
               {/* Learn / Resources */}
               <div>
-                <Heading size="h3" className="text-olive-900 font-bold mb-6">Learn</Heading>
+                <Heading size="h3" className="font-bold mb-6">Learn</Heading>
                 <div className="space-y-3 flex flex-col">
-                  <Link href="/compare" className="text-olive-900 hover:text-gold-500 transition-colors">Head-to-Head Comparisons</Link>
-                  <Link href="/industries" className="text-olive-900 hover:text-gold-500 transition-colors">By Industry</Link>
-                  <Link href="/glossary" className="text-olive-900 hover:text-gold-500 transition-colors">Glossary</Link>
+                  <Link href="/compare" className="transition-colors">Head-to-Head Comparisons</Link>
+                  <Link href="/industries" className="transition-colors">By Industry</Link>
+                  <Link href="/glossary" className="transition-colors">Glossary</Link>
                 </div>
 
                 {/* From the Blog */}
-                <p className="text-olive-900 font-semibold mt-8 mb-3">From the Blog</p>
+                <p className="font-semibold mt-8 mb-3">From the Blog</p>
                 <div className="space-y-3 flex flex-col">
                   {sortedBlogPosts.slice(0, 4).map((post) => (
-                    <Link key={post.id} href={`/blog/${post.id}`} className="text-gray-500 hover:text-gold-500 transition-colors text-sm">
+                    <Link key={post.id} href={`/blog/${post.id}`} className="text-gray-500 transition-colors text-sm">
                       → {post.title}
                     </Link>
                   ))}
-                  <Link href="/blog" className="text-gold-500 hover:text-gold-600 transition-colors font-semibold mt-2">
+                  <Link href="/blog" className="transition-colors font-semibold mt-2">
                     View All Posts →
                   </Link>
                 </div>
@@ -75,11 +75,11 @@ export function Footer() {
 
               {/* Legal & Social */}
               <div>
-                <Heading size="h3" className="text-olive-900 font-bold mb-6">Legal</Heading>
+                <Heading size="h3" className="font-bold mb-6">Legal</Heading>
                 <div className="space-y-3 flex flex-col mb-6">
-                  <Link href="/privacy-policy" className="text-olive-900 hover:text-gold-500 transition-colors">Privacy Policy</Link>
-                  <Link href="/sms-terms" className="text-olive-900 hover:text-gold-500 transition-colors">SMS Terms</Link>
-                  <Link href="/terms-of-service" className="text-olive-900 hover:text-gold-500 transition-colors">Terms of Service</Link>
+                  <Link href="/privacy-policy" className="transition-colors">Privacy Policy</Link>
+                  <Link href="/sms-terms" className="transition-colors">SMS Terms</Link>
+                  <Link href="/terms-of-service" className="transition-colors">Terms of Service</Link>
                 </div>
                 <SocialIcons />
               </div>

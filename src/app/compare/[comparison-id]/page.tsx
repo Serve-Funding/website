@@ -114,13 +114,13 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-4xl mx-auto">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               {c.title}
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-6">
               {c.subtitle}
             </Text>
-            <Card padding="md" noHover className="border-l-4 border-l-gold-500">
+            <Card padding="md" noHover className="border-l-4">
               <Text className="text-gray-800 whitespace-pre-line">
                 {c.introduction}
               </Text>
@@ -133,12 +133,12 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-5xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               {c.productA.name} vs {c.productB.name} at a glance
             </Heading>
             <div className="overflow-x-auto rounded-xl border border-gray-200">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-olive-900">
+                <thead className="bg-gray-50">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Feature</th>
                     <th className="px-4 py-3 font-semibold">{c.productA.name}</th>
@@ -147,28 +147,28 @@ export default async function ComparisonPage({ params }: Props) {
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   <tr className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-semibold text-olive-900">Speed</td>
+                    <td className="px-4 py-3 font-semibold">Speed</td>
                     <td className="px-4 py-3 text-gray-700">{c.productA.speed}</td>
                     <td className="px-4 py-3 text-gray-700">{c.productB.speed}</td>
                   </tr>
                   <tr className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-semibold text-olive-900">Cost</td>
+                    <td className="px-4 py-3 font-semibold">Cost</td>
                     <td className="px-4 py-3 text-gray-700">{c.productA.cost}</td>
                     <td className="px-4 py-3 text-gray-700">{c.productB.cost}</td>
                   </tr>
                   <tr className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-semibold text-olive-900">Range</td>
+                    <td className="px-4 py-3 font-semibold">Range</td>
                     <td className="px-4 py-3 text-gray-700">{c.productA.range}</td>
                     <td className="px-4 py-3 text-gray-700">{c.productB.range}</td>
                   </tr>
                   <tr className="hover:bg-gray-50">
-                    <td className="px-4 py-3 font-semibold text-olive-900">Collateral</td>
+                    <td className="px-4 py-3 font-semibold">Collateral</td>
                     <td className="px-4 py-3 text-gray-700">{c.productA.collateral}</td>
                     <td className="px-4 py-3 text-gray-700">{c.productB.collateral}</td>
                   </tr>
                   {c.featureRows.map((row, i) => (
                     <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-4 py-3 font-semibold text-olive-900">{row.feature}</td>
+                      <td className="px-4 py-3 font-semibold">{row.feature}</td>
                       <td className="px-4 py-3 text-gray-700">{row.productA}</td>
                       <td className="px-4 py-3 text-gray-700">{row.productB}</td>
                     </tr>
@@ -184,7 +184,7 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-2 text-olive-900">
+            <Heading size="h2" className="mb-2">
               When to pick {c.productA.name}
             </Heading>
             <Text size="lg" className="text-gray-600 italic mb-6">
@@ -196,7 +196,7 @@ export default async function ComparisonPage({ params }: Props) {
             <ul className="space-y-2 text-gray-700 mb-6">
               {c.whenToPickA.bullets.map((b, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-gold-500 font-bold">•</span>
+                  <span className="font-bold">•</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -204,7 +204,7 @@ export default async function ComparisonPage({ params }: Props) {
             {c.productA.solutionId && (
               <Link
                 href={`/solutions/${c.productA.solutionId}`}
-                className="text-gold-500 font-semibold hover:underline"
+                className="font-semibold hover:underline"
               >
                 Full {c.productA.name} detail →
               </Link>
@@ -217,7 +217,7 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-2 text-olive-900">
+            <Heading size="h2" className="mb-2">
               When to pick {c.productB.name}
             </Heading>
             <Text size="lg" className="text-gray-600 italic mb-6">
@@ -229,7 +229,7 @@ export default async function ComparisonPage({ params }: Props) {
             <ul className="space-y-2 text-gray-700 mb-6">
               {c.whenToPickB.bullets.map((b, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="text-gold-500 font-bold">•</span>
+                  <span className="font-bold">•</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -237,7 +237,7 @@ export default async function ComparisonPage({ params }: Props) {
             {c.productB.solutionId && (
               <Link
                 href={`/solutions/${c.productB.solutionId}`}
-                className="text-gold-500 font-semibold hover:underline"
+                className="font-semibold hover:underline"
               >
                 Full {c.productB.name} detail →
               </Link>
@@ -250,7 +250,7 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               A worked example
             </Heading>
             <Text className="text-gray-700 mb-6 whitespace-pre-line">
@@ -259,7 +259,7 @@ export default async function ComparisonPage({ params }: Props) {
             <Text className="text-gray-700 mb-6 whitespace-pre-line">
               <strong>How the math works out:</strong> {c.workedExample.math}
             </Text>
-            <Card padding="sm" noHover className="bg-gold-50 border-l-4 border-l-gold-500">
+            <Card padding="sm" noHover className="border-l-4">
               <Text className="text-gray-800">
                 <strong>Takeaway:</strong> {c.workedExample.takeaway}
               </Text>
@@ -272,7 +272,7 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               How Michael thinks about it
             </Heading>
             <div className="space-y-6">
@@ -296,7 +296,7 @@ export default async function ComparisonPage({ params }: Props) {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               Common questions
             </Heading>
             <div className="space-y-6">
@@ -305,7 +305,7 @@ export default async function ComparisonPage({ params }: Props) {
                   key={i}
                   className="border-b border-gray-200 pb-6 last:border-b-0"
                 >
-                  <Heading size="h4" className="mb-2 text-olive-900">
+                  <Heading size="h4" className="mb-2">
                     {faq.question}
                   </Heading>
                   <Text className="text-gray-700 whitespace-pre-line">

@@ -14,7 +14,7 @@ export function FeatureList({ features, className = '' }: FeatureListProps) {
     <ul className={`space-y-3 ${className}`}>
       {features.map((feature) => (
         <li key={feature} className="flex items-start gap-3">
-          <div className="p-1 bg-gold-500/20 rounded-full mt-1 flex-shrink-0">
+          <div className="p-1 rounded-full mt-1 flex-shrink-0">
             <CheckCircle
               size={16}
               className="flex-shrink-0"

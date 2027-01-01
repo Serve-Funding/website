@@ -43,14 +43,14 @@ function FAQAccordionItem({
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="relative z-10 border border-gray-200 rounded-xl overflow-hidden hover:border-gold-500 transition-colors">
+    <div className="relative z-10 border border-gray-200 rounded-xl overflow-hidden transition-colors">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full p-6 flex items-center justify-between gap-4 bg-white hover:bg-gray-50 transition-colors text-left"
         aria-expanded={isOpen}
       >
         <div className="flex-1 min-w-0">
-          <Heading size="h4" className="text-olive-900">
+          <Heading size="h4">
             {question}
           </Heading>
           {showTease && !isOpen && (
@@ -61,7 +61,7 @@ function FAQAccordionItem({
         </div>
         <ChevronDown
           size={24}
-          className={`text-gold-500 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+          className={` flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
       {isOpen && (
@@ -86,7 +86,7 @@ function FAQAccordionItem({
               {/* Transcript Toggle */}
               {videoTranscript && (
                 <details className="border border-gray-300 rounded-lg overflow-hidden">
-                  <summary className="cursor-pointer font-semibold text-olive-900 p-4 bg-white hover:bg-gray-100 transition-colors flex items-center gap-2">
+                  <summary className="cursor-pointer font-semibold p-4 bg-white hover:bg-gray-100 transition-colors flex items-center gap-2">
                     <span>📄 Video Transcript</span>
                   </summary>
                   <div className="border-t border-gray-300 p-4 bg-white max-h-96 overflow-y-auto">

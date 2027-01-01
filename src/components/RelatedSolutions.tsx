@@ -18,9 +18,9 @@ export function RelatedSolutions({ solutions }: { solutions: Solution[] }) {
                 key={related.id}
                 href={`/solutions/${related.id}`}
                 aria-label={`Learn more about ${getTitleAsString(related.title)}`}
-                className="relative z-10 flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-gold-500"
+                className="relative z-10 flex h-full flex-col rounded-xl border border-gray-200 bg-white p-6 transition-colors"
               >
-                <h3 className="mb-2 text-lg font-semibold leading-snug text-olive-900">
+                <h3 className="mb-2 text-lg font-semibold leading-snug">
                   {getTitleAsString(related.title)}
                 </h3>
                 <Text size="sm" className="mb-4 line-clamp-3 text-gray-700">

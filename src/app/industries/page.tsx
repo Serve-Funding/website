@@ -45,7 +45,7 @@ export default function IndustriesIndexPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-3xl mx-auto text-center">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               Funding by Industry
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-3">
@@ -78,14 +78,14 @@ export default function IndustriesIndexPage() {
                   <div className="p-6">
                     <Heading
                       size="h3"
-                      className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors"
+                      className="mb-2 transition-colors"
                     >
                       {ind.name}
                     </Heading>
                     <Text size="sm" className="text-gray-700 mb-3">
                       {ind.hook}
                     </Text>
-                    <div className="text-gold-500 font-semibold text-sm">
+                    <div className="font-semibold text-sm">
                       Read the guide →
                     </div>
                   </div>

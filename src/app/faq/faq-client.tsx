@@ -17,18 +17,18 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="border border-gray-200 rounded-xl overflow-hidden hover:border-gold-500 transition-colors">
+    <div className="border border-gray-200 rounded-xl overflow-hidden transition-colors">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="w-full p-6 flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
         aria-expanded={isOpen}
       >
-        <Heading size="h4" className="text-left text-olive-900">
+        <Heading size="h4" className="text-left">
           {question}
         </Heading>
         <ChevronDown
           size={24}
-          className={`text-gold-500 flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={` flex-shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
         />
       </button>
       {isOpen && (
@@ -59,7 +59,7 @@ export default function FAQClient({ sections }: FAQClientProps) {
             {sections.map((section, sIdx) => (
               <div key={sIdx} id={section.title.toLowerCase().replace(/\s+/g, '-')}>
                 <div className="mb-6">
-                  <Heading size="h2" className="text-olive-900 mb-2">
+                  <Heading size="h2" className="mb-2">
                     {section.title}
                   </Heading>
                   {section.description && (

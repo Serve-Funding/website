@@ -6,7 +6,7 @@ const formSelectVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-white border-gray-200 text-gray-800 focus:border-gold-500 focus:ring-1 focus:ring-gold-500",
+        default: "bg-white border-gray-200 text-gray-800 focus:ring-1",
       }
     },
     defaultVariants: {

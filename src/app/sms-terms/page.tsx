@@ -57,7 +57,7 @@ export default function SmsTerms() {
 
             {/* Terms */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Program Terms
               </Heading>
               <ul className="list-disc list-inside text-gray-700 space-y-3">
@@ -81,7 +81,7 @@ export default function SmsTerms() {
 
             {/* Consent */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Consent
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -94,12 +94,12 @@ export default function SmsTerms() {
 
             {/* Privacy */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Privacy
               </Heading>
               <Text className="text-gray-700">
                 For details on how we handle your information, see our{' '}
-                <a href="/privacy-policy" className="text-olive-900 underline hover:text-olive-700">Privacy Policy</a>.
+                <a href="/privacy-policy" className="underline">Privacy Policy</a>.
               </Text>
             </div>
           </div>

@@ -114,7 +114,7 @@ export function GatedDownload({ asset, heading, description, highlights }: Gated
     <Card noHover padding="lg" className="max-w-5xl mx-auto">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
-          <Heading size="h3" className="mb-3 text-olive-900">{heading}</Heading>
+          <Heading size="h3" className="mb-3">{heading}</Heading>
           <Text className="text-gray-700 mb-5">{description}</Text>
           <ul className="space-y-2 text-gray-700 text-sm">
             {highlights.map((item) => (
