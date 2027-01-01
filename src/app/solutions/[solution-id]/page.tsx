@@ -196,7 +196,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
                   // rows share the same column widths automatically. Each row
                   // collapses to a stacked block below 640px via max-sm:block.
                   const cellPad = "px-6 py-6 max-sm:px-5 max-sm:py-4"
-                  const labelCell = `${cellPad} align-top font-semibold text-olive-900 whitespace-nowrap text-right max-sm:block max-sm:w-full max-sm:text-left max-sm:whitespace-normal max-sm:pb-1`
+                  const labelCell = `${cellPad} align-top font-semibold whitespace-nowrap text-right max-sm:block max-sm:w-full max-sm:text-left max-sm:whitespace-normal max-sm:pb-1`
                   const valueCell = `${cellPad} text-left align-top text-gray-700 leading-relaxed max-sm:block max-sm:w-full max-sm:pt-0`
 
                   return (
@@ -213,7 +213,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
                             <tr className={`max-sm:block ${scalars.length > 0 ? 'border-t border-gray-200' : ''}`}>
                               <th scope="row" className={labelCell}>Best For</th>
                               <td className={valueCell}>
-                                <ul className="list-disc pl-5 space-y-1.5 marker:text-gold-500">
+                                <ul className="list-disc pl-5 space-y-1.5">
                                   {bestForList.map((b, j) => (
                                     <li key={j}>{b}</li>
                                   ))}
@@ -293,7 +293,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
                     {relatedPosts.map(post => (
                       <Link key={post.id} href={`/blog/${post.id}`} className="group h-full">
                         <Card>
-                          <Heading size="h3" className="mb-3 text-olive-900 group-hover:text-gold-500 transition-colors line-clamp-2">
+                          <Heading size="h3" className="mb-3 transition-colors line-clamp-2">
                             {post.title}
                           </Heading>
                           <Text className="text-gray-700 text-sm mb-4 flex-grow">
@@ -302,7 +302,7 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
                           <Text className="text-xs text-gray-600 mb-4">
                             {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                           </Text>
-                          <div className="flex items-center gap-2 text-gold-500 group-hover:gap-3 transition-all">
+                          <div className="flex items-center gap-2 group-hover:gap-3 transition-all">
                             <span className="text-sm font-semibold">Read Story</span>
                             <ChevronRight size={16} />
                           </div>
@@ -335,13 +335,13 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
                     {related.map(comparison => (
                       <Link key={comparison.id} href={`/compare/${comparison.id}`} className="group h-full block">
                         <Card>
-                          <Heading size="h3" className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors">
+                          <Heading size="h3" className="mb-2 transition-colors">
                             {comparison.title}
                           </Heading>
                           <Text size="sm" className="mb-4 line-clamp-3">
                             {comparison.excerpt}
                           </Text>
-                          <div className="flex items-center gap-2 text-gold-500 group-hover:gap-3 transition-all">
+                          <div className="flex items-center gap-2 group-hover:gap-3 transition-all">
                             <span className="text-sm font-semibold">See the comparison</span>
                             <ChevronRight size={16} />
                           </div>

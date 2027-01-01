@@ -153,7 +153,7 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  <Heading size="h3" className="mb-4 text-olive-900" style={{ color: BRAND_COLORS.primary }}>{item.title}</Heading>
+                  <Heading size="h3" className="mb-4" style={{ color: BRAND_COLORS.primary }}>{item.title}</Heading>
                   <Text className="text-gray-600 font-medium">
                     {item.desc}
                   </Text>
@@ -301,7 +301,7 @@ export default function Home() {
             {fundingCases.slice(0, 6).map((caseStudy, index) => (
               <Link key={`case-study-${index}`} href={`/fundings#${caseStudy.title.toLowerCase().replace(/\s+/g, '-')}`} className="group cursor-pointer block h-full">
                 <Card padding="md">
-                    <Heading size="h4" className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors line-clamp-2">
+                    <Heading size="h4" className="mb-2 transition-colors line-clamp-2">
                       <span 
                         className="bg-gradient-to-b bg-clip-text text-transparent"
                         style={{ backgroundImage: `linear-gradient(to bottom, ${BRAND_COLORS.secondary}, ${BRAND_COLORS.dark})` }}
@@ -318,7 +318,7 @@ export default function Home() {
                         {caseStudy.fullStory}
                       </Text>
                     </div>
-                    <div className="flex items-center gap-2 text-gold-500 group-hover:gap-3 transition-all">
+                    <div className="flex items-center gap-2 group-hover:gap-3 transition-all">
                       <span className="text-sm font-semibold">Read More</span>
                       <ChevronRight size={16} />
                     </div>

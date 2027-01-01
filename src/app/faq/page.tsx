@@ -100,7 +100,7 @@ export default function FAQ() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="text-center mb-12">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               Frequently Asked Questions
             </Heading>
             <Text size="2xl" className="text-gray-700 max-w-3xl mx-auto">
@@ -108,7 +108,7 @@ export default function FAQ() {
             </Text>
             <Text size="sm" className="text-gray-400 mt-3">
               Looking for a side-by-side comparison? See{' '}
-              <a href="/solutions/compare" className="text-gold-500 hover:underline">
+              <a href="/solutions/compare" className="hover:underline">
                 all 12 funding solutions compared
               </a>
               .

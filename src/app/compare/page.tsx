@@ -44,7 +44,7 @@ export default function CompareIndexPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-3xl mx-auto text-center">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               Head-to-Head Funding Comparisons
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-3">
@@ -57,14 +57,14 @@ export default function CompareIndexPage() {
               all 12 funding alternatives, see the{' '}
               <Link
                 href="/solutions/compare"
-                className="text-gold-500 hover:underline"
+                className="hover:underline"
               >
                 solutions comparison
               </Link>
               . To see what a factor rate really costs per year, try the{' '}
               <Link
                 href="/calculators/factor-rate-to-apr"
-                className="text-gold-500 hover:underline"
+                className="hover:underline"
               >
                 factor rate calculator
               </Link>
@@ -82,7 +82,7 @@ export default function CompareIndexPage() {
                 <Card padding="md" className="border-2 border-gray-200">
                   <Heading
                     size="h3"
-                    className="mb-2 text-olive-900 group-hover:text-gold-500 transition-colors"
+                    className="mb-2 transition-colors"
                   >
                     {c.productA.name} vs {c.productB.name}
                   </Heading>
@@ -92,7 +92,7 @@ export default function CompareIndexPage() {
                   <Text size="sm" className="text-gray-700">
                     {c.excerpt}
                   </Text>
-                  <div className="mt-4 text-gold-500 font-semibold text-sm">
+                  <div className="mt-4 font-semibold text-sm">
                     Read comparison →
                   </div>
                 </Card>

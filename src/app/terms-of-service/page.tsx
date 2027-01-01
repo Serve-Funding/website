@@ -50,7 +50,7 @@ export default function TermsOfService() {
           <div className="max-w-3xl mx-auto prose prose-lg">
             {/* Acceptance & Eligibility */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Acceptance & Eligibility
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -66,7 +66,7 @@ export default function TermsOfService() {
 
             {/* Services Offered */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Services Offered
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -88,7 +88,7 @@ export default function TermsOfService() {
 
             {/* User Obligations */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 User Obligations
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -105,7 +105,7 @@ export default function TermsOfService() {
 
             {/* Important Disclaimers */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Important Disclaimers
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -121,7 +121,7 @@ export default function TermsOfService() {
 
             {/* Liability & Indemnification */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Liability & Indemnification
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -134,7 +134,7 @@ export default function TermsOfService() {
 
             {/* SMS/Text Messaging */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 SMS/Text Messaging
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -142,14 +142,14 @@ export default function TermsOfService() {
               </Text>
               <Text className="text-gray-700">
                 Consent to receive text messages is not a condition of receiving our services. Mobile phone numbers and SMS opt-in consent are never sold, rented, or shared with third parties or affiliates for marketing or promotional purposes. For complete details, please review our{' '}
-                <a href="/sms-terms" className="text-olive-900 underline hover:text-olive-700">SMS Terms of Service</a>
-                {' '}and <a href="/privacy-policy" className="text-olive-900 underline hover:text-olive-700">Privacy Policy</a>.
+                <a href="/sms-terms" className="underline">SMS Terms of Service</a>
+                {' '}and <a href="/privacy-policy" className="underline">Privacy Policy</a>.
               </Text>
             </div>
 
             {/* Data Protection & Privacy */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Data Protection & Privacy
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -162,7 +162,7 @@ export default function TermsOfService() {
 
             {/* Intellectual Property */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Intellectual Property Rights
               </Heading>
               <Text className="text-gray-700">
@@ -172,7 +172,7 @@ export default function TermsOfService() {
 
             {/* Termination & Modifications */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Termination & Modifications
               </Heading>
               <Text className="text-gray-700 mb-4">
@@ -185,7 +185,7 @@ export default function TermsOfService() {
 
             {/* Governing Law */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Governing Law & Jurisdiction
               </Heading>
               <Text className="text-gray-700">
@@ -195,7 +195,7 @@ export default function TermsOfService() {
 
             {/* Contact */}
             <div className="mb-12">
-              <Heading size="h2" className="text-olive-900 mb-4">
+              <Heading size="h2" className="mb-4">
                 Contact Us
               </Heading>
               <Text className="text-gray-700 mb-2">

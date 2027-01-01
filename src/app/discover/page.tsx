@@ -240,7 +240,7 @@ function DiscoverContent() {
       <Section background="background">
         <Container>
           <FadeIn className="text-center max-w-xl mx-auto">
-            <Heading size="h3" className="mb-4 text-olive-900">
+            <Heading size="h3" className="mb-4">
               Connect With Us On Social Media
             </Heading>
             <Text size="lg" className="text-gray-700 mb-6">

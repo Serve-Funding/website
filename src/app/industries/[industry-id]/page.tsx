@@ -90,13 +90,13 @@ export default async function IndustryPage({ params }: Props) {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-4xl mx-auto">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               {ind.title}
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-6">
               {ind.hook}
             </Text>
-            <Card padding="md" noHover className="border-l-4 border-l-gold-500">
+            <Card padding="md" noHover className="border-l-4">
               <Text className="text-gray-800 whitespace-pre-line">
                 {ind.introduction}
               </Text>
@@ -126,13 +126,13 @@ export default async function IndustryPage({ params }: Props) {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               The cash-flow challenges {ind.name.toLowerCase()} actually face
             </Heading>
             <ul className="space-y-3 text-gray-700">
               {ind.challenges.map((ch, i) => (
                 <li key={i} className="flex gap-3">
-                  <span className="text-gold-500 font-bold flex-shrink-0">•</span>
+                  <span className="font-bold flex-shrink-0">•</span>
                   <span>{ch}</span>
                 </li>
               ))}
@@ -145,7 +145,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-4xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               What usually fits, ranked
             </Heading>
             <div className="space-y-4">
@@ -160,12 +160,12 @@ export default async function IndustryPage({ params }: Props) {
                   >
                     <Card padding="md" className="border-2 border-gray-200 group">
                       <div className="flex items-baseline gap-3 mb-2">
-                        <span className="text-gold-500 font-bold text-sm">
+                        <span className="font-bold text-sm">
                           #{rec.rank}
                         </span>
                         <Heading
                           size="h3"
-                          className="text-olive-900 group-hover:text-gold-500 transition-colors"
+                          className="transition-colors"
                         >
                           {nameFor(rec.solutionId)}
                         </Heading>
@@ -183,7 +183,7 @@ export default async function IndustryPage({ params }: Props) {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               How this plays out in practice
             </Heading>
             <Text className="text-gray-700 whitespace-pre-line">
@@ -191,8 +191,8 @@ export default async function IndustryPage({ params }: Props) {
             </Text>
 
             {matchedCase && (
-              <Card padding="md" noHover className="mt-8 bg-gold-50 border-l-4 border-l-gold-500">
-                <Heading size="h4" className="mb-2 text-olive-900">
+              <Card padding="md" noHover className="mt-8 border-l-4">
+                <Heading size="h4" className="mb-2">
                   Public case study: {matchedCase.title}, {matchedCase.amount}
                 </Heading>
                 <Text size="sm" className="text-gray-700 mb-2">
@@ -200,7 +200,7 @@ export default async function IndustryPage({ params }: Props) {
                 </Text>
                 <Link
                   href="/fundings"
-                  className="text-gold-500 font-semibold text-sm hover:underline"
+                  className="font-semibold text-sm hover:underline"
                 >
                   See full case study →
                 </Link>
@@ -215,7 +215,7 @@ export default async function IndustryPage({ params }: Props) {
         <Section className="py-12 bg-white">
           <Container>
             <div className="max-w-3xl mx-auto">
-              <Heading size="h2" className="mb-6 text-olive-900">
+              <Heading size="h2" className="mb-6">
                 How Michael thinks about {ind.name.toLowerCase()}
               </Heading>
               <div className="space-y-6">
@@ -248,7 +248,7 @@ export default async function IndustryPage({ params }: Props) {
         <Section className="py-12 bg-gray-50">
           <Container>
             <div className="max-w-3xl mx-auto">
-              <Heading size="h2" className="mb-4 text-olive-900">
+              <Heading size="h2" className="mb-4">
                 What doesn&apos;t usually fit (and why)
               </Heading>
               <Text className="text-gray-600 mb-6">
@@ -259,7 +259,7 @@ export default async function IndustryPage({ params }: Props) {
               <div className="space-y-4">
                 {ind.whatDoesntFit.map((item, i) => (
                   <Card key={i} padding="sm" noHover>
-                    <div className="font-semibold text-olive-900 mb-1">
+                    <div className="font-semibold mb-1">
                       {nameFor(item.solutionId)}
                     </div>
                     <Text size="sm" className="text-gray-700">

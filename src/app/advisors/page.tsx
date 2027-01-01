@@ -171,10 +171,10 @@ export default function AdvisorsPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-4xl mx-auto">
-            <Text size="sm" className="uppercase tracking-wide font-semibold text-gold-500 mb-3">
+            <Text size="sm" className="uppercase tracking-wide font-semibold mb-3">
               Resource &amp; Referral Hub for Business Advisors
             </Text>
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               When Your Client Needs Capital, Bring Us In
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-4">
@@ -191,7 +191,7 @@ export default function AdvisorsPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               It&apos;s about time, and it&apos;s about trust
             </Heading>
             <Text className="text-gray-700 mb-6">
@@ -200,7 +200,7 @@ export default function AdvisorsPage() {
             <Text className="text-gray-700 mb-6">
               And every time you make a referral, part of your reputation goes with it. The worst outcome is a referral that spends weeks in underwriting and then falls apart. So we look at every structure available before we recommend one, and if nothing fits, we tell your client on the first call.
             </Text>
-            <Card padding="md" noHover className="bg-gray-50 border-l-4 border-l-gold-500">
+            <Card padding="md" noHover className="bg-gray-50 border-l-4">
               <Text className="text-gray-800 italic mb-3">
                 &ldquo;Time is our most valuable resource. It&apos;s the only one that&apos;s truly finite. Everything else in the world, you can make more of, but not time.&rdquo;
               </Text>
@@ -232,13 +232,13 @@ export default function AdvisorsPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-5xl mx-auto">
-            <Heading size="h2" className="mb-8 text-olive-900 text-center">
+            <Heading size="h2" className="mb-8 text-center">
               Who we work with
             </Heading>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {advisorTypes.map((type) => (
                 <Card key={type.title} padding="md" noHover>
-                  <Heading size="h4" className="mb-2 text-olive-900">{type.title}</Heading>
+                  <Heading size="h4" className="mb-2">{type.title}</Heading>
                   <Text size="sm" className="text-gray-700">{type.text}</Text>
                 </Card>
               ))}
@@ -251,7 +251,7 @@ export default function AdvisorsPage() {
       <Section className="py-12 bg-gray-50">
         <Container>
           <div className="max-w-5xl mx-auto">
-            <Heading size="h2" className="mb-3 text-olive-900 text-center">
+            <Heading size="h2" className="mb-3 text-center">
               Creative capital solutions
             </Heading>
             <Text className="text-gray-700 mb-8 text-center max-w-2xl mx-auto">
@@ -260,7 +260,7 @@ export default function AdvisorsPage() {
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {solutions.map((solution) => (
                 <Card key={solution.title} padding="md" noHover>
-                  <Heading size="h4" className="mb-2 text-olive-900">{solution.title}</Heading>
+                  <Heading size="h4" className="mb-2">{solution.title}</Heading>
                   <Text size="sm" className="text-gray-700">{solution.text}</Text>
                 </Card>
               ))}
@@ -276,16 +276,16 @@ export default function AdvisorsPage() {
       <Section className="py-12 bg-white">
         <Container>
           <div className="max-w-3xl mx-auto">
-            <Heading size="h2" className="mb-6 text-olive-900">
+            <Heading size="h2" className="mb-6">
               How a referral works
             </Heading>
             <ol className="space-y-6">
               {referralSteps.map((step, idx) => (
                 <li key={step.title}>
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-gold-500 text-white font-bold flex items-center justify-center">{idx + 1}</div>
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full text-white font-bold flex items-center justify-center">{idx + 1}</div>
                     <div>
-                      <Heading size="h4" className="mb-1 text-olive-900">{step.title}</Heading>
+                      <Heading size="h4" className="mb-1">{step.title}</Heading>
                       <Text className="text-gray-700">{step.text}</Text>
                     </div>
                   </div>

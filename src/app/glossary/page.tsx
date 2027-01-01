@@ -96,7 +96,7 @@ export default function GlossaryPage() {
       <Section className="pt-32 pb-12 bg-gradient-to-b from-gray-50 to-white">
         <Container>
           <FadeIn className="max-w-3xl mx-auto text-center">
-            <Heading size="h1" className="mb-4 text-olive-900">
+            <Heading size="h1" className="mb-4">
               Business Financing Glossary
             </Heading>
             <Text size="2xl" className="text-gray-700 mb-3">
@@ -151,7 +151,7 @@ export default function GlossaryPage() {
           <div className="max-w-4xl mx-auto space-y-16">
             {topics.map(topic => (
               <div key={topic.name} id={topicId(topic.name)} className="scroll-mt-32">
-                <Heading size="h2" className="mb-2 text-olive-900">
+                <Heading size="h2" className="mb-2">
                   {topic.name}
                 </Heading>
                 <Text className="text-gray-600 mb-6">{topic.description}</Text>
@@ -162,7 +162,7 @@ export default function GlossaryPage() {
                       id={term.slug}
                       className="scroll-mt-32 border-b border-gray-200 pb-8 last:border-b-0"
                     >
-                      <Heading size="h3" className="mb-2 text-olive-900">
+                      <Heading size="h3" className="mb-2">
                         {term.term}
                       </Heading>
                       <Text className="text-gray-700 mb-3 font-semibold">
