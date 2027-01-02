@@ -62,7 +62,7 @@ if (!/HOW SERVE IS PAID IS NOT PUBLIC/.test(ai) || /earns a success fee|NO upfro
 }
 
 if (failures > 0) {
-  console.error(`\n${failures} pay-claim problem(s). How Serve is paid must not appear on any public surface. See CLAUDE.md.`)
+  console.error(`\n${failures} pay-claim problem(s). How Serve is paid must not appear on any public surface. See AGENTS.md.`)
   process.exit(1)
 }
 console.log('verify-no-pay-claims: OK')
